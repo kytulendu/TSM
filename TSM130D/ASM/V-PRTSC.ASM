@@ -107,6 +107,11 @@ hard_copy_1:	;
 hard_copy_2:	;
 		;	TEST PRINTER
 		;
+		call	check_printer
+		jz	hard_copy_2x		;no error
+		jmp	hard_copy_ret
+
+hard_copy_2x:	;
 		mov	al,NUL	 		;NULL CHARACTER
 		call	print_char		;PRINT IT
 		jnc	hard_copy_3		;IF NO ERROR CONTINUE
@@ -180,6 +185,51 @@ read_key_break_x:
 		ret
 
 read_key_break	endp
+
+subttl		<----  Subroutine -  Check Printer   ---->
+;==============================================================================
+;
+;	CHECK PRINTER
+;
+;	This procedure check if printer is conect to computer before printing
+;	if error occurred STATUS will be set
+;
+;	input	:  none
+;
+;	output	:	- if ok then ZR set
+;
+;
+;==============================================================================
+check_printer	proc	near
+		push	ax
+		push	bx
+		push	cx
+		push	dx
+		push	si
+		push	di
+		push	es
+		push	ds
+
+		mov	dx,LPT1 		;SELECT PRINTER PORT
+		mov	ah,2			;Check status
+
+		int	PRINTER_INT		;CHAR IN AL
+
+		test	ah,29h			;if not conect return C8h
+						;    power off return 30h
+		; jz if no error
+
+		pop	ds
+		pop	es
+		pop	di
+		pop	si
+		pop	dx
+		pop	cx
+		pop	bx
+		pop	ax
+		ret
+
+check_printer	endp
 
 
 subttl		<----  Subroutine -  Print Char   ---->
@@ -427,6 +477,8 @@ hcopy_text_1:	;
 hcopy_text_2:	;
 		;	HARD COPY ONE ROW
 		;
+		call	check_printer
+		jnz	hcopy_text_x
 		call	hcopy_text_row		;ONE LINE PRINT
 		jc	hcopy_text_x		;IF PRINTER ERROR EXIT
 
@@ -446,4 +498,3 @@ hcopy_text	endp
 code		ends
 ;
 end
-
