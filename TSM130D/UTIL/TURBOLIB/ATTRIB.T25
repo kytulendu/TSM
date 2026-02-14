@@ -1,0 +1,57 @@
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; Routine Name       : __Attrib
+; File    Name       : ATTRIB.T25
+; Version Number     : 1.03
+; Created By         : Supoat Satirapaputkun
+; Modified By        :
+; Date Create        : 15/01/87  Time  8:30:00
+; Date Last Modified : 14/04/88  Time 12:00:00
+; Hardware           : IBM PC,XT,AT or compatible + PS/2
+; Operating System   : MsDos,PcDos 2.xx or higher
+; Developing Tools   : Turbo Pascal (BCD) 3.01 A
+;
+; Function           : Set attribute of character before write to screen
+;
+; Requirement        : Definition/Declaration files
+;                         GLOBAL.DEF
+}
+
+procedure __Attrib(Mono : integer);
+
+const
+{ Attribute table keep actual values that map to Attribute Code }
+  _AttributeMonoTable :      array [0..5] of byte
+    =   ( $07,                          { Normal attribute              }
+          $0F,                          { Highlight attribute           }
+          $70,                          { Reverse attribute             }
+          $87,                          { Blink attribute               }
+          $8F,                          { Highlight and Blink attribute }
+          $F0);                         { Reverse and Blink attribute   }
+
+  _AttributeColorTable :     array [0..5] of byte
+    =   ( $07,                          { Normal      = White/Back      }
+          $03,                          { Highlight   = Cyan/Back       }
+          $46,                          { Reverse     = Yellow/Red      }
+          $85,                          { Blink       =                 }
+          $83,                          { Highlight and Blink           }
+          $C6);                         { Reverse and Blink             }
+
+var
+  I :integer;
+
+  begin {__Attrib}
+
+    { check input parameter }
+    if (Mono >= _NORMAL) and (Mono <= _REVBLINK) then
+      I := Mono
+    else
+      I := _NORMAL;                     { Default Normal attrib }
+
+    Intr($11,_DosReg);           	{ Get Equipment flag		}
+    if (_DosReg._Al and $30) = $30  then
+        _AttribScn := _AttributeMonoTable[I]    { Set system attribue   }
+    else
+        _AttribScn := _AttributeColorTable[I];
+
+  end; {__Attrib}
+

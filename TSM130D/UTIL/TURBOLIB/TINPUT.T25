@@ -1,0 +1,248 @@
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; FILE     TINPUT.T25 : PASCAL source, compact coding style
+; NAME     tinput     : alternative 'inpth' procedure
+; SYSTEM   TURBO PASCAL 3.01 (modified)
+; REQUIRE  TGA interface program (mode 8), THAIKEY
+; RELATE
+;   GLOBAL  .DF  : commercial version of 'GLOBAL.DEF'
+;   THAIMODE.T25 : __thaimode
+;   CURSOR  .T25 : __cursor()
+;   GETKEY  .T25 : __getkey()
+;   KEYXLAT .BIN : external functions defined as following...
+;     FUNCTION __ixlat(what :integer)    :integer; EXTERNAL 'keyxlat.bin';
+;     FUNCTION __cxlat(what :char)       :integer; EXTERNAL __ixlat[0];
+;     FUNCTION __callow(who, whom :char) :boolean; EXTERNAL __ixlat[3];
+;
+; MAKE     including in main file
+;
+; ** 1.00 FEB.14/87 -- VI S.prasit
+; Perform receiving data from current cursor position within the
+; boundaries (maximum width and length) using old data in given
+; string as start-up data.
+;
+; Entering concept:
+; > Acceptable character will be inserted at cursor.
+; > Deletion has 2 methods. (described below)
+; > Check sequence of input while entering:
+;   > No duplicating still character in each column.
+;   > No still character in foreign column, blank & dash are excepted
+;     for receiving still character without Thai consonant.
+;   > Still characters in any column are sorted from low to high.
+;   > Some of advancing character's sequences are checked but alterable
+;     by using of deletion.
+;
+; The routine provides 8 editing functions:
+; > Move cursor forward 1 column.
+; > Move cursor backward 1 column.
+; > Move cursor to beginning of field.
+; > Move cursor to behind of input data
+; > Delete 1 character before cursor.
+; > Delete 1 column at cursor.
+; > Cut off input data from current column.
+; > Restore default data (reenter).
+;
+; All keyboard-codes representing these functions are defined as
+; constants in the routine.
+;
+; Space between last column of data and boundary of field (width),
+; if exists, will be filled with a string of fillers while entering.
+;
+; ** 1.10 MAR.15/88 -- VI S.prasit
+; Start input position at the beginning of field rather than the end.
+; Add insert-mode depending on DOS insert-locked status.
+}
+
+PROCEDURE __tinput(
+ mx_wid   :integer;   {= maximum width of entry     }
+ mx_len   :integer;   {= maximum length of entry    }
+ var what :_STRING);  {= entry buffer with old data }
+
+CONST
+ {
+ ; EDITING KEYS: characters and scancodes
+ }
+ C_LFT = $0A; S_LFT = _LFT;   { Move cursor to left character     }
+ C_RGT = $0B; S_RGT = _RGT;   { Move cursor to right character    }
+ C_HOM = $15; S_HOM = _HOME;  { Move cursor to beginning of field }
+ C_END = $0E; S_END = _END;   { Move cursor to end of data        }
+ C_DEL = $07; S_DEL = _DEL;   { Delete current column             }
+ C_BAK = _BS;                 { Delete left character             }
+ C_CUT = _CBS;                { Cut off data from current column  }
+ C_NEW = _ESC;                { Restore default data              }
+ {
+ ; EDITING STATUS
+ }
+ E_DONE = 1;  {0001}
+ E_WRIT = 3;  {0011}
+ E_VOID = 4;  {0100}
+
+CONST {VAR}
+ FILLER :char = #$16;  { small dash }
+
+VAR
+ stat       :byte;
+ wid        :byte;                { current width of data      }
+ wx, lx     :byte;                { width & length indices     }
+ begx, begy :byte;                { beginning of field         }
+ ikey       :integer;             { data received via 'getkey' }
+ fil_bak    :char absolute ikey;  { temporary copy of FILLER   }
+ i0, i1     :integer;
+
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; NAME  is_insert : 'tinput' subprogram
+;
+; ** 1.00 MAR.15/88 -- VI S.prasit
+}
+FUNCTION is_insert :boolean;
+begin {is_insert}
+_dosreg._ah := 2;                       { get keyboard shift-status }
+intr($16, _dosreg);
+if((_dosreg._al and $80) <>0) then
+ is_insert := TRUE
+else
+ is_insert := FALSE
+end;
+
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; NAME  tinp_write : 'tinput' subprogram
+;
+; ** 1.00 FEB.13/87 -- VI S.prasit
+; Rearranged from 'inp_write' (subprogram of 'inpth').
+; Write the string within field boundary.  If space exist up to end of field,
+;  FILLER is used to fill such trailing space.
+; Current width & length of string will be updated in this routine.
+}
+PROCEDURE tinp_write;
+begin {tinp_write}
+__cursor(_OFF); gotoxy(begx, begy);
+if(_inplen >mx_len) then _inplen := mx_len;
+wid := 0; i1 := 0;
+while(i1 <_inplen) do begin
+    i1 := i1 +1;
+    i0 := __cxlat(_inpbuf[i1]);
+    if(i0 >=0) then
+     if(wid <mx_wid) then begin
+        wid := wid +1; write(_inpbuf[i1]) end
+     else _inplen := i1 -1
+    else write(_inpbuf[i1]) end;
+for i1 := (wid +1) to mx_wid do write(FILLER);
+__cursor(_ON)
+end;
+
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; NAME  tinp_del : 'tinput' subprogram
+;
+; ** 1.00 MAR.15/88 -- VI S.prasit
+;
+; This procedure is called by deletion case and overwrite-mode input
+}
+PROCEDURE tinp_del;
+VAR i0, i1 :integer;
+begin {tinp_del}
+if(wx <wid) then begin
+    i1 := lx +1;
+    repeat
+        i0 := __cxlat(_inpbuf[i1 +1]);
+        if((i0 <0) and(i1 <_inplen)) then i1 := i1 +1
+    until((i0 >=0) or(i1 =_inplen));
+    delete(_inpbuf, lx +1, i1 -lx);
+    stat := E_WRIT end
+else stat := E_VOID
+end;
+
+begin {__tinput}
+begx := wherex; begy := wherey;
+_inpbuf := what;
+tinp_write;
+{
+; Change from 1.00, position was started
+; from the beginning of field:
+;
+;       wx := wid;
+;       lx := _inplen;
+;       gotoxy(begx +wx, begy);
+}
+wx := 0;
+lx := 0;
+gotoxy(begx, begy);
+while(__getkey(ikey) <>_CR) do begin
+    stat := 0;
+    case ikey of
+     S_DEL, C_DEL:  tinp_del;
+     S_LFT, C_LFT:
+        if(wx >0) then begin
+            repeat
+                i0 := __cxlat(_inpbuf[lx]);
+                lx := lx -1
+            until(i0 >=0);
+            wx := wx -1;
+            stat := E_DONE end
+        else stat := E_VOID;
+     S_RGT, C_RGT:
+        if(wx <wid) then begin
+            wx := wx +1; lx := lx +1;
+            repeat
+                i0 := __cxlat(_inpbuf[lx +1]);
+                if((i0 <0) and(lx <_inplen)) then lx := lx +1
+            until((i0 >=0) or(lx =_inplen));
+            stat := E_DONE end
+        else stat := E_VOID;
+     S_HOM, C_HOM:
+        if(wx >0) then begin
+            wx := 0; lx := 0;
+            stat := E_DONE end
+        else stat := E_VOID;
+     S_END, C_END:
+        if(wx <wid) then begin
+            wx := wid; lx := _inplen;
+            stat := E_DONE end
+        else stat := E_VOID;
+     C_BAK:
+        if(wx >0) then begin
+            i0 := __cxlat(_inpbuf[lx]);
+            if(i0 >=0) then wx := wx -1;
+            delete(_inpbuf, lx, 1);
+            lx   := lx -1;
+            stat := E_WRIT end
+        else stat := E_VOID;
+     C_CUT:
+        if(wx <wid) then begin
+            wid := wx; _inplen := lx;
+            stat := E_WRIT end
+        else stat := E_VOID;
+     C_NEW:
+        begin
+            _inpbuf := what;
+            tinp_write;
+            wx   := 0;
+            lx   := 0;
+            stat := E_DONE end end; {CASE}
+    if(stat =0) then begin
+        i0 := __ixlat(ikey);
+        if((ikey <=$FF) and(ikey >=$20)  { printable character    }
+         and(lx <mx_len)                 { enough space in buffer }
+         and((i0 <0) or(wx <mx_wid))     { enough space in entry  }
+         and((i0 >=0) or(lx <>0))        { not still at 1st char. }
+         and __callow(_inpbuf[lx], chr(ikey))) then begin
+            if((not is_insert) and(i0 >=0)) then tinp_del;
+            lx := lx +1;
+            if(i0 >=0) then wx := wx +1;
+            insert(chr(ikey), _inpbuf, lx);
+            stat := E_WRIT end
+        else write(chr(_BEL)) end
+    else; {NOP}
+    if((stat and(E_VOID)) <>0) then write(chr(_BEL));
+    if((stat and(E_WRIT)) <>0) then tinp_write;
+    if((stat and(E_DONE)) <>0) then gotoxy(begx +wx, begy) end; {WHILE}
+what := _inpbuf;
+{
+; Rewrite entire input & clear all fillers with blank.
+; 'writeln' is performed to make it compatible with 'readln'.
+}
+fil_bak := FILLER;
+FILLER  := #$20;    tinp_write;
+FILLER  := fil_bak; writeln
+end;
+
+(**)
+

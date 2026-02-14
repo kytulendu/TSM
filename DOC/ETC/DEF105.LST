@@ -1,0 +1,1028 @@
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Page     1-1
+
+
+				page 60,132
+				include tsm.inc
+			     C	ELSE
+			     C	.LIST
+			     C	
+			     C	
+ 0000				code	segment	
+ 0000				system_scb		label	byte
+ 0000  00			start_handle		db	START_VIDEO_HANDLE	;Start video handle
+ 0001  01			vdo_prt_sync		db	ON	;Vido & Printer adjustment synch.
+ 0002  00			auto_load_prt		db	OFF	;Auto loading printer driver flag
+				
+ 0003				vcb0		label	byte
+ 0003  00					db	NUL		;Current BIOS CRT mode
+ 0004  00					db	?		;Enable CRT mode
+ 0005  00					db	0		;Mode option 1
+ 0006  05					db	5		;Mode option 2
+ 0007  00					db	NORMAL_VIDEO	;Current video mode (Normal & Thai)
+ 0008  01					db	THAI_FONT	;Current font mode  (English& Thai)
+ 0009  00					db	UNLOCK_MODE	;Video locking status (Lock & Unlock)
+ 000A  00					db 	UNLOCK_MODE	;Font locking status  (Lock & Unlock)
+ 000B  01					db	ACTIVE_MODE	;Check blank mode status (On & Off)
+ 000C  02					db	DEFAULT_BLANK	;Check blank character count  
+ 000D  00					db	NUL		;Check special character count
+ 000E  00000000					dd	NUL		;Check special character pointer
+ 0012  00					db	NUL		;Check attribute count
+ 0013  00000000					dd	NUL		;Check attribute pointer
+ 0017  00					db	NUL		;Check define blank character count
+ 0018  00000000					dd	NUL		;Check define blank character pointer
+ 001C  0000					dw	?		;Virtual screen 1 segment
+ 001E  0000					dw	?		;Virtual screen 2 segment
+ 0020  0000					dw	?		;Virtual screen 3 segment
+ 0022  01					db	00000001b	;Display status enable
+ 0023  004C					dw	0076		;Thai key display position
+ 0025  0000					dw	NUL		;Num lock key display position
+ 0027  0000					dw	NUL		;Scroll lock key display position
+ 0029  0000					dw	NUL		;Caps lock key display position
+ 002B  0000					dw	NUL		;Insert key display position
+ 002D  0000					dw	NUL		;Timer key display position
+ 002F  17					db	17h		;Thai key display attribute
+ 0030  00					db	NUL		;Num lock key display attribute
+ 0031  00					db	NUL		;Scroll lock key display attribute
+ 0032  00					db	NUL		;Caps lock key display attribute
+ 0033  00					db	NUL		;Insert key display attribute
+ 0034  00					db	NUL		;Timer key display attribute
+ 0035  0016[					db	22 dup(0)	;Reserve byte
+	   00			
+			 ]	
+				
+				
+ 004B				vcb1		label	byte
+ 004B  00					db	NUL		;Current BIOS CRT mode
+ 004C  00					db	?		;Enable CRT mode
+ 004D  40					db	40h		;Mode option 1
+ 004E  04					db	4		;Mode option 2
+ 004F  01					db	THAI_VIDEO	;Current video mode (Normal & Thai)
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Page     1-2
+<----	BIOS Reference Data Area   ---->                      
+
+ 0050  01					db	THAI_FONT	;Current font mode  (English& Thai)
+ 0051  00					db	UNLOCK_MODE	;Video locking status (Lock & Unlock)
+ 0052  00					db 	UNLOCK_MODE	;Font locking status  (Lock & Unlock)
+ 0053  01					db	ACTIVE_MODE	;Check blank mode status (On & Off)
+ 0054  02					db	DEFAULT_BLANK	;Check blank character count  
+ 0055  00					db	NUL		;Check special character count
+ 0056  00000000					dd	NUL		;Check special character pointer
+ 005A  00					db	NUL		;Check attribute count
+ 005B  00000000					dd	NUL		;Check attribute pointer
+ 005F  00					db	NUL		;Check define blank character count
+ 0060  00000000					dd	NUL		;Check define blank character pointer
+ 0064  0000					dw	?		;Virtual screen 1 segment
+ 0066  0000					dw	?		;Virtual screen 2 segment
+ 0068  0000					dw	?		;Virtual screen 3 segment
+ 006A  01					db	00000001b	;Display status enable
+ 006B  004C					dw	0076		;Thai key display position
+ 006D  0000					dw	NUL		;Num lock key display position
+ 006F  0000					dw	NUL		;Scroll lock key display position
+ 0071  0000					dw	NUL		;Caps lock key display position
+ 0073  0000					dw	NUL		;Insert key display position
+ 0075  0000					dw	NUL		;Timer key display position
+ 0077  27					db	27h		;Thai key display attribute
+ 0078  00					db	NUL		;Num lock key display attribute
+ 0079  00					db	NUL		;Scroll lock key display attribute
+ 007A  00					db	NUL		;Caps lock key display attribute
+ 007B  00					db	NUL		;Insert key display attribute
+ 007C  00					db	NUL		;Timer key display attribute
+ 007D  0016[					db	22 dup(0)	;Reserve byte
+	   00			
+			 ]	
+				
+				
+				
+ 0093				kcb			label	byte
+ 0093  00			thai_mode		db	FALSE		; current KB mode : thai or english.
+ 0094  00			kb_lock_mode		db	_UNLOCK		; status of input mode lock/unlock
+ 0095  00			keypad_mode		db	_NORMAL_KEYPAD_MODE	;Indicate current keypad mode.
+										;0 for normal
+										;1 for graphic keypad mode
+ 0096  001E			enabled_kb_features	dw	001EH		;reserved key call disabled
+										;graphic keypad enabled
+										;thai numeric keypad enabled
+										;kb click enabled.
+										;extended keyboard enabled.
+										;TSM menu disabled.
+				
+				
+ 0098  FFFF			enabled_hot_keys	dw	0ffffh		;all hot keys enabled
+				
+				;------------- HOT KEY ASSIGNMENTS -------------------------------
+				; Second key to be pressed with ALT key.
+				
+ 009A  2A			video_CG_font_key	db	LEFT_KEY	;Next video CG font
+ 009B  36			toggle_refresh_mode_key	db	RIGHT_KEY	;Toggle between normal & 
+										;thai refresh modes
+ 009C  52			check_blank_mode_key	db	KEYPAD_INS_KEY	;toggle check blank mode
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Page     1-3
+<----	BIOS Reference Data Area   ---->                      
+
+ 009D  4B			keypad_mode_key		db	KEYPAD_LEFT_KEY	;toggle spec. keypad input mode.
+ 009E  4F			toggle_video_mode_key	db	KEYPAD_END_KEY	;toggle between normal & 
+										;current video modes.
+ 009F  51			reserved_key		db	KEYPAD_PGDN_KEY	;Reserved hot key
+ 00A0  47			TSM_menu_key		db	KEYPAD_HOME_KEY	;TSM menu hot key.
+				
+ 00A1  00000000			reserved_key_call_addr	dd	?		; Store reserved key call addr here.
+ 00A5  00000000			TSM_menu_call_addr	dd	?		; Store TSM menu call addr here.
+				
+				;-------- table for selecting alternate thai keyboard layout 
+				
+ 00A9  00			current_kb_convert_tbl_no	db	0
+ 00AA  0000			current_kb_convert_tbl		dw	offset kb_convert_table1	
+def105.ASM(115): error A2009: Symbol not defined: KB_CONVERT_TABLE1
+										; addr of table to
+										; be used for assigning THAI ASCII
+										; code to scan codes.
+ 00AC  0000			kb_layout_table			dw	offset kb_convert_table1
+def105.ASM(119): error A2009: Symbol not defined: KB_CONVERT_TABLE1
+ 00AE  0000							dw	offset kb_convert_table2
+def105.ASM(120): error A2009: Symbol not defined: KB_CONVERT_TABLE2
+ 00B0  0000							dw	offset user_kb_convert_table
+def105.ASM(121): error A2009: Symbol not defined: USER_KB_CONVERT_TABLE
+ = 0003				KB_LAYOUT_TBL_SZ		=	(offset $ - offset kb_layout_table) / 2
+				
+ 00B2  0028			click_duration			dw	40		;duration value for KB click
+ 00B4  0190			click_tone			dw	400		;tone value for KB click.
+ 00B6  0080			ext_buffer_size			dw	EXT_BUF_SZ
+ 00B8  0000			ext_buffer_head			dw	offset ext_buffer
+def105.ASM(127): error A2009: Symbol not defined: EXT_BUFFER
+ 00BA  0000			ext_buffer_tail			dw	offset ext_buffer
+def105.ASM(128): error A2009: Symbol not defined: EXT_BUFFER
+ 00BC  0000			ext_buffer_start		dw	offset ext_buffer
+def105.ASM(129): error A2009: Symbol not defined: EXT_BUFFER
+ 00BE  0100			ext_buffer_end			dw	offset ext_buffer + EXT_BUF_SZ * 2
+def105.ASM(130): error A2009: Symbol not defined: EXT_BUFFER
+ 00C0  0000			ext_buffer_cnt			dw	0
+ 00C2  01			enabled_select_thai_keys	db	ENABLE_ALT_KEY	;enable byte for various select-thai key
+ 00C3  0000			spec_select_thai_key		dw	0		;value of special select-thai key
+ 00C5  000E[			kcb_reserved_bytes		db	14 dup(0)
+	   00			
+			 ]	
+				
+				
+ 00D3  0003 R			current_vcb	dw	vcb0		;Current video vcb
+ 00D5  00			select_handle	db	HANDLE_0	;temporary keep selected handle
+ 00D6  0003 R			select_vcb	dw	vcb0		;temporary keep selected vcb
+ 00D8  00			init_thai_flag	db	NORMAL_VIDEO
+ 00D9				code	ends
+					end
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-1
+
+
+Structures and Records:
+
+                N a m e                 Width   # fields
+                                        Shift   Width   Mask    Initial
+
+CFG_DEF  . . . . . . . . . . . .  	012F	0007
+  C_RELEASE  . . . . . . . . . .  	0000
+  C_PRT_NAME . . . . . . . . . .  	0002
+  C_SCB  . . . . . . . . . . . .  	000F
+  C_VCB0 . . . . . . . . . . . .  	0012
+  C_VCB3 . . . . . . . . . . . .  	005A
+  C_KCB  . . . . . . . . . . . .  	00A2
+  C_PCB  . . . . . . . . . . . .  	00E2
+KCB_DEF  . . . . . . . . . . . .  	0040	001E
+  K_THAI_MODE  . . . . . . . . .  	0000
+  K_KB_LOCK_MODE . . . . . . . .  	0001
+  K_KEYPAD_MODE  . . . . . . . .  	0002
+  K_ENABLED_KB_FEATURES  . . . .  	0003
+  K_ENABLED_HOT_KEYS . . . . . .  	0005
+  K_VIDEO_CG_FONT_KEY  . . . . .  	0007
+  K_TOGGLE_REFRESH_MODE_KEY  . .  	0008
+  K_CHECK_BLANK_MODE_KEY . . . .  	0009
+  K_KEYPAD_MODE_KEY  . . . . . .  	000A
+  K_TOGGLE_VIDEO_MODE_KEY  . . .  	000B
+  K_RESERVED_KEY . . . . . . . .  	000C
+  K_TSM_MENU_KEY . . . . . . . .  	000D
+  K_RESERVED_KEY_CALL_ADDR . . .  	000E
+  K_TSM_MENU_CALL_ADDR . . . . .  	0012
+  K_CURRENT_KB_CONVERT_TBL_NO  .  	0016
+  K_CURRENT_KB_CONVERT_TBL . . .  	0017
+  K_KB_LAYOUT_TABLE  . . . . . .  	0019
+  K_CLICK_DURATION . . . . . . .  	001F
+  K_CLICK_TONE . . . . . . . . .  	0021
+  K_EXT_BUFFER_SIZE  . . . . . .  	0023
+  K_EXT_BUFFER_HEAD  . . . . . .  	0025
+  K_EXT_BUFFER_TAIL  . . . . . .  	0027
+  K_EXT_BUFFER_START . . . . . .  	0029
+  K_EXT_BUFFER_END . . . . . . .  	002B
+  K_EXT_BUFFER_CNT . . . . . . .  	002D
+  K_ENABLED_SELECT_THAI_KEYS . .  	002F
+  K_SPEC_SELECT_THAI_KEY . . . .  	0030
+  K_RESERVED . . . . . . . . . .  	0032
+PCB_DEF  . . . . . . . . . . . .  	004D	0025
+  P_DRV_ID . . . . . . . . . . .  	0000
+  P_DRV_TYPE . . . . . . . . . .  	0002
+  P_PRN_NUM  . . . . . . . . . .  	0004
+  P_ORG_INT17  . . . . . . . . .  	0006
+  P_OLD_INT17  . . . . . . . . .  	000A
+  P_TPD_ENTRY  . . . . . . . . .  	000E
+  P_PRIV_ENTRY . . . . . . . . .  	0012
+  P_CUT_SHEET  . . . . . . . . .  	0016
+  P_ORIENTATION  . . . . . . . .  	0017
+  P_PAPER_LEN  . . . . . . . . .  	0018
+  P_PAPER_SZ . . . . . . . . . .  	001A
+  P_BOT_MARG . . . . . . . . . .  	001B
+  P_LEFT_MARG  . . . . . . . . .  	001C
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-2
+
+
+  P_RIGHT_MARG . . . . . . . . .  	001D
+  P_LINE_SPC . . . . . . . . . .  	001E
+  P_INT_LINE_SPC . . . . . . . .  	001F
+  P_FONT . . . . . . . . . . . .  	0020
+  P_CHR_TBL  . . . . . . . . . .  	0021
+  P_INTL_CHR_SET . . . . . . . .  	0022
+  P_STYLE  . . . . . . . . . . .  	0023
+  P_COLOR  . . . . . . . . . . .  	0025
+  P_CHR_STYLE  . . . . . . . . .  	0026
+  P_JUST . . . . . . . . . . . .  	0027
+  P_TBL_PRN  . . . . . . . . . .  	0028
+  P_BYPASS . . . . . . . . . . .  	0029
+  P_POS_ADJ  . . . . . . . . . .  	002A
+  P_SEC_POS_ADJ  . . . . . . . .  	002B
+  P_A0_EXP . . . . . . . . . . .  	002C
+  P_CHECK_BLANK  . . . . . . . .  	002D
+  P_CHK_BLK_CNT  . . . . . . . .  	002E
+  P_CHK_SPE_PTR  . . . . . . . .  	002F
+  P_MASK_SPC_TBL . . . . . . . .  	0033
+  P_STATUS_CHECK . . . . . . . .  	0034
+  P_RESRV1 . . . . . . . . . . .  	0035
+  P_AVAIL1 . . . . . . . . . . .  	0045
+  P_AVAIL2 . . . . . . . . . . .  	0047
+  P_RESRV2 . . . . . . . . . . .  	0049
+SCB_DEF  . . . . . . . . . . . .  	0003	0003
+  S_START_HANDLE . . . . . . . .  	0000
+  S_VDO_PRT_SYNC . . . . . . . .  	0001
+  S_AUTO_LOAD_PRT  . . . . . . .  	0002
+STACK_FRAME_1  . . . . . . . . .  	0018	000C
+  P_BP . . . . . . . . . . . . .  	0000
+  P_DX . . . . . . . . . . . . .  	0002
+  P_CX . . . . . . . . . . . . .  	0004
+  P_BX . . . . . . . . . . . . .  	0006
+  P_AX . . . . . . . . . . . . .  	0008
+  P_DS . . . . . . . . . . . . .  	000A
+  P_SI . . . . . . . . . . . . .  	000C
+  P_DI . . . . . . . . . . . . .  	000E
+  P_ES . . . . . . . . . . . . .  	0010
+  P_IP . . . . . . . . . . . . .  	0012
+  P_CS . . . . . . . . . . . . .  	0014
+  P_FLAGS  . . . . . . . . . . .  	0016
+STACK_FRAME_2  . . . . . . . . .  	000A	0009
+  P_DL . . . . . . . . . . . . .  	0002
+  P_DH . . . . . . . . . . . . .  	0003
+  P_CL . . . . . . . . . . . . .  	0004
+  P_CH . . . . . . . . . . . . .  	0005
+  P_BL . . . . . . . . . . . . .  	0006
+  P_BH . . . . . . . . . . . . .  	0007
+  P_AL . . . . . . . . . . . . .  	0008
+  P_AH . . . . . . . . . . . . .  	0009
+VCB_DEF  . . . . . . . . . . . .  	0048	0020
+  VCB_CCRT_MODE  . . . . . . . .  	0000
+  VCB_ECRT_MODE  . . . . . . . .  	0001
+  VCB_MODE_OPTION  . . . . . . .  	0002
+  VCB_VIDEO_MODE . . . . . . . .  	0004
+  VCB_FONT_MODE  . . . . . . . .  	0005
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-3
+
+
+  VCB_VIDEO_LOCK . . . . . . . .  	0006
+  VCB_FONT_LOCK  . . . . . . . .  	0007
+  VCB_CHECK_BLANK  . . . . . . .  	0008
+  VCB_CHK_BLK_CNT  . . . . . . .  	0009
+  VCB_CHK_SPE_CNT  . . . . . . .  	000A
+  VCB_CHK_SPE_PTR  . . . . . . .  	000B
+  VCB_CHK_ATB_CNT  . . . . . . .  	000F
+  VCB_CHK_ATB_PTR  . . . . . . .  	0010
+  VCB_CHK_DBC_CNT  . . . . . . .  	0014
+  VCB_CHK_DBC_PTR  . . . . . . .  	0015
+  VCB_VC1_SEG  . . . . . . . . .  	0019
+  VCB_VC2_SEG  . . . . . . . . .  	001B
+  VCB_VC3_SEG  . . . . . . . . .  	001D
+  VCB_DISP_STATUS  . . . . . . .  	001F
+  VCB_THAI_POSN  . . . . . . . .  	0020
+  VCB_NUML_POSN  . . . . . . . .  	0022
+  VCB_SCRL_POSN  . . . . . . . .  	0024
+  VCB_CAPL_POSN  . . . . . . . .  	0026
+  VCB_INST_POSN  . . . . . . . .  	0028
+  VCB_TIME_POSN  . . . . . . . .  	002A
+  VCB_THAI_ATTR  . . . . . . . .  	002C
+  VCB_NUML_ATTR  . . . . . . . .  	002D
+  VCB_SCRL_ATTR  . . . . . . . .  	002E
+  VCB_CAPL_ATTR  . . . . . . . .  	002F
+  VCB_INST_ATTR  . . . . . . . .  	0030
+  VCB_TIME_ATTR  . . . . . . . .  	0031
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+ABS0 . . . . . . . . . . . . . .  	0501	AT	0000	
+BIOS_DATA  . . . . . . . . . . .  	0101	AT	0040	
+CODE . . . . . . . . . . . . . .  	00D9	PARA	NONE	
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+ACER . . . . . . . . . . . . . .  	NUMBER	0001	
+ACTIVE_MODE  . . . . . . . . . .  	NUMBER	0001	
+ACTIVE_PAGE  . . . . . . . . . .  	L BYTE	0062	BIOS_DATA
+ADDR_6845  . . . . . . . . . . .  	L WORD	0063	BIOS_DATA
+ALLOW_COMBINE_ALL  . . . . . . .  	NUMBER	000F	
+ALLOW_COMBINE_T01  . . . . . . .  	NUMBER	0008	
+ALLOW_COMBINE_T02  . . . . . . .  	NUMBER	0004	
+ALLOW_COMBINE_T03  . . . . . . .  	NUMBER	0002	
+ALLOW_COMBINE_T04  . . . . . . .  	NUMBER	0001	
+ALL_MODE_ACTIVE  . . . . . . . .  	NUMBER	0001	
+ALT_INPUT  . . . . . . . . . . .  	L BYTE	0019	BIOS_DATA
+ALT_TBL_PTR  . . . . . . . . . .  	L DWORD	00A8	BIOS_DATA
+ATTR_0 . . . . . . . . . . . . .  	NUMBER	0001	
+ATTR_1 . . . . . . . . . . . . .  	NUMBER	0002	
+ATTR_2 . . . . . . . . . . . . .  	NUMBER	0004	
+ATTR_3 . . . . . . . . . . . . .  	NUMBER	0008	
+ATTR_4 . . . . . . . . . . . . .  	NUMBER	0010	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-4
+
+
+ATTR_5 . . . . . . . . . . . . .  	NUMBER	0020	
+ATTR_6 . . . . . . . . . . . . .  	NUMBER	0040	
+ATTR_7 . . . . . . . . . . . . .  	NUMBER	0080	
+ATTR_ADJUST  . . . . . . . . . .  	NUMBER	0001	
+AUTO_LOAD_PRT  . . . . . . . . .  	L BYTE	0002	CODE
+
+BEL  . . . . . . . . . . . . . .  	NUMBER	0007	
+BIOS_BREAK . . . . . . . . . . .  	L BYTE	0071	BIOS_DATA
+BIOS_INIT  . . . . . . . . . . .  	NUMBER	0001	
+BI_BLACK . . . . . . . . . . . .  	NUMBER	00A0	
+BI_BLUE  . . . . . . . . . . . .  	NUMBER	00B0	
+BI_CYAN  . . . . . . . . . . . .  	NUMBER	00E0	
+BI_GREEN . . . . . . . . . . . .  	NUMBER	00D0	
+BI_MAGENTA . . . . . . . . . . .  	NUMBER	00C0	
+BI_RED . . . . . . . . . . . . .  	NUMBER	00C0	
+BI_WHITE . . . . . . . . . . . .  	NUMBER	00F0	
+BI_YELLOW  . . . . . . . . . . .  	NUMBER	00E0	
+BLANK  . . . . . . . . . . . . .  	NUMBER	0020	
+BLANK_COUNT_PAD  . . . . . . . .  	NUMBER	0001	
+BLOCK_CURSOR . . . . . . . . . .  	NUMBER	0010	
+BN_BLACK . . . . . . . . . . . .  	NUMBER	0000	
+BN_BLUE  . . . . . . . . . . . .  	NUMBER	0010	
+BN_CYAN  . . . . . . . . . . . .  	NUMBER	0040	
+BN_GREEN . . . . . . . . . . . .  	NUMBER	0030	
+BN_MAGENTA . . . . . . . . . . .  	NUMBER	0020	
+BN_RED . . . . . . . . . . . . .  	NUMBER	0010	
+BN_WHITE . . . . . . . . . . . .  	NUMBER	0050	
+BN_YELLOW  . . . . . . . . . . .  	NUMBER	0030	
+BS . . . . . . . . . . . . . . .  	NUMBER	0008	
+BUFFER_END . . . . . . . . . . .  	L WORD	0082	BIOS_DATA
+BUFFER_HEAD  . . . . . . . . . .  	L WORD	001A	BIOS_DATA
+BUFFER_START . . . . . . . . . .  	L WORD	0080	BIOS_DATA
+BUFFER_TAIL  . . . . . . . . . .  	L WORD	001C	BIOS_DATA
+BYPASS_FUNC  . . . . . . . . . .  	NUMBER	0042	
+
+CAN_COMBINE  . . . . . . . . . .  	NUMBER	0020	
+CAPS_STATE . . . . . . . . . . .  	NUMBER	0040	
+CAPS_STATUS  . . . . . . . . . .  	NUMBER	0008	
+CFG_LEN  . . . . . . . . . . . .  	NUMBER	012F	
+CGA_SEG  . . . . . . . . . . . .  	NUMBER	B800	
+CHANGE_ATTR_PAD  . . . . . . . .  	NUMBER	0004	
+CHAR_T01 . . . . . . . . . . . .  	NUMBER	0080	
+CHAR_T02 . . . . . . . . . . . .  	NUMBER	0040	
+CHAR_T03 . . . . . . . . . . . .  	NUMBER	0020	
+CHAR_T04 . . . . . . . . . . . .  	NUMBER	0010	
+CHECK_BLANK_KEY_ENABLE . . . . .  	NUMBER	0004	
+CHECK_BLANK_MODE_KEY . . . . . .  	L BYTE	009C	CODE
+CHK_BLANK_FUNC . . . . . . . . .  	NUMBER	0080	
+CHK_STATUS_FUNC  . . . . . . . .  	NUMBER	0002	
+CLICK_DURATION . . . . . . . . .  	L WORD	00B2	CODE
+CLICK_TONE . . . . . . . . . . .  	L WORD	00B4	CODE
+CLOSE_FILE . . . . . . . . . . .  	NUMBER	003E	
+COLOR_CRT  . . . . . . . . . . .  	NUMBER	0020	
+COLOR_MODE_0 . . . . . . . . . .  	NUMBER	0000	
+COLOR_MODE_1 . . . . . . . . . .  	NUMBER	0001	
+COLOR_MODE_10  . . . . . . . . .  	NUMBER	0010	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-5
+
+
+COLOR_MODE_11  . . . . . . . . .  	NUMBER	0011	
+COLOR_MODE_12  . . . . . . . . .  	NUMBER	0012	
+COLOR_MODE_13  . . . . . . . . .  	NUMBER	0013	
+COLOR_MODE_2 . . . . . . . . . .  	NUMBER	0002	
+COLOR_MODE_3 . . . . . . . . . .  	NUMBER	0003	
+COLOR_MODE_4 . . . . . . . . . .  	NUMBER	0004	
+COLOR_MODE_5 . . . . . . . . . .  	NUMBER	0005	
+COLOR_MODE_6 . . . . . . . . . .  	NUMBER	0006	
+COLOR_MODE_8 . . . . . . . . . .  	NUMBER	0008	
+COLOR_MODE_9 . . . . . . . . . .  	NUMBER	0009	
+COLOR_MODE_A . . . . . . . . . .  	NUMBER	000A	
+COLOR_MODE_B . . . . . . . . . .  	NUMBER	000B	
+COLOR_MODE_C . . . . . . . . . .  	NUMBER	000C	
+COLOR_MODE_D . . . . . . . . . .  	NUMBER	000D	
+COLOR_MODE_E . . . . . . . . . .  	NUMBER	000E	
+COLOR_MODE_F . . . . . . . . . .  	NUMBER	000F	
+COLOR_MONITOR  . . . . . . . . .  	NUMBER	0001	
+CONFIG_REG_1 . . . . . . . . . .  	NUMBER	11C8	
+CONFIG_REG_2 . . . . . . . . . .  	NUMBER	11C0	
+CONFIG_REG_3 . . . . . . . . . .  	NUMBER	11C1	
+CONFIG_TGA4_1  . . . . . . . . .  	NUMBER	03BD	
+CONFIG_TGA4_2  . . . . . . . . .  	NUMBER	0379	
+CONVERT_ATB  . . . . . . . . . .  	NUMBER	0040	
+CR . . . . . . . . . . . . . . .  	NUMBER	000D	
+CRT1_END_MCGA  . . . . . . . . .  	NUMBER	5EA0	
+CRT1_START_EGA . . . . . . . . .  	NUMBER	2000	
+CRT1_START_MCGA  . . . . . . . .  	NUMBER	2020	
+CRT1_START_TGA . . . . . . . . .  	NUMBER	0000	
+CRT1_START_VGA . . . . . . . . .  	NUMBER	2000	
+CRT2_START_MCGA  . . . . . . . .  	NUMBER	6020	
+CRT_BUF_SIZE . . . . . . . . . .  	NUMBER	0FA0	
+CRT_COLS . . . . . . . . . . . .  	L WORD	004A	BIOS_DATA
+CRT_LEN  . . . . . . . . . . . .  	L WORD	004C	BIOS_DATA
+CRT_MODE . . . . . . . . . . . .  	L BYTE	0049	BIOS_DATA
+CRT_MODE_SET . . . . . . . . . .  	L BYTE	0065	BIOS_DATA
+CRT_PALETTE  . . . . . . . . . .  	L BYTE	0066	BIOS_DATA
+CRT_START  . . . . . . . . . . .  	L WORD	004E	BIOS_DATA
+CURRENT_KB_CONVERT_TBL . . . . .  	L WORD	00AA	CODE
+CURRENT_KB_CONVERT_TBL_NO  . . .  	L BYTE	00A9	CODE
+CURRENT_VCB  . . . . . . . . . .  	L WORD	00D3	CODE
+CURSOR_CLEAR . . . . . . . . . .  	NUMBER	FFFD	
+CURSOR_MODE  . . . . . . . . . .  	L WORD	0060	BIOS_DATA
+CURSOR_POSN  . . . . . . . . . .  	L WORD	0050	BIOS_DATA	Length = 0008
+CURSOR_SET . . . . . . . . . . .  	NUMBER	0002	
+CURSOR_STYE1 . . . . . . . . . .  	NUMBER	0020	
+CURSOR_UPDATE  . . . . . . . . .  	NUMBER	0004	
+CURSOR_VISIBLE . . . . . . . . .  	NUMBER	0001	
+
+DEFAULT_BLANK  . . . . . . . . .  	NUMBER	0002	
+DEFAULT_DELAY  . . . . . . . . .  	NUMBER	0003	
+DEL  . . . . . . . . . . . . . .  	NUMBER	007F	
+DISABLE_CURSOR . . . . . . . . .  	NUMBER	0020	
+DISABLE_CUR_EML  . . . . . . . .  	NUMBER	0001	
+DISABLE_LOAD_PAL . . . . . . . .  	NUMBER	0008	
+DISABLE_MSTATUS  . . . . . . . .  	NUMBER	0002	
+DISABLE_SCREEN . . . . . . . . .  	NUMBER	0008	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-6
+
+
+DISABLE_STATUS . . . . . . . . .  	NUMBER	0010	
+DISP_ENH . . . . . . . . . . . .  	NUMBER	0080	
+DISP_EXT . . . . . . . . . . . .  	NUMBER	00C0	
+DISP_G0  . . . . . . . . . . . .  	NUMBER	0081	
+DISP_G1  . . . . . . . . . . . .  	NUMBER	0082	
+DISP_G2  . . . . . . . . . . . .  	NUMBER	0084	
+DISP_G3  . . . . . . . . . . . .  	NUMBER	0088	
+DISP_G4  . . . . . . . . . . . .  	NUMBER	0090	
+DISP_G5  . . . . . . . . . . . .  	NUMBER	00A0	
+DISP_NORM  . . . . . . . . . . .  	NUMBER	0000	
+DOS  . . . . . . . . . . . . . .  	NUMBER	0021	
+DOS_BUFFER . . . . . . . . . . .  	L WORD	001E	BIOS_DATA	Length = 0010
+DOS_BUF_SZ . . . . . . . . . . .  	NUMBER	0010	
+
+EGAP_DEVICE  . . . . . . . . . .  	NUMBER	0005	
+EGAP_ENABLE  . . . . . . . . . .  	NUMBER	0010	
+EGA_ATTRIBUTE_ADDR . . . . . . .  	NUMBER	03C0	
+EGA_ATTRIBUTE_READ . . . . . . .  	NUMBER	03C1	
+EGA_CRT_CO_DATA  . . . . . . . .  	NUMBER	03D5	
+EGA_CRT_CO_INDEX . . . . . . . .  	NUMBER	03D4	
+EGA_CRT_CO_MODE  . . . . . . . .  	NUMBER	03D8	
+EGA_CRT_MONO_CONFIG  . . . . . .  	NUMBER	03BF	
+EGA_CRT_MONO_DATA  . . . . . . .  	NUMBER	03B5	
+EGA_CRT_MONO_INDEX . . . . . . .  	NUMBER	03B4	
+EGA_CRT_MONO_MODE  . . . . . . .  	NUMBER	03B8	
+EGA_DEVICE . . . . . . . . . . .  	NUMBER	0004	
+EGA_ENABLE . . . . . . . . . . .  	NUMBER	0008	
+EGA_GRAPHICS_ADDR  . . . . . . .  	NUMBER	03CE	
+EGA_GRAPHICS_DATA  . . . . . . .  	NUMBER	03CF	
+EGA_GRAPHIC_1_POS  . . . . . . .  	NUMBER	03CC	
+EGA_GRAPHIC_2_POS  . . . . . . .  	NUMBER	03CA	
+EGA_INPUT_CO_STATUS1 . . . . . .  	NUMBER	03DA	
+EGA_INPUT_MONO_STATUS1 . . . . .  	NUMBER	03BA	
+EGA_MISC_OUTPUT_WRITE  . . . . .  	NUMBER	03C2	
+EGA_NOT_ACTIVE . . . . . . . . .  	NUMBER	0008	
+EGA_SEQUENCE_ADDR  . . . . . . .  	NUMBER	03C4	
+EGA_SEQUENCE_DATA  . . . . . . .  	NUMBER	03C5	
+EMTGA_MODE . . . . . . . . . . .  	NUMBER	0008	
+ENABLED_HOT_KEYS . . . . . . . .  	L WORD	0098	CODE
+ENABLED_KB_FEATURES  . . . . . .  	L WORD	0096	CODE
+ENABLED_SELECT_THAI_KEYS . . . .  	L BYTE	00C2	CODE
+ENABLE_ALT_KEY . . . . . . . . .  	NUMBER	0001	
+ENABLE_ALT_SPACE_KEY . . . . . .  	NUMBER	0004	
+ENABLE_SCROLL_LOCK_KEY . . . . .  	NUMBER	0002	
+ENABLE_SPEC_SELECT_THAI_KEY  . .  	NUMBER	0008	
+ENGLISH_FONT . . . . . . . . . .  	NUMBER	0000	
+EQUIP_FLAG . . . . . . . . . . .  	L WORD	0010	BIOS_DATA
+ERR_BAD_FUNC . . . . . . . . . .  	NUMBER	0003	
+ERR_BAD_HANDLE . . . . . . . . .  	NUMBER	0002	
+ERR_BAD_PARM . . . . . . . . . .  	NUMBER	0001	
+ERR_DEACT_FAIL . . . . . . . . .  	NUMBER	0005	
+ERR_MEM_DEALLC . . . . . . . . .  	NUMBER	0006	
+ERR_NONE . . . . . . . . . . . .  	NUMBER	0000	
+ERR_PRN_DRV_STA  . . . . . . . .  	NUMBER	0007	
+EXT_BUFFER_CNT . . . . . . . . .  	L WORD	00C0	CODE
+EXT_BUFFER_END . . . . . . . . .  	L WORD	00BE	CODE
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-7
+
+
+EXT_BUFFER_HEAD  . . . . . . . .  	L WORD	00B8	CODE
+EXT_BUFFER_SIZE  . . . . . . . .  	L WORD	00B6	CODE
+EXT_BUFFER_START . . . . . . . .  	L WORD	00BC	CODE
+EXT_BUFFER_TAIL  . . . . . . . .  	L WORD	00BA	CODE
+EXT_BUF_ENABLE . . . . . . . . .  	NUMBER	0010	
+EXT_BUF_SZ . . . . . . . . . . .  	NUMBER	0080	
+EXT_ID_FUNC  . . . . . . . . . .  	NUMBER	0081	
+EXT_INFO . . . . . . . . . . . .  	L BYTE	0089	BIOS_DATA
+EXT_INFO_2 . . . . . . . . . . .  	L BYTE	008A	BIOS_DATA
+EXT_KB_READ  . . . . . . . . . .  	NUMBER	0010	
+EXT_KEYSTROKE_STATUS . . . . . .  	NUMBER	0011	
+EXT_SHIFT_STATUS . . . . . . . .  	NUMBER	0012	
+
+FALSE  . . . . . . . . . . . . .  	NUMBER	0000	
+FI_BLACK . . . . . . . . . . . .  	NUMBER	0002	
+FI_BLUE  . . . . . . . . . . . .  	NUMBER	0003	
+FI_CYAN  . . . . . . . . . . . .  	NUMBER	0006	
+FI_GREEN . . . . . . . . . . . .  	NUMBER	0005	
+FI_MAGENTA . . . . . . . . . . .  	NUMBER	0004	
+FI_RED . . . . . . . . . . . . .  	NUMBER	0004	
+FI_WHITE . . . . . . . . . . . .  	NUMBER	0007	
+FI_YELLOW  . . . . . . . . . . .  	NUMBER	0006	
+FN_BLACK . . . . . . . . . . . .  	NUMBER	0000	
+FN_BLUE  . . . . . . . . . . . .  	NUMBER	0001	
+FN_CYAN  . . . . . . . . . . . .  	NUMBER	0004	
+FN_GREEN . . . . . . . . . . . .  	NUMBER	0003	
+FN_MAGENTA . . . . . . . . . . .  	NUMBER	0002	
+FN_RED . . . . . . . . . . . . .  	NUMBER	0001	
+FN_WHITE . . . . . . . . . . . .  	NUMBER	0005	
+FN_YELLOW  . . . . . . . . . . .  	NUMBER	0003	
+FONT1_ATTR . . . . . . . . . . .  	NUMBER	FFF7	
+FONT1_PAGE . . . . . . . . . . .  	NUMBER	0000	
+FONT2_ATTR . . . . . . . . . . .  	NUMBER	0008	
+FONT2_PAGE . . . . . . . . . . .  	NUMBER	0008	
+FONT_BLOCK_1 . . . . . . . . . .  	NUMBER	0000	
+FONT_BLOCK_2 . . . . . . . . . .  	NUMBER	0002	
+FONT_BLOCK_3 . . . . . . . . . .  	NUMBER	0004	
+FONT_BLOCK_4 . . . . . . . . . .  	NUMBER	0006	
+FONT_BLOCK_5 . . . . . . . . . .  	NUMBER	0008	
+FONT_BLOCK_6 . . . . . . . . . .  	NUMBER	000A	
+FONT_BLOCK_EGA . . . . . . . . .  	NUMBER	0004	
+FONT_BLOCK_EGAP  . . . . . . . .  	NUMBER	0005	
+FONT_BLOCK_MCGA  . . . . . . . .  	NUMBER	0005	
+FONT_BLOCK_TGA . . . . . . . . .  	NUMBER	0004	
+FONT_BLOCK_VGA . . . . . . . . .  	NUMBER	0005	
+FONT_KEY_ENABLE  . . . . . . . .  	NUMBER	0001	
+FONT_SIZE  . . . . . . . . . . .  	NUMBER	0004	
+
+GET_DOS_VER  . . . . . . . . . .  	NUMBER	0030	
+GET_VECTOR . . . . . . . . . . .  	NUMBER	0035	
+GET_VECTOR_FUNC  . . . . . . . .  	NUMBER	0067	
+GRAPHIC_KEYPAD_ENABLE  . . . . .  	NUMBER	0002	
+
+HANDLE_0 . . . . . . . . . . . .  	NUMBER	0000	
+HANDLE_1 . . . . . . . . . . . .  	NUMBER	0001	
+HANDLE_2 . . . . . . . . . . . .  	NUMBER	0002	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-8
+
+
+HANDLE_3 . . . . . . . . . . . .  	NUMBER	0003	
+HANDLE_4 . . . . . . . . . . . .  	NUMBER	0004	
+HANDLE_5 . . . . . . . . . . . .  	NUMBER	0005	
+HANDLE_6 . . . . . . . . . . . .  	NUMBER	0006	
+HANDLE_7 . . . . . . . . . . . .  	NUMBER	0007	
+HAS_BOTTOM . . . . . . . . . . .  	NUMBER	0004	
+HAS_CAPS . . . . . . . . . . . .  	NUMBER	0008	
+HAS_COMBINE  . . . . . . . . . .  	NUMBER	0010	
+HAS_CURSOR . . . . . . . . . . .  	NUMBER	0040	
+HAS_INSERT . . . . . . . . . . .  	NUMBER	0010	
+HAS_NUM  . . . . . . . . . . . .  	NUMBER	0002	
+HAS_SCROLL . . . . . . . . . . .  	NUMBER	0004	
+HAS_THAI . . . . . . . . . . . .  	NUMBER	0001	
+HAS_TIMER  . . . . . . . . . . .  	NUMBER	0020	
+HAS_TOP  . . . . . . . . . . . .  	NUMBER	0001	
+HAS_UM . . . . . . . . . . . . .  	NUMBER	0008	
+HAS_UP . . . . . . . . . . . . .  	NUMBER	0002	
+HGC_MODE_A . . . . . . . . . . .  	NUMBER	000A	
+HGC_MODE_B . . . . . . . . . . .  	NUMBER	000B	
+HGC_PAGE0  . . . . . . . . . . .  	NUMBER	B000	
+HGC_PAGE1  . . . . . . . . . . .  	NUMBER	B800	
+HT . . . . . . . . . . . . . . .  	NUMBER	0009	
+
+IBM  . . . . . . . . . . . . . .  	NUMBER	0000	
+IDLE_MODE  . . . . . . . . . . .  	NUMBER	0000	
+ID_FUNC  . . . . . . . . . . . .  	NUMBER	0049	
+INFO . . . . . . . . . . . . . .  	L BYTE	0087	BIOS_DATA
+INFO_3 . . . . . . . . . . . . .  	L BYTE	0088	BIOS_DATA
+INIT_THAI_FLAG . . . . . . . . .  	L BYTE	00D8	CODE
+INSERT_STATUS  . . . . . . . . .  	NUMBER	0010	
+INSTALLED  . . . . . . . . . . .  	NUMBER	00FF	
+INS_STATE  . . . . . . . . . . .  	NUMBER	0080	
+INT05_PTR  . . . . . . . . . . .  	L DWORD	0014	ABS0
+INT08_PTR  . . . . . . . . . . .  	L DWORD	0020	ABS0
+INT10_PTR  . . . . . . . . . . .  	L DWORD	0040	ABS0
+INT1D_PTR  . . . . . . . . . . .  	L DWORD	0074	ABS0
+INT1F_PTR  . . . . . . . . . . .  	L DWORD	007C	ABS0
+INT42_PTR  . . . . . . . . . . .  	L DWORD	0108	ABS0
+INT43_PTR  . . . . . . . . . . .  	L DWORD	010C	ABS0
+INT6D_PTR  . . . . . . . . . . .  	L DWORD	01B4	ABS0
+
+KB_CLICK_ENABLE  . . . . . . . .  	NUMBER	0008	
+KB_FLAG  . . . . . . . . . . . .  	L BYTE	0017	BIOS_DATA
+KB_FLAG_1  . . . . . . . . . . .  	L BYTE	0018	BIOS_DATA
+KB_FLAG_2  . . . . . . . . . . .  	L BYTE	0097	BIOS_DATA
+KB_INT . . . . . . . . . . . . .  	NUMBER	0009	
+KB_IO  . . . . . . . . . . . . .  	NUMBER	0016	
+KB_LAYOUT_TABLE  . . . . . . . .  	L WORD	00AC	CODE
+KB_LAYOUT_TBL_SZ . . . . . . . .  	NUMBER	0003	
+KB_LOCK_MODE . . . . . . . . . .  	L BYTE	0094	CODE
+KB_MODE  . . . . . . . . . . . .  	L BYTE	0096	BIOS_DATA
+KB_READ  . . . . . . . . . . . .  	NUMBER	0000	
+KB_WRITE . . . . . . . . . . . .  	NUMBER	0005	
+KCB  . . . . . . . . . . . . . .  	L BYTE	0093	CODE
+KCB_LEN  . . . . . . . . . . . .  	NUMBER	0040	
+KCB_RESERVED_BYTES . . . . . . .  	L BYTE	00C5	CODE	Length = 000E
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-9
+
+
+KEEP_PROCESS . . . . . . . . . .  	NUMBER	0031	
+KEYPAD_END_KEY . . . . . . . . .  	NUMBER	004F	
+KEYPAD_HOME_KEY  . . . . . . . .  	NUMBER	0047	
+KEYPAD_INS_KEY . . . . . . . . .  	NUMBER	0052	
+KEYPAD_KEY_ENABLE  . . . . . . .  	NUMBER	0008	
+KEYPAD_LEFT_KEY  . . . . . . . .  	NUMBER	004B	
+KEYPAD_MODE  . . . . . . . . . .  	L BYTE	0095	CODE
+KEYPAD_MODE_KEY  . . . . . . . .  	L BYTE	009D	CODE
+KEYPAD_PGDN_KEY  . . . . . . . .  	NUMBER	0051	
+KEYSTROKE_STATUS . . . . . . . .  	NUMBER	0001	
+
+LEFT_KEY . . . . . . . . . . . .  	NUMBER	002A	
+LF . . . . . . . . . . . . . . .  	NUMBER	000A	
+LOAD_EXEC  . . . . . . . . . . .  	NUMBER	004B	
+LOCK_MODE  . . . . . . . . . . .  	NUMBER	0001	
+LPT1 . . . . . . . . . . . . . .  	NUMBER	0000	
+LPT2 . . . . . . . . . . . . . .  	NUMBER	0001	
+
+MASK_ATB . . . . . . . . . . . .  	NUMBER	0002	
+MASK_DBC . . . . . . . . . . . .  	NUMBER	0004	
+MASK_SPE . . . . . . . . . . . .  	NUMBER	0001	
+MAX_COL  . . . . . . . . . . . .  	NUMBER	0050	
+MAX_KB_LAYOUT_NUM  . . . . . . .  	NUMBER	0002	
+MAX_PRN_NUM  . . . . . . . . . .  	NUMBER	0002	
+MAX_ROW  . . . . . . . . . . . .  	NUMBER	0019	
+MCGA_BORDER  . . . . . . . . . .  	NUMBER	03D9	
+MCGA_DATA  . . . . . . . . . . .  	NUMBER	03D5	
+MCGA_DEVICE  . . . . . . . . . .  	NUMBER	0002	
+MCGA_ENABLE  . . . . . . . . . .  	NUMBER	0002	
+MCGA_EXTM  . . . . . . . . . . .  	NUMBER	03DD	
+MCGA_INDEX . . . . . . . . . . .  	NUMBER	03D4	
+MCGA_MODE  . . . . . . . . . . .  	NUMBER	03D8	
+MCGA_PEL_DATA  . . . . . . . . .  	NUMBER	03C9	
+MCGA_PEL_INDEX . . . . . . . . .  	NUMBER	03C8	
+MCGA_PEL_MASK  . . . . . . . . .  	NUMBER	03C6	
+MCGA_PEL_READ  . . . . . . . . .  	NUMBER	03C7	
+MCGA_STATUS  . . . . . . . . . .  	NUMBER	03DA	
+MDA_CONFIG . . . . . . . . . . .  	NUMBER	03BF	
+MDA_DATA . . . . . . . . . . . .  	NUMBER	03B5	
+MDA_INDEX  . . . . . . . . . . .  	NUMBER	03B4	
+MDA_MODE . . . . . . . . . . . .  	NUMBER	03B8	
+MDA_SEG  . . . . . . . . . . . .  	NUMBER	B000	
+MDA_STATUS . . . . . . . . . . .  	NUMBER	03BA	
+MEMORY_SIZE  . . . . . . . . . .  	NUMBER	0060	
+MEM_DEALLOC  . . . . . . . . . .  	NUMBER	0049	
+MIN_TSM_PRN_ID . . . . . . . . .  	NUMBER	0201	
+MONOCHROME . . . . . . . . . . .  	NUMBER	0007	
+MONO_ANALOG_ATTACHED . . . . . .  	NUMBER	0004	
+MONO_ATTACHED  . . . . . . . . .  	NUMBER	0002	
+MONO_CRT . . . . . . . . . . . .  	NUMBER	0030	
+MONO_MONITOR . . . . . . . . . .  	NUMBER	0000	
+MULTIPLEXER_INT  . . . . . . . .  	NUMBER	002F	
+
+NORMAL_VIDEO . . . . . . . . . .  	NUMBER	0000	
+NOT_CLEAR_CRT  . . . . . . . . .  	NUMBER	0080	
+NUL  . . . . . . . . . . . . . .  	NUMBER	0000	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-10
+
+
+NUM_STATE  . . . . . . . . . . .  	NUMBER	0020	
+NUM_STATUS . . . . . . . . . . .  	NUMBER	0002	
+
+OFF  . . . . . . . . . . . . . .  	NUMBER	0000	
+ON . . . . . . . . . . . . . . .  	NUMBER	0001	
+OPEN_FILE  . . . . . . . . . . .  	NUMBER	003D	
+
+PAD_DBC  . . . . . . . . . . . .  	NUMBER	0044	
+PAD_NORM . . . . . . . . . . . .  	NUMBER	0000	
+PAD_SPE  . . . . . . . . . . . .  	NUMBER	0011	
+PAD_XBS  . . . . . . . . . . . .  	NUMBER	0055	
+PCB_LEN  . . . . . . . . . . . .  	NUMBER	004D	
+POINTS . . . . . . . . . . . . .  	L WORD	0085	BIOS_DATA
+PORT_A . . . . . . . . . . . . .  	NUMBER	0060	
+PORT_B . . . . . . . . . . . . .  	NUMBER	0061	
+PORT_C . . . . . . . . . . . . .  	NUMBER	0062	
+PRINTER_ERROR  . . . . . . . . .  	NUMBER	0029	
+PRINTER_INT  . . . . . . . . . .  	NUMBER	0017	
+PRINT_STRING . . . . . . . . . .  	NUMBER	0009	
+PRN  . . . . . . . . . . . . . .  	ALIAS	 LPT1		
+PRTSC_ERROR  . . . . . . . . . .  	NUMBER	00FF	
+PRTSC_FREE . . . . . . . . . . .  	NUMBER	0000	
+PRTSC_INT  . . . . . . . . . . .  	NUMBER	0005	
+PRTSC_STATUS . . . . . . . . . .  	L BYTE	0100	BIOS_DATA
+PRTSC_WORKING  . . . . . . . . .  	NUMBER	0001	
+PSC_CASE_1 . . . . . . . . . . .  	NUMBER	0001	
+PSC_CASE_2 . . . . . . . . . . .  	NUMBER	0002	
+P_A0_EXP_FUNC  . . . . . . . . .  	NUMBER	0003	
+P_BYPASS_FUNC  . . . . . . . . .  	NUMBER	0001	
+P_DEACT_FUNC . . . . . . . . . .  	NUMBER	0000	
+P_DEF_LINE_SPC_FUNC  . . . . . .  	NUMBER	0008	
+P_INIT_DPCB_FUNC . . . . . . . .  	NUMBER	0006	
+P_INIT_FROM_PCB_FUNC . . . . . .  	NUMBER	0005	
+P_RESET_HT_FUNC  . . . . . . . .  	NUMBER	0004	
+P_SET_INIT_STR_FUNC  . . . . . .  	NUMBER	0007	
+P_TBL_PRN_FUNC . . . . . . . . .  	NUMBER	0002	
+
+READ_FILE  . . . . . . . . . . .  	NUMBER	003F	
+REAL_CURSOR  . . . . . . . . . .  	NUMBER	0008	
+REFRESH_KEY_ENABLE . . . . . . .  	NUMBER	0002	
+REFRESH_WORKING  . . . . . . . .  	NUMBER	0080	
+RESERVED_KEY . . . . . . . . . .  	L BYTE	009F	CODE
+RESERVED_KEY_CALL_ADDR . . . . .  	L DWORD	00A1	CODE
+RESERVED_KEY_CALL_ENABLE . . . .  	NUMBER	0001	
+RESERVED_KEY_ENABLE  . . . . . .  	NUMBER	0020	
+RESET_FLAG . . . . . . . . . . .  	L BYTE	0072	BIOS_DATA
+RIGHT_KEY  . . . . . . . . . . .  	NUMBER	0036	
+ROWS . . . . . . . . . . . . . .  	L BYTE	0084	BIOS_DATA
+ROW_SIZE . . . . . . . . . . . .  	NUMBER	00A0	
+
+SCB_LEN  . . . . . . . . . . . .  	NUMBER	0003	
+SCN_MODE . . . . . . . . . . . .  	L BYTE	00F0	BIOS_DATA
+SCROLL_STATE . . . . . . . . . .  	NUMBER	0010	
+SCROLL_STATUS  . . . . . . . . .  	NUMBER	0004	
+SELECT_FONT1 . . . . . . . . . .  	NUMBER	0002	
+SELECT_FONT2 . . . . . . . . . .  	NUMBER	0003	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-11
+
+
+SELECT_HANDLE  . . . . . . . . .  	L BYTE	00D5	CODE
+SELECT_VCB . . . . . . . . . . .  	L WORD	00D6	CODE
+SEQ_G01  . . . . . . . . . . . .  	NUMBER	000F	
+SEQ_G02  . . . . . . . . . . . .  	NUMBER	000F	
+SEQ_G03  . . . . . . . . . . . .  	NUMBER	0000	
+SEQ_G04  . . . . . . . . . . . .  	NUMBER	0000	
+SEQ_G05  . . . . . . . . . . . .  	NUMBER	0087	
+SEQ_G06  . . . . . . . . . . . .  	NUMBER	0084	
+SEQ_G07  . . . . . . . . . . . .  	NUMBER	0080	
+SEQ_G08  . . . . . . . . . . . .  	NUMBER	0085	
+SEQ_G09  . . . . . . . . . . . .  	NUMBER	0084	
+SEQ_G10  . . . . . . . . . . . .  	NUMBER	0040	
+SEQ_G11  . . . . . . . . . . . .  	NUMBER	0020	
+SEQ_G12  . . . . . . . . . . . .  	NUMBER	0010	
+SET_BREAK_KEY  . . . . . . . . .  	NUMBER	0033	
+SET_MEMBLOCK . . . . . . . . . .  	NUMBER	004A	
+SET_TYPEMATIC_RATE . . . . . . .  	NUMBER	0003	
+SET_VECTOR . . . . . . . . . . .  	NUMBER	0025	
+SHADE_LEVEL_0  . . . . . . . . .  	NUMBER	0000	
+SHADE_LEVEL_1  . . . . . . . . .  	NUMBER	0008	
+SHADE_LEVEL_10 . . . . . . . . .  	NUMBER	000E	
+SHADE_LEVEL_11 . . . . . . . . .  	NUMBER	0014	
+SHADE_LEVEL_12 . . . . . . . . .  	NUMBER	0020	
+SHADE_LEVEL_13 . . . . . . . . .  	NUMBER	002D	
+SHADE_LEVEL_14 . . . . . . . . .  	NUMBER	0032	
+SHADE_LEVEL_15 . . . . . . . . .  	NUMBER	003F	
+SHADE_LEVEL_2  . . . . . . . . .  	NUMBER	000E	
+SHADE_LEVEL_3  . . . . . . . . .  	NUMBER	0014	
+SHADE_LEVEL_4  . . . . . . . . .  	NUMBER	0020	
+SHADE_LEVEL_5  . . . . . . . . .  	NUMBER	002D	
+SHADE_LEVEL_6  . . . . . . . . .  	NUMBER	0032	
+SHADE_LEVEL_7  . . . . . . . . .  	NUMBER	003F	
+SHADE_LEVEL_8  . . . . . . . . .  	NUMBER	0000	
+SHADE_LEVEL_9  . . . . . . . . .  	NUMBER	0008	
+SHIFT_STATUS . . . . . . . . . .  	NUMBER	0002	
+SPACE  . . . . . . . . . . . . .  	NUMBER	0020	
+SPECHAR_ADJUST . . . . . . . . .  	NUMBER	0004	
+SPECIAL_CHAR_PAD . . . . . . . .  	NUMBER	0002	
+SPEC_SELECT_THAI_KEY . . . . . .  	L WORD	00C3	CODE
+START_HANDLE . . . . . . . . . .  	L BYTE	0000	CODE
+START_THAI25_MODE  . . . . . . .  	NUMBER	0003	
+START_VIDEO_HANDLE . . . . . . .  	NUMBER	0000	
+STATUS_FUNC  . . . . . . . . . .  	NUMBER	0053	
+SUMMING_ENABLE . . . . . . . . .  	NUMBER	0002	
+SUPPORT_DL_FONT  . . . . . . . .  	NUMBER	0001	
+SWAP_SCREEN  . . . . . . . . . .  	NUMBER	0040	
+SYSTEM_SCB . . . . . . . . . . .  	L BYTE	0000	CODE
+
+TAB  . . . . . . . . . . . . . .  	NUMBER	0009	
+TERMINATE  . . . . . . . . . . .  	NUMBER	004C	
+TERM_RES . . . . . . . . . . . .  	NUMBER	0027	
+TGA_DEVICE . . . . . . . . . . .  	NUMBER	0001	
+TGA_ENABLE . . . . . . . . . . .  	NUMBER	0001	
+THAI25_COLOR_MODE  . . . . . . .  	NUMBER	0003	
+THAI25_MONO_MODE . . . . . . . .  	NUMBER	0007	
+THAI_FONT  . . . . . . . . . . .  	NUMBER	0001	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-12
+
+
+THAI_MODE  . . . . . . . . . . .  	L BYTE	0093	CODE
+THAI_MODE_8  . . . . . . . . . .  	NUMBER	0008	
+THAI_MODE_9  . . . . . . . . . .  	NUMBER	0009	
+THAI_NUMERIC_KEYPAD_ENABLE . . .  	NUMBER	0004	
+THAI_STATUS  . . . . . . . . . .  	NUMBER	0001	
+THAI_VIDEO . . . . . . . . . . .  	NUMBER	0001	
+TIMER  . . . . . . . . . . . . .  	NUMBER	0040	
+TIMER_INT  . . . . . . . . . . .  	NUMBER	0008	
+TIMER_STATUS . . . . . . . . . .  	NUMBER	0020	
+TOGGLE_REFRESH_MODE_KEY  . . . .  	L BYTE	009B	CODE
+TOGGLE_VIDEO_MODE_KEY  . . . . .  	L BYTE	009E	CODE
+TOTAL_DEVICE . . . . . . . . . .  	NUMBER	0005	
+TRUE . . . . . . . . . . . . . .  	NUMBER	FFFF	
+TSM_MENU_CALL_ADDR . . . . . . .  	L DWORD	00A5	CODE
+TSM_MENU_ENABLE  . . . . . . . .  	NUMBER	0020	
+TSM_MENU_KEY . . . . . . . . . .  	L BYTE	00A0	CODE
+TSM_MENU_KEY_ENABLE  . . . . . .  	NUMBER	0040	
+
+UNCHANGE_CRT . . . . . . . . . .  	NUMBER	0004	
+UNLOCK_MODE  . . . . . . . . . .  	NUMBER	0000	
+UNSAVE_VCB . . . . . . . . . . .  	NUMBER	0002	
+UPDATE_CURSOR  . . . . . . . . .  	NUMBER	0004	
+UPDATE_SCREEN  . . . . . . . . .  	NUMBER	0001	
+UPDATE_STATUS  . . . . . . . . .  	NUMBER	0002	
+USE_BLANK_BG . . . . . . . . . .  	NUMBER	0020	
+USE_COLOR_PAL  . . . . . . . . .  	NUMBER	0080	
+USE_FONT_8X16  . . . . . . . . .  	NUMBER	0010	
+
+VCB0 . . . . . . . . . . . . . .  	L BYTE	0003	CODE
+VCB1 . . . . . . . . . . . . . .  	L BYTE	004B	CODE
+VCB_LEN  . . . . . . . . . . . .  	NUMBER	0048	
+VDO_PRT_SYNC . . . . . . . . . .  	L BYTE	0001	CODE
+VERSION_ID . . . . . . . . . . .  	NUMBER	0100	
+VERSION_ID_FUNC  . . . . . . . .  	NUMBER	0082	
+VGA_ATTRIBUTE_ADDR . . . . . . .  	NUMBER	03C0	
+VGA_ATTRIBUTE_READ . . . . . . .  	NUMBER	03C1	
+VGA_CONFIG_PORT  . . . . . . . .  	NUMBER	46E8	
+VGA_CRT_CO_CONFIG  . . . . . . .  	NUMBER	03DF	
+VGA_CRT_CO_DATA  . . . . . . . .  	NUMBER	03D5	
+VGA_CRT_CO_INDEX . . . . . . . .  	NUMBER	03D4	
+VGA_CRT_CO_MODE  . . . . . . . .  	NUMBER	03D8	
+VGA_CRT_MONO_CONFIG  . . . . . .  	NUMBER	03BF	
+VGA_CRT_MONO_DATA  . . . . . . .  	NUMBER	03B5	
+VGA_CRT_MONO_INDEX . . . . . . .  	NUMBER	03B4	
+VGA_CRT_MONO_MODE  . . . . . . .  	NUMBER	03B8	
+VGA_DEVICE . . . . . . . . . . .  	NUMBER	0003	
+VGA_ENABLE . . . . . . . . . . .  	NUMBER	0004	
+VGA_FEATURE_CONTROL  . . . . . .  	NUMBER	03CA	
+VGA_GRAPHICS_ADDR  . . . . . . .  	NUMBER	03CE	
+VGA_GRAPHICS_DATA  . . . . . . .  	NUMBER	03CF	
+VGA_INPUT_CO_STATUS1 . . . . . .  	NUMBER	03DA	
+VGA_INPUT_MONO_STATUS1 . . . . .  	NUMBER	03BA	
+VGA_MISC_OUTPUT_READ . . . . . .  	NUMBER	03CC	
+VGA_MISC_OUTPUT_WRITE  . . . . .  	NUMBER	03C2	
+VGA_PEL_ADDR_READ  . . . . . . .  	NUMBER	03C7	
+VGA_PEL_ADDR_WRITE . . . . . . .  	NUMBER	03C8	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-13
+
+
+VGA_PEL_DATA . . . . . . . . . .  	NUMBER	03C9	
+VGA_PEL_MASK . . . . . . . . . .  	NUMBER	03C6	
+VGA_SEG  . . . . . . . . . . . .  	NUMBER	A000	
+VGA_SEQUENCE_ADDR  . . . . . . .  	NUMBER	03C4	
+VGA_SEQUENCE_DATA  . . . . . . .  	NUMBER	03C5	
+VGA_VIDEO_ENABLE . . . . . . . .  	NUMBER	03C3	
+VIDEO_CG_FONT_KEY  . . . . . . .  	L BYTE	009A	CODE
+VIDEO_INT  . . . . . . . . . . .  	NUMBER	0010	
+VIDEO_MODE_KEY_ENABLE  . . . . .  	NUMBER	0010	
+VIDEO_NOT_SUPPORT  . . . . . . .  	NUMBER	0000	
+VIDEO_SUPPORT  . . . . . . . . .  	NUMBER	0001	
+
+WAIT_WRITE . . . . . . . . . . .  	NUMBER	0004	
+
+ZERO_SCAN_CODE_ENABLE  . . . . .  	NUMBER	0040	
+
+@CPU . . . . . . . . . . . . . .  	TEXT  0101h		
+@FILENAME  . . . . . . . . . . .  	TEXT  def105		
+@VERSION . . . . . . . . . . . .  	TEXT  510		
+_ACTIVE_PAGE . . . . . . . . . .  	L BYTE	0462	ABS0
+_ADDR_6845 . . . . . . . . . . .  	L WORD	0463	ABS0
+_ALT_TBL_PTR . . . . . . . . . .  	L DWORD	04A8	ABS0
+_CRT_COLS  . . . . . . . . . . .  	L WORD	044A	ABS0
+_CRT_LEN . . . . . . . . . . . .  	L WORD	044C	ABS0
+_CRT_MODE  . . . . . . . . . . .  	L BYTE	0449	ABS0
+_CRT_MODE_SET  . . . . . . . . .  	L BYTE	0465	ABS0
+_CRT_PALETTE . . . . . . . . . .  	L BYTE	0466	ABS0
+_CRT_START . . . . . . . . . . .  	L WORD	044E	ABS0
+_CURSOR_MODE . . . . . . . . . .  	L WORD	0460	ABS0
+_CURSOR_POSN . . . . . . . . . .  	L WORD	0450	ABS0	Length = 0008
+_DISABLE_EXT_BUF . . . . . . . .  	NUMBER	0000	
+_DISABLE_STATUS_KEY  . . . . . .  	NUMBER	0002	
+_DOWNLOAD_FONT . . . . . . . . .  	NUMBER	0005	
+_ENABLE_EXT_BUF  . . . . . . . .  	NUMBER	0001	
+_ENABLE_STATUS_KEY . . . . . . .  	NUMBER	0001	
+_EQUIP_FLAG  . . . . . . . . . .  	L BYTE	0410	ABS0
+_ESC . . . . . . . . . . . . . .  	NUMBER	001B	
+_EXT_INFO  . . . . . . . . . . .  	L BYTE	0489	ABS0
+_EXT_INFO_2  . . . . . . . . . .  	L BYTE	048A	ABS0
+_GET_CHECK_BLANK_MODE  . . . . .  	NUMBER	0000	
+_GET_FONT_LOCK_MODE  . . . . . .  	NUMBER	0003	
+_GET_FONT_MODE . . . . . . . . .  	NUMBER	0000	
+_GET_KCB . . . . . . . . . . . .  	NUMBER	0000	
+_GET_SYSTEM_SCB  . . . . . . . .  	NUMBER	0000	
+_GET_VIDEO_HANDLE  . . . . . . .  	NUMBER	0000	
+_GET_VIDEO_LOCK_MODE . . . . . .  	NUMBER	0003	
+_GET_VIDEO_MODE  . . . . . . . .  	NUMBER	0000	
+_GET_VIDEO_RVCB  . . . . . . . .  	NUMBER	0002	
+_GET_VIDEO_VCB . . . . . . . . .  	NUMBER	0000	
+_INFO  . . . . . . . . . . . . .  	L BYTE	0487	ABS0
+_INFO_3  . . . . . . . . . . . .  	L BYTE	0488	ABS0
+_K_EXTENDED_BUFFER . . . . . . .  	NUMBER	0009	
+_K_GET_INSTALLED_STATE . . . . .  	NUMBER	0000	
+_K_GET_SET_KCB . . . . . . . . .  	NUMBER	000B	
+_K_INPUT_MODE_LOCK . . . . . . .  	NUMBER	0002	
+_K_KB_FEATURES . . . . . . . . .  	NUMBER	0008	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-14
+
+
+_K_KB_HOT_KEYS . . . . . . . . .  	NUMBER	0007	
+_K_RESERVED_KEY_CALL . . . . . .  	NUMBER	0003	
+_K_SET_KEYPAD_MODE . . . . . . .  	NUMBER	0005	
+_K_SET_THAI_KB_MAPPINGS  . . . .  	NUMBER	0006	
+_K_SOUND_TONE  . . . . . . . . .  	NUMBER	0004	
+_K_THAI_STATUS . . . . . . . . .  	NUMBER	0001	
+_K_TSM_MENU  . . . . . . . . . .  	NUMBER	000A	
+_NORMAL_KEYPAD_MODE  . . . . . .  	NUMBER	0000	
+_POINTS  . . . . . . . . . . . .  	L WORD	0485	ABS0
+_PRTSC_STATUS  . . . . . . . . .  	L BYTE	0500	ABS0
+_P_A0_EXPANSION_MODE . . . . . .  	NUMBER	0008	
+_P_BYPASS_MODE . . . . . . . . .  	NUMBER	0007	
+_P_DEACT_TPD . . . . . . . . . .  	NUMBER	0002	
+_P_DEF_TAB_SETTINGS  . . . . . .  	NUMBER	0009	
+_P_DPCB  . . . . . . . . . . . .  	NUMBER	0006	
+_P_GET_INSTALLED_STATE . . . . .  	NUMBER	0000	
+_P_GET_ORG_VECTOR  . . . . . . .  	NUMBER	0003	
+_P_INSTALL_TPD . . . . . . . . .  	NUMBER	0001	
+_P_PCB . . . . . . . . . . . . .  	NUMBER	0005	
+_P_SET_INIT_STR  . . . . . . . .  	NUMBER	000A	
+_P_TBL_PRINTING_MODE . . . . . .  	NUMBER	0004	
+_RESTORE_SCREEN  . . . . . . . .  	NUMBER	0002	
+_ROWS  . . . . . . . . . . . . .  	L BYTE	0484	ABS0
+_SAVE_SCREEN . . . . . . . . . .  	NUMBER	0001	
+_SET_CHECK_BLANK_MODE  . . . . .  	NUMBER	0001	
+_SET_FONT_LOCK_MODE  . . . . . .  	NUMBER	0004	
+_SET_FONT_MODE . . . . . . . . .  	NUMBER	0001	
+_SET_KCB . . . . . . . . . . . .  	NUMBER	0001	
+_SET_STATUS_KEY  . . . . . . . .  	NUMBER	0000	
+_SET_SYSTEM_SCB  . . . . . . . .  	NUMBER	0001	
+_SET_VIDEO_HANDLE  . . . . . . .  	NUMBER	0001	
+_SET_VIDEO_LOCK_MODE . . . . . .  	NUMBER	0004	
+_SET_VIDEO_MODE  . . . . . . . .  	NUMBER	0001	
+_SET_VIDEO_VCB . . . . . . . . .  	NUMBER	0001	
+_SYS_CHANNEL_NUM . . . . . . . .  	NUMBER	0000	
+_S_DEACTIVATE  . . . . . . . . .  	NUMBER	0001	
+_S_GET_INSTALLED_STATE . . . . .  	NUMBER	0000	
+_S_SYSTEM_SCB  . . . . . . . . .  	NUMBER	0002	
+_TKM_CHANNEL_NUM . . . . . . . .  	NUMBER	0002	
+_TOGGLE_CHECK_BLANK_MODE . . . .  	NUMBER	0002	
+_TOGGLE_FONT_MODE  . . . . . . .  	NUMBER	0002	
+_TOGGLE_SCREEN . . . . . . . . .  	NUMBER	0000	
+_TOGGLE_VIDEO_MODE . . . . . . .  	NUMBER	0002	
+_TPM_CHANNEL_NUM . . . . . . . .  	NUMBER	0003	
+_TSM_MUX_NUM . . . . . . . . . .  	NUMBER	00E7	
+_TVM_CHANNEL_NUM . . . . . . . .  	NUMBER	0001	
+_UNLOCK  . . . . . . . . . . . .  	NUMBER	0000	
+_V_CG_FONT . . . . . . . . . . .  	NUMBER	0004	
+_V_CHECK_BLANK . . . . . . . . .  	NUMBER	0005	
+_V_DEBUG_SUPPORT . . . . . . . .  	NUMBER	0008	
+_V_DISPLAY_STATUS  . . . . . . .  	NUMBER	0006	
+_V_GET_INSTALLED_STATE . . . . .  	NUMBER	0000	
+_V_MODE  . . . . . . . . . . . .  	NUMBER	0003	
+_V_VIDEO_HANDLE  . . . . . . . .  	NUMBER	0001	
+_V_VIDEO_VCB . . . . . . . . . .  	NUMBER	0002	
+_V_WINDOW_SUPPORT  . . . . . . .  	NUMBER	0007	
+Microsoft (R) Macro Assembler Version 5.10                  11/10/88 13:55:2
+                                                             Symbols-15
+
+
+
+
+   1474 Source  Lines
+   1474 Total   Lines
+    749 Symbols
+
+  46144 Bytes symbol space free
+
+      0 Warning Errors
+      8 Severe  Errors

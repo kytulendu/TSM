@@ -1,0 +1,396 @@
+
+    
+
+            ADDITIONAL INFORMATION
+    1           Using TSM with current softwares
+    1.1             Normal Batch Procedure
+    1.1.1               AUTOEXEC.BAT
+                            ขั้นตอนเพิ่มเติมจาก DOS default คือการ load TSM เข้าในระบบ 
+                            รายละเอียดของลำดับคำสั่งจะเป็นดังนี้คือ
+                            
+                                tsm; date; time; cls; vol; ver
+                            
+                            สำหรับระบบที่ใช้ hard-disk  สิ่งที่จะกำหนดเพิ่มเติมคือการกำหนด
+                            path environment ให้สามารถเรียกโปรแกรมในกลุ่มของ DOS และ TSM
+                            ได้ทันที
+    
+    1.1.2               Sahaviriya Word 2.0
+                            SW สามารถทำงานร่วมกับ TSM ได้ทันทีโดยไม่ต้องดัดแปลง
+    
+    1.1.3               Application-8
+                            การใช้ application-8 กับ TSM จะตั้งสมมติฐานว่า  ในระบบขณะนั้นใ
+                            TSM และมี printer driver อยู่  แต่เมื่อเข้าสู่โปรแกรมจะต้องเป็
+                            การแสดงผลแบบไทยปกติ (text mode) เท่านั้น (ห้ามการใช้ hot-key ส
+                            display mode)  และต้องไม่มี printer driver ค้างอยู่ในระบบ 
+                            เพราะจริงๆ แล้ว  สิ่งที่ application กลุ่มนี้ต้องการจาก TSM
+                            ก็คือการที่สามารถสลับแป้นพิมพ์ให้สามารถป้อนอักษรไทยได้เท่านั้น
+    
+    1.1.3.1                 TSM.CFG
+                                จะต้องมีใน current directory เพื่อกำหนดให้ TSM ทำงานเทียบเ
+                                THAIKEY4 เท่านั้น  และจะต้องไม่สั่ง automatic load printer
+                                ใดๆ ทั้งสิ้น
+    
+    1.1.3.2                 batch
+                                tsm /d  ; remove any printer driver
+                                tsm     ; load tsm again
+                                ...     ; run
+    
+    1.1.4               Lotus 2.01a, dBASE III+, and other TSM-oriented
+                            การกำหนดขั้นตอนสำหรับโปรแกรมกลุ่มนี้  จะสามารถรับช่วงต่อจาก
+                            application-8 ซึ่งถอน printer driver ออกจากระบบแล้วได้ 
+                            ขณะเดียวกันก็จะคงระดับความสามารถไว้เทียบเท่ากับรุ่นเดิมที่ใช้
+                            thaikey4 และ tgaxface
+    
+    1.1.4.1                 TSM.CFG
+                                กรณีที่ต้องการให้มี TSM.CFG โดยอาจจะอยู่ใน current หรือ TS
+                                directory (set TSM=...)  ในส่วนของ printer driver ควรจะกำห
+                                parameter ต่างๆ ให้ตรงกับ printer ที่ใช้อยู่กับ work-stati
+    
+    1.1.4.2                 TP.COM
+                                เป็น copy ของ printer driver รุ่นที่ตรงกับที่ใช้อยู่กับ wo
+                                station นั้นๆ  file นี้ควรจะมีอยู่เพียงหนึ่งเดียวในระบบ 
+    
+    1.1.4.3                 batch
+                                tsm     ; re-initialize parameters
+                                tp      ; load printer driver
+                                ...     ; run
+
+     1 (Jun.07/88  ) ADDITIONAL INFORMATION
+
+
+
+
+
+
+
+
+
+    
+
+    
+    1.2             Files in effect
+    1.2.1               MENU.COM, LINESPC.COM
+                            เป็น batch utility สำหรับติดตั้ง printer driver ก่อนที่จะเข้าส
+                            Thai Lotus/dBASE  ซึ่งในส่วนนี้สามารถกระทำได้เองโดย TSM 
+                            ดังนั้นสามารถลบออกจากระบบได้
+    
+    1.2.2               THAIKEY4.COM, TGAXFACE.COM
+                            Driver สองตัวนี้ สามารถยกเลิกและลบออกได้ในกรณีที่จะใช้ TSM
+                            ทั้งหมด  แต่ถ้าหากจะต้องคงไว้ก็ควรจะย้ายไปไว้ที่ executable pa
+                            (set path=...) เพื่อให้เหลือไว้เพียงชุดเดียวในระบบ (เสนอแนะ :
+                            อาจเก็บไว้ใน directory เดียวกับ TSM ซึ่งเป็น Thai driver เหมือ
+                            กัน)
+    
+    1.2.3               TP.COM
+                            เนื่องจากการกำหนด batch procedure ยังคงให้ TSM
+                            ทำงานในลักษณะเดียวกับ THAIKEY4/TGAXFACE อยู่  กล่าวคือไม่ให้ T
+                            ถือ default ให้ทำ auto-load printer driver  ดังนั้นในส่วนของ
+                            printer option จึงเพียงแต่กำหนด initial parameter เท่านั้น 
+                            TP.COM จึงยังต้องคงไว้  อย่างไรก็ตาม  file นี้ควรจะเป็น copy ข
+                            printer driver ที่ตรงกับ work-station นั้นๆ  และควรมี TP.COM
+                            ไว้เพียงตัวเดียวที่ executable path (set path=...) ด้วย
+    
+    1.2.4               TSM.CFG
+                            Configuration file ของ TSM ควรจะมีอยู่ประจำ directory ของ pack
+                            ต่างๆ  และที่ root directory สำหรับตอน boot
+    
+    2           Handling TGAXFACE-application
+    2.1             Directly run under TSM
+                        วิธีนี้คือใช้ TSM แทน TGAXFACE ไปตรงๆ เลย  ดังนั้นขั้นตอนต่างๆ
+                        ที่ใช้ก็จะเป็นเช่นเดียวกับ application ที่ใช้ TSM  อย่างไรก็ตาม 
+                        การใช้วิธีนี้จะเสี่ยงต่อ side-effect ที่จะเกิดขึ้น  โดยเฉพาะเมื่อ
+                        application นั้นๆ ใช้บาง function call ที่จัดการกับ memory
+                        ในส่วนที่เกี่ยวข้องกับ display โดยตรง
+    
+    2.2             Toggle between TSM and TGAXFACE
+                        วิธีนี้จะพยายามคง THAIKEY4/TGAXFACE ไว้  และกำหนด batch procedure
+                        ให้สลับกับ TSM ไปเรื่อยๆ  ซึ่งหมายความว่าทั้ง batch
+                        ของโปรแกรมกลุ่ม TSM และ TGAXFACE
+                        จะต้องต่างไปจากปกติของลูกค้าส่วนใหญ่  ดังนั้นวิธีนี้จึงควรพิจารณา
+                        customize ให้กับลูกค้าเป็นรายๆ ไป
+    
+    2.2.1               batch
+    2.2.1.1                 TSM -> TGAXFACE
+                                tsm /d  ; remove existing TSM
+                                thaikey4
+                                tgaxface
+                                tp
+                                btrieve ; if required
+                                ...     ; run
+                                ...     ; try to unload BTRIEVE
+    
+    2.2.1.2                 TGAXFACE -> TSM
+
+     2 (Jun.07/88  ) ADDITIONAL INFORMATION
+
+
+
+
+
+
+
+
+
+    
+
+                                tp /d   ; remove printer driver
+                                tgaxface /d
+                                thaikey4 /d
+                                tsm     ; load TSM
+                                tp      ; if not auto-loaded by TSM
+                                ...     ; run
+    
+    2.2.1.3                 CLRTSR.BAT
+                                เป็นทางเลือกอีกทางหนึ่งในกรณีที่ยังต้องการคง THAIKEY4/TGAX
+                                เอาไว้  และใช้ batch procedure ชุดเดิม (ปกติ) ได้ 
+                                วิธีนี้ผู้ใช้จะต้องเพิ่มอีกขั้นตอนหนึ่งในการสั่งงานระหว่าง
+                                application เพื่อรื้อ driver ต่างๆ ออกจากระบบให้หมด 
+                                ซึ่งโดยทั่วไปจะเรียงตามลำดับดังนี้
+    
+                                btrieve (ถ้ามี)
+                                tp
+                                tgaxface
+                                thaikey4
+                                tsm
+    2.2.2               installation
+                            TSM, THAIKEY4, TGAXFACE และ TP ตลอดจน BTRIEVE (ถ้ามี)
+                            ควรจะจัดเก็บใน executable path (set path=...)
+                            ซึ่งสามารถเรียกใช้งานได้ทันที  และแต่ละ file ก็ควรจัดให้มีเพีย
+                            file เดียวในระบบ  การติดตั้งโดยการทำ copy ไว้ประจำ directory ข
+                            application ต่างๆ นั้นควรพยายามหลีกเลี่ยง 
+                            เนื่องจากจะทำให้เกิดความลำบากต่อการ update
+                            และเป็นเหตุนำไปสู่ความสับสนได้ในที่สุด
+    
+    2.3             Recompile to be used with TSM
+                        วิธีนี้จะเป็นวิธีที่ดีและสมบูรณ์ที่สุด 
+                        แต่ก็จะต้องผ่านขั้นตอนรายละเอียดในกระบวนการ update
+                        พอสมควรแม้ว่าจะมี resource ต่างๆ พร้อมอยู่ก็ตาม 
+                        ดังนั้นวิธีนี้จะเป็นทางเลือกสุดท้ายและจะทำการพิจารณาเป็นรายๆ ไป
+    
+    3           Hints for TSM option
+                    ในหัวข้อนี้จะแนะนำถึง option ต่างๆ อันเป็น feature ของ TSM
+                    เหนือจากระดับของ THAIKEY4/TGAXFACE ซึ่งสามารถกำหนดไว้ได้ใน
+                    configuration file คือ TSM.CFG  อย่างไรก็ตาม  แม้ว่าการที่มี
+                    TSM.CFG จะทำให้สามารถ customize TSM ให้เหมาะสมกับ application
+                    หนึ่งๆ มากขึ้น (และลัดขั้นตอนต่างๆ ให้เร็วขึ้น) 
+                    ผู้ใช้ก็จะต้องพึงระลึกไว้ด้วยว่า การเปลี่ยน initial parameter ของ
+                    TSM อาจทำให้ไม่สอดคล้องกับ batch procedure ต่างๆ ที่ทางฝ่าย S/W
+                    (และ R&D) กำหนดไว้  ดังนั้นโดยทั่วไปแล้ว
+                    ผู้ใช้จึงไม่ควรสร้างหรือเปลี่ยนแปลง TSM.CFG ที่มีอยู่
+                    ก่อนที่จะมีความเข้าใจในขั้นตอนการทำงานของ TSM
+                    และโดยเฉพาะเมื่อจะยังคงใช้ batch procedure เดิมที่จัดไว้ให้
+    
+    3.1             Automatic Printer Loading
+                        ทุกครั้งที่ผู้ใช้สั่งเรียก TSM  โปรแกรมจะตรวจสอบดูว่าในระบบมี TSM
+                        อยู่เรียบร้อยแล้วหรือไม่  ซึ่งถ้า TSM ค้างในระบบอยู่ก่อนแล้ว 
+                        โปรแกรมจะไม่ยอมเรียก printer driver (อีกครั้งหนึ่ง) 
+                        แต่ถ้าตรวจไม่พบ (ซึ่ง TSM ก็จะ load ตัวเองเข้าในระบบ)  ในกรณีนี้
+                        TSM สามารถเรียก printer driver ให้ load ตามเข้ามาได้
+
+     3 (Jun.07/88  ) ADDITIONAL INFORMATION
+
+
+
+
+
+
+
+
+
+    
+
+    
+    3.2             Keyboard Layout Toggle
+    3.2.1               Main Layout
+                            การสลับชุดอักษรบนแป้นพิมพ์หลักสามารถเลือก hot-key ได้คือ Alt,
+                            ScrollLock, และ Alt-Space ซึ่งมีข้อดีข้อเสียต่างกัน  การกด Alt
+                            เพียงปุ่มเดียวแม้จะกดได้ง่ายที่สุดแต่ก็อาจทำให้สับสนได้ง่ายเมื
+                            software ที่ใช้ Alt-key combination เป็น function key ต่างๆ  ส
+                            ScrollLock ซึ่งเป็นแบบที่ใช้อยู่เดิมจะอยู่ห่างจากแป้นพิมพ์หลัก
+                            ดังนั้นจะขาดความต่อเนื่องเพราะผู้ใช้จะต้องยกมือจากตำแหน่งวางนิ
+                            (โดยเฉพาะเมื่อเป็นงานลักษณะของการทำ data entry)  สำหรับ Alt-Sp
+                            นั้นจะสับสนน้อยกว่า Alt เฉยๆ  แต่ก็จะไม่เป็นแบบกดปุ่มเดียว 
+                            และมีลักษณะเป็น function key มากกว่า hot-key
+                            (ซึ่งไม่มีการส่งข้อมูลไปยัง DOS keyboard buffer)  จึงอาจตรงกับ
+                            function key ในบาง software ได้
+    
+    3.2.2               Keypad Layout
+                            การสลับชุดอักษรของ keypad จะเป็นไปดังนี้คือ 
+                            ชุดตัวเลขจะเปลี่ยนระหว่างอารบิค-ไทยตามสถานะของแป้นพิมพ์หลัก 
+                            ส่วนชุดอักษรเส้นจะสามารถสลับกับชุดตัวเลขได้โดยกด Alt-Left
+                            (ดังนั้นจะต้องสังเกต NumLock status ด้วยว่า OFF หรือไม่  การกด
+                            hot-key นี้ในขณะที่ NumLock ON จะกลายเป็น Alt-4
+                            ซึ่งเท่ากับว่าเป็นการป้อนตัวอักษรซึ่งมีค่า ASCII=4 ให้กับระบบ)
+    
+    3.3             Display Mode
+                        Hot-Key และ parameter ต่างๆ ที่เกี่ยวข้องกับการแสดงผลทางจอภาพ 
+                        เกือบทั้งหมดจะทำงานเฉพาะกับ display mode หนึ่งๆ เท่านั้น (แบบ
+                        text ปกติ หรือแบบจัดตำแหน่งอัตโนมัติ)  ใน display mode
+                        ที่ไม่สอดคล้องกัน TSM จะ disable hot-key นั้นๆ โดยอัตโนมัติ
+    
+    4           Glossary
+    4.1             สมอ., มอก., TISI : รหัส_
+                        สำนักงานมาตรฐานอุตสาหกรรม,
+                        มาตรฐานอุตสาหกรรม,
+                        Thailand Industrial Standard Institute
+                        
+                        โดยทั่วไปหมายถึงรหัสอักษรตามมาตรฐาน ASCII ซึ่งกำหนดเพิ่มเติม
+                        (แต่ไม่ทั้งหมด) โดย สมอ.
+    
+    4.2             ไทยจัดระดับของสหวิริยาฯ : การแสดงผลแบบ_
+                        เป็นวิธีการแสดงผลที่สหวิริยาฯ พัฒนาขึ้นเพื่อใช้กับภาษาไทยโดยตรง 
+                        ซึ่งจะมีความสมบูรณ์และพร้อมสำหรับ application
+                        ซึ่งมีการประมวลผลภาษาไทยมากกว่าการแสดงผลแบบจัดตำแหน่งอัตโนมัติ
+    
+    4.3             จัดตำแหน่งอัตโนมัติ : การแสดงผลแบบ_
+                        เป็น display mode หนึ่งที่ TSM จัดเตรียมไว้ 
+                        โดยวิเคราะห์จากข้อมูลเดิมของจอภาพซึ่งเป็นแบบ 80 character
+                        ต่อบรรทัด  และนำมาแสดงผลใหม่ (refresh) ให้มีการจัดระดับสระ,
+                        วรรณยุกต์ต่างๆ ตามลักษณะภาษาไทย โดยทั่วไปการแสดงผลวิธีนี้จะใช้กับ
+                        software (จากต่างประเทศ) ที่มีความต้องการเพียงแสดงข้อความภาษาไทย
+                        และไม่มุ่งหวังความสมบูรณ์ทางการประมวลผลภายในมากนัก
+    
+    4.4             จัดวรรคตอนอัตโนมัติ
+                        เป็นเทคนิคอย่างหนึ่งในการแสดงผลแบบจัดตำแหน่งอัตโนมัติ 
+
+     4 (Jun.07/88  ) ADDITIONAL INFORMATION
+
+
+
+
+
+
+
+
+
+    
+
+                        สืบเนื่องจากการจัดระดับอักษรภาษาไทยในบรรทัด  ทำให้ตำแหน่ง column
+                        เยื้องไปจากปกติที่ระบบรู้จัก  TSM จะสามารถกำหนดขอบเขตว่า ข้อความ
+                        (หรืออักษร) ที่อยู่ประชิดกันเป็นข้อความต่างกลุ่มกัน 
+                        และควรคืนไปไว้ยังตำแหน่งเดียวกับที่ระบบรู้จัก 
+                        โดยเลือกพิจารณาได้จากกรณีต่อไปนี้
+                        
+                        ๏ เมื่อเว้นระยะห่าง (blank) เกินกว่าที่กำหนด
+                        ๏ เมื่อพบว่าเป็นตัวอักษรเส้น
+                        ๏ เมื่อพบว่าลักษณะ (attribute) ในการแสดงผลเปลี่ยนไป
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     5 (Jun.07/88  ) ADDITIONAL INFORMATION
+
+
+
+
+
+
+
+
+
+    
+
+            ADDITIONAL INFORMATION . . . . . . . . . . . . . . . . . .1
+    1           Using TSM with current softwares . . . . . . . . . . .1
+    1.1             Normal Batch Procedure . . . . . . . . . . . . . .1
+    1.1.1               AUTOEXEC.BAT . . . . . . . . . . . . . . . . .1
+    1.1.2               Sahaviriya Word 2.0. . . . . . . . . . . . . .1
+    1.1.3               Application-8. . . . . . . . . . . . . . . . .1
+    1.1.4               Lotus 2.01a, dBASE III+, and other TSM-orient.1
+    1.2             Files in effect. . . . . . . . . . . . . . . . . .2
+    1.2.1               MENU.COM, LINESPC.COM. . . . . . . . . . . . .2
+    1.2.2               THAIKEY4.COM, TGAXFACE.COM . . . . . . . . . .2
+    1.2.3               TP.COM . . . . . . . . . . . . . . . . . . . .2
+    1.2.4               TSM.CFG. . . . . . . . . . . . . . . . . . . .2
+    2           Handling TGAXFACE-application. . . . . . . . . . . . .2
+    2.1             Directly run under TSM . . . . . . . . . . . . . .2
+    2.2             Toggle between TSM and TGAXFACE. . . . . . . . . .2
+    2.2.1               batch. . . . . . . . . . . . . . . . . . . . .2
+    2.2.2               installation . . . . . . . . . . . . . . . . .3
+    2.3             Recompile to be used with TSM. . . . . . . . . . .3
+    3           Hints for TSM option . . . . . . . . . . . . . . . . .3
+    3.1             Automatic Printer Loading. . . . . . . . . . . . .3
+    3.2             Keyboard Layout Toggle . . . . . . . . . . . . . .4
+    3.2.1               Main Layout. . . . . . . . . . . . . . . . . .4
+    3.2.2               Keypad Layout. . . . . . . . . . . . . . . . .4
+    3.3             Display Mode . . . . . . . . . . . . . . . . . . .4
+    4           Glossary . . . . . . . . . . . . . . . . . . . . . . .4
+    4.1             สมอ., มอก., TISI : รหัส_ . . . . . . . . . . . . .4
+    4.2             ไทยจัดระดับของสหวิริยาฯ : การแสดงผลแบบ_. . . . . .4
+    4.3             จัดตำแหน่งอัตโนมัติ : การแสดงผลแบบ_. . . . . . . .4
+    4.4             จัดวรรคตอนอัตโนมัติ. . . . . . . . . . . . . . . .4
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     6 (Jun.07/88  ) ADDITIONAL INFORMATION
+
+
+
+
+
+
+
+

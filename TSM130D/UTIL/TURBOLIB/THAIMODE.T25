@@ -1,0 +1,67 @@
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; Routine Name       : __ThaiMode
+; File    Name       : THAIMODE.T25
+; Version Number     : 1.03
+; Created By         : Supoat Satirapaputkun
+; Modified By        :
+; Date Create        : 15/01/87  Time  8:30:00
+; Date Last Modified : 14/04/88  Time  9:30:00
+; Hardware           : IBM PC,XT,AT or compatible + PS/2
+; Operating System   : MsDos,PcDos 2.xx or higher
+; Developing Tools   : Turbo Pascal (BCD) 3.01 A
+;
+; Function           : Initialize the screen mode to thai mode
+;
+; Requirement        : Definition/Declaration files
+;                         GLOBAL.DF
+}
+
+procedure __ThaiMode;
+
+procedure __ThaiConOut;                { New ConOut procedure           }
+
+  begin {__ThaiConOut}
+    inline
+       ($EB/$01/$90/$58/$5A/$50/$52/$55/$52/$BE/$A3/$02/$FF/$D6/$58/$3C/
+        $0D/$75/$06/$8A/$16/$04/$00/$EB/$70/$3C/$0A/$75/$0B/$FE/$C6/$2E/
+        $3A/$36/$6B/$01/$72/$63/$EB/$47/$3C/$08/$75/$0A/$3A/$16/$04/$00/
+        $74/$57/$FE/$CA/$EB/$53/$3C/$07/$75/$08/$B4/$0E/$32/$FF/$CD/$10/
+        $EB/$4D/$52/$B4/$09/$32/$FF/$B9/$01/$00/$8A/$1E/$08/$00/$CD/$10/
+        $5A/$B4/$83/$CD/$10/$0A/$E4/$74/$30/$FE/$C2/$2E/$3A/$16/$6A/$01/
+        $72/$27/$8A/$16/$04/$00/$FE/$C6/$2E/$3A/$36/$6B/$01/$72/$1A/$FE/
+        $CE/$52/$B8/$01/$06/$8A/$3E/$08/$00/$8B/$0E/$04/$00/$2E/$8B/$16/
+        $6A/$01/$FE/$CE/$FE/$CA/$CD/$10/$5A/$B4/$02/$32/$FF/$CD/$10/$5D/
+        $80/$3E/$94/$01/$01/$75/$18/$4C/$BE/$53/$08/$FF/$D6/$74/$10/$4C/
+        $BE/$6C/$08/$FF/$D6/$3C/$13/$75/$06/$4C/$BE/$6C/$08/$FF/$D6/$58/
+        $C3)
+  end; {__ThaiConOut}
+
+  begin {__ThaiMode}
+
+    TextMode;
+    ConOutPtr   := ofs(__ThaiConOut)+12;{ Change I/O Console Output     }
+    with _DosReg do
+      begin
+        Intr($11,_DosReg);              { Get Equipment flag		}
+	if (_Al and $30) = $30  then
+	    _Dl := $07			{ Set monochrome display	}
+	else
+	    _Dl := $03;       	  	{ Set color display		}
+
+	_Ah := $E7;			{ TSM MUX. Number		}
+	_Bh := $01;			{ TSM Video Channel             }
+	_Al := $01;			{ Video Handle function         }
+	_Bl := $01;			{ Set Hnadle subfunction	}
+	_Dh := $03;			{ Set Thai 25 line mode		}
+	_Cx := $0818;			{ Mode option			}
+        Intr(_MUX,_DosReg);             { Call TSM			}
+		
+	_Ah := $00;			{ Set Video mode 		}
+	_Al := _Dl;			{ CRT Mode 			}
+	inline($CC);
+        Intr(_VIDEO,_DosReg);           { Call Video interrupt          }
+      end;
+    _CrtMode    := 8;			{ Change CRT mode in turbo      }
+
+  end;  {__ThaiMode}
+

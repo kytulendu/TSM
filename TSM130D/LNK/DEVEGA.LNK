@@ -1,0 +1,18 @@
+DEVOBJ\v-ft8x14.obj  +DEVOBJ\v-f25buf.obj +
+DEVOBJ\d-ega.obj     +DEVOBJ\tsm-l.obj    +
+DEVOBJ\tsm-e.obj     +DEVOBJ\tsm&lib.obj  +
+DEVOBJ\tsm-s.obj     +DEVOBJ\tsm-v.obj    +
+DEVOBJ\tsm-k.obj     +DEVOBJ\tsm-p.obj    +
+DEVOBJ\tsm-e2.obj    +DEVOBJ\v-edata.obj  +
+DEVOBJ\v-cbios.obj   +DEVOBJ\v-ebios.obj  +
+DEVOBJ\v-cwrite.obj  +DEVOBJ\v-ewrite.obj +
+DEVOBJ\v-thai25.obj  +DEVOBJ\v-t25rf.obj  +
+DEVOBJ\v-t25ex.obj   +DEVOBJ\v-tosx.obj   +
+DEVOBJ\v-thairf.obj  +DEVOBJ\v-trftm.obj  +
+DEVOBJ\v-trfex.obj   +DEVOBJ\v-video.obj  +
+DEVOBJ\v-prtsc.obj   +DEVOBJ\v-data.obj   +
+DEVOBJ\tsm-i.obj     +DEVOBJ\devmain.obj  +
+DEVOBJ\v-ft25e.obj
+DEVEXE\tsmega.exe
+DEVEXE\tsmega.map/map;
+

@@ -1,0 +1,26 @@
+summery changes from TSM 1.05 to TSM 1.10
+=========================================
+	- change default pad blank from 2 to 3 blank
+	- default disable extended keyboard buffer
+	- always turn off real cursor in VGA,MCGA and EGA (bug)
+	- change install and unstall message
+	- fixed bug on BIOS XT
+	- support underline attribute on TGA for Korngan new thai card
+
+	- add & correct command line switch
+		-* add /PB option to set printer check blank
+		-* add /VD option to toggle screen mode by ALT_END
+		-* add option correct crt start offset (/AF)
+		-* make /C option on EGA to change high-light attribute
+		-* correct bug of /VT (set video type)
+		- correct bug on /D option for all TSM 1.06x can't
+		  deactivate TSM previous version 
+		-* correct vdo_prt_sync when activate handle
+
+	- add function for IBM emulation program version 3,
+	  UNIX emulation program, and POLYCOMM program
+		-* add int 10h save & restore screen in refresh mode
+		-* add int 10h function 0a0h, 0a1h for set & set busy
+		-* add int 10h function 0a2h for select update row
+		-* add int 10h function 0a2h for request update row
+

@@ -1,0 +1,12 @@
+
+
+	Remap keyboard ASCII code
+	=========================
+	For TSM 1.05 monochrome (size 26767 bytes)
+	data at offset		ASCII	   English Key
+		2704h		0E5h		`		
+		2705h		0FAh		~ (shift key)
+		2708h 		0A3h		\
+		2709h 		0A5h		| (shift key)
+	
+

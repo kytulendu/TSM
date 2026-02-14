@@ -1,0 +1,107 @@
+{
+; NAME     Global definition (commercial version)
+; FILE     GLOBAL.DF : SIC's coding style
+; SYSTEM   TURBO PASCAL 3.01
+; MAKE     including in main files prior to other SIC routines
+;
+; ** 1.00 FEB.14/87 -- VI S.prasit, Supoat S.pipatkul
+; Declaration of common constants, types and variables; eliminated
+;  & rearranged from internal version -- 'GLOBAL.DEF' intentionally
+;  for commercial distribution.
+;
+; These words have no definition but should be reserved for future:
+;  _YES = $FFFF; _NO  = 0;
+;  _NUL = $00;   _NIL = #00;
+;  _FF  = $0C;
+;  _STDIN  = 0;
+;  _STDOUT = 1;
+;  _STDERR = 2;
+;  _STDAUX = 3;
+;  _STDPRN = 4;
+;  _VoidC, _VoidI, _VoidR, _VoidB -- dummy variables for receiving
+;   unused value returned from a function.
+;
+; ** 1.01 MAY.20/87 -- VI S.prasit
+; Define _CLICK
+;
+; ** 1.02 SEP.01/87 -- Supoat Satirapiputkun
+; Define _ScnMode
+;
+; ** 1.03 APR.14/88 -- Supoat Satirapiputkun
+; Use with TSM
+}
+
+{* APPLICATION SECTION ******************************************************}
+const
+  {
+  ; ASCII & scan code representation defined as integer
+  ; Control key is named in pattern "_Cxxx"
+  }
+  _ESC  =  $1B;
+  _BEL  =  $07;
+  _EOF  =  $1A;  { end-of-file     }
+  _CR   =  $0D;  { carriage return }
+  _LF   =  $0A;  { line feed       }
+  _TAB  =  $09;  { horizontal tab  }
+  _BS   =  $08;  { back space      }
+  _CBS  =  $7F;  { ASCII's DEL     }
+  _HOME = $147;
+  _END  = $14F;
+  _LFT  = $14B; _CLFT = $173;
+  _RGT  = $14D; _CRGT = $174;
+  _UP   = $148; _PGUP = $149;
+  _DN   = $150; _PGDN = $151;
+  _INS  = $152;
+  _DEL  = $153;
+  _F1   = $13B; _F2   = $13C;
+  _F3   = $13D; _F4   = $13E;
+  _F5   = $13F; _F6   = $140;
+  _F7   = $141; _F8   = $142;
+  _F9   = $143; _F10  = $144;
+  {
+  ; video & cursor attributes
+  }
+  _NORMAL     = 0; _BLINK     = 3;
+  _HIGHLIGHT  = 1; _HIGHBLINK = 4;
+  _REVERSE    = 2; _REVBLINK  = 5;
+  _FULLSIZE   = 2;
+  _HALFSIZE   = 3;
+  _UNDERSCORE = 4;
+  {
+  ; Miscelleneous
+  }
+  _OFF      = 0;
+  _ON       = 1;
+
+const
+  _CLICK :boolean = FALSE;
+
+type
+  _String  = string[255];
+
+{* INTERNAL SECTION *********************************************************}
+const
+  {
+  ; system interrupt vectors
+  }
+  _MUX     = $2F;  { Multiplexer function request }
+  _DOS     = $21;  { DOS function request }
+  _VIDEO   = $10;  { BIOS video service   }
+  _BIOSPRT = $17;  { BIOS printer service }
+
+type
+  _RegPack   = record
+    case integer of
+      1: (_Ax,_Bx,_Cx,_Dx,_Bp,_Si,_Di,_Ds,_Es,_Flags : integer);
+      2: (_Al,_Ah,_Bl,_Bh,_Cl,_Ch,_Dl,_Dh            : byte);
+  end;
+
+var
+  _AttribScn     :byte absolute  DSeg:$0008;  { Turbo Attribute flag }
+  _CrtMode       :byte absolute  DSeg:$0006;  { Turbo Crt Mode  flag }
+  _StatusKey     :byte absolute $0040:$0017;  { Keybord status flag  }
+  _ScnMode       :byte absolute $0040:$00F0;  { Screen Mode flag     }
+  _DosReg        :_RegPack;
+  _InpBuf        :_String;
+  _InpLen        :byte absolute _InpBuf;
+

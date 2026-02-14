@@ -1,0 +1,14 @@
+	db	1bh,'@'
+	db	1bh,'3U'
+	db	1bh,'x',01h,0dh,0ah
+	db	1bh,'W',01h
+	db	1bh,'w',01h
+	db	'เปนมนุษยสุดประเสรฐ'
+	db	1bh,'W',00h
+	db	1bh,'w',00h
+	db	'เปนมนุษยสุดประเสรฐ'
+	db	0dh,0ah
+	db	0dh,0ah
+
+
+

@@ -1,0 +1,58 @@
+{
+; File    Name       : GETKEY.T25
+; Created by         : VI S.prasit
+; Date created       : 15/01/87  Time 8:35:00
+; HardWare           : IBM PC/XT/AT compatible
+; Operating System   : MS-DOS 2.xx
+; Developing Tools   : TURBO PASCAL 3.01
+}
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; Routine Name       : __InKey
+; Version            : 1.00
+; Modified by        :
+; Date last modified :
+; FUNCTION           :
+; Return the same value representing keyboard code as set to the passing
+; argument.  In the case of accepting extended ASCII, return its scan code
+; plus 256 ($1xx).
+}
+function __InKey(var What :integer) :integer;
+const LEADIN = #27;
+var
+  Ii :integer;
+  Cc :char;
+begin {__InKey}
+  Ii := 0;
+  if(KeyPressed) then
+    begin
+      Read(KBD, Cc);
+      if(KeyPressed and(Cc =LEADIN)) then
+        begin
+          Read(KBD, Cc);
+          Ii := 256
+        end;
+      Ii := Ii +Ord(Cc)
+    end;
+  What    := Ii;
+  __InKey := Ii
+end;
+
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; Routine Name       : __GetKey
+; Version            : 1.00
+; Modified by        : VI S.prasit
+; Date last modified : 26/02/87
+; FUNCTION           : Wait for a keyboard code.
+;
+; ** FEB.26/87 -- VI S.prasit
+; Add conditional click statement due to S/W requirement.
+}
+function __GetKey(var What :integer) :integer;
+var Ii :integer;
+begin {__GetKey}
+  while(__InKey(Ii) =0) do; {NOP}
+  if _CLICK then __Beep(_BP_CLICK);
+  What     := Ii;
+  __GetKey := Ii
+end;
+

@@ -1,0 +1,48 @@
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; Routine Name       : __Beep
+; File    Name       : BEEP.T25
+; Version            : 1.00
+; Created by         : VI S.prasit
+; Modified by        :
+; Date created       : 15/01/87  Time 8:35:00
+; Date last modified :
+; HardWare           : IBM PC/XT/AT compatible
+; Operating System   : MS-DOS 2.xx
+; Developing Tools   : TURBO PASCAL 3.01
+; FUNCTION           :
+; Beep given hertz for given time.
+; Although "sound" and "delay" routines treat integer as unsigned
+; parameter, they will cause too high frequency and too long time. This
+; routine avoids these by taking absolute value of (signed) frequency
+; and waiting for a key instead of delaying.
+;
+}
+type
+  _Beep = record
+    Hertz :integer;
+    Dlay  :integer
+  end;
+
+const { Predefined general-beep }
+  _BP_CLICK :_Beep = (Hertz :  256; Dlay :   16);
+  _BP_VOIDC :_Beep = (Hertz :  384; Dlay :   32);
+  _BP_FUNC  :_Beep = (Hertz : 1024; Dlay :   64);
+  _BP_VOIDF :_Beep = (Hertz :  512; Dlay :  512);
+  _BP_RING  :_Beep = (Hertz :  640; Dlay :    0);
+  _BP_ERROR :_Beep = (Hertz : 2048; Dlay : 1024);
+
+procedure __Beep(Which :_Beep);
+var Cc :char;
+begin {__Beep}
+  with Which do
+    begin
+      if(Hertz <0) then
+        Sound(0 -Hertz)
+      else
+        Sound(Hertz);
+      if(Dlay <=0) then Read(KBD, Cc)
+      else Delay(Dlay)
+    end;
+  NoSound
+end;
+

@@ -1,0 +1,94 @@
+Difference of Interrupt video(10h) between TGAXFACE and BIOS	       05/07/87
+============================================================
+
+function (00)  - SET DISPLAY MODE
+		 input	 : (AL)  = 08  Thai 25 line mode
+				   other value set English monochrome mode
+
+function (01)  - SET CURSOR TYPE
+		 input	 : (CH) =  Cursor value start line (0-5)
+			 : (CL) =  Cursor value stop  line (0-5)
+
+function (02)  - SET CURSOR POSITION
+		 input	 : (DH) =  Cursor Row <0-24>
+			 : (DL) =  Cursor Column <0-79>
+			 : (BH) =  0 (Page)
+
+function (03)  - READ CURSOR POSITION
+		 input	 : (BH) =  0 (Page)
+
+		 output  : (CX) =  Current cursor mode
+			 : (DX) =  Row,Column of current cursor position
+
+function (04)  - READ LIGHT PEN
+		 not supported
+
+function (05)  - SELECT ACTIVE PAGE
+		 input	 : (AL) = 0 (Page)
+
+function (06)  - SCROLL UP
+		 similar to BIOS
+
+function (07)  - SCROLL DOWN
+		 similar to BIOS
+
+function (08)  - READ AC CURRENT
+		 input	 : (BH) = 0 (Page)
+
+		 output  : (AL) = Character  (English or Thai middle line char)
+			 : (AH) = Attribute
+			 : (BL) = Character  ( Ñ Ô Õ Ö × Ø Ù Ú ç í) or 00h
+			 : (BH) = Character  (è é ê ë ì ) or 00h
+
+function (09)  - WRITE AC CURRENT
+		 input	 : (BH) = 0 (Page)
+			 : (AL) = Character
+			 : (BL) = Attribute
+			 : (CX) = # of char to write
+
+		 if (AL) in ( Ñ Ô Õ Ö ×  ç í ) then
+			 the character is written on top line
+			 at current cursor position - 1
+
+	    else if (AL) in ( Ø Ù Ú ) then
+			 the character is written on bottom line
+			 at current cursor position - 1
+
+	    else if (AL) in (è é ê ë ì ) then
+			 the character is written on top line
+			 with combination ( Ñ Ô Õ Ö × )
+			 at current cursor position - 1
+	    else
+		 similar to BIOS
+
+								       05/07/87
+function (0A)  - WRITE C CURRENT
+		 similar to WRITE AC CURRENT but no attribute
+
+function (0B)  - SET COLOR PALETTE
+		 not supported
+
+function (0C)  - WRITE DOT
+		 not supported
+
+function (0D)  - READ DOT
+		 not supported
+
+function (0E)  - WRITE TELETYPE
+		 input	 : (AL) = Character
+
+		 if (AL) in ( Ñ Ô Õ Ö × Ø Ù Ú ç í è é ê ë ì ) then
+			 after writing cursor position not change
+
+function (0F)  - READ VIDEO STATE
+		 similar to BIOS
+
+function (80)  - CHECK GROUP THAI CHARACTER
+		 input	 : (AL) =  ASCII Character
+
+		 output  : if (AL) in  ( Ñ Ô Õ Ö × Ø Ù Ú ç í è é ê ë ì )
+			   or (AL) is control character then
+			       Carry flag set
+			   else
+			       Carry flag clear
+

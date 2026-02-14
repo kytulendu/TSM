@@ -1,0 +1,33 @@
+;
+;	How to set keyboard mode to ENGLISH
+;	===================================
+	.
+	.
+	.
+	mov	ah,0E7h		;TSM multiplexer number
+	mov	bh,2		;BH = 2 select keyboard function group
+	mov	al,1		;AL = 1 select func. 1
+	mov	bl,1		;BL = 1 set keyboard input mode function
+	mov	dh,00h		;DH = 0 set English mode parameter
+	int	2Fh		;Call to TSM
+	.
+	.
+	.
+
+;
+;	How to set keyboard mode to THAI
+;	===================================
+	.
+	.
+	.
+	mov	ah,0E7h		;TSM multiplexer number
+	mov	bh,2		;BH = 2 select keyboard function group
+	mov	al,1		;AL = 1 select func. 1
+	mov	bl,1		;BL = 1 set keyboard input mode function
+	mov	dh,01h		;DH = 1 set Thai mode parameter
+	int	2Fh		;Call to TSM
+	.
+	.
+	.
+
+

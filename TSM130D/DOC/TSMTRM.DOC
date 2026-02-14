@@ -1,0 +1,2170 @@
+Update History
+==============
+23/11/90    1.20C Noverber/1990   - Change function Get_Video_Handle to return video type
+24/12/90    1.20C Noverber/1990   - Reassign Printer Driver ID for EPSON Compatibles
+				  - Reassign new printer Thai cg_code number
+
+
+			TSM FUNCTIONS CALL REFERENCE
+			============================
+
+			Version 1.20 July 23,1990
+
+	Thai System Manager (TSM) will be developed as a memory-resident
+program which can be installed then de-installed when its service is
+not needed.
+	TSM is made up of four modules:
+	1) System-Functions Module. This module provides an interface
+		to TSM.
+	2) Video-Manager Module. This module will provide an interface
+		to Thai video driver.
+	3) Keyboard-Manager Module. This module will provide an interface
+		to Thai keyboard driver.
+	4) Printer-Manager Module. This module will provide an interface
+		to Thai printer drivers.
+
+	Contained within TSM are Thai keyboard and Thai video drivers.
+	Thai printer drivers will be developed as separate programs. Each
+printer driver responsible only for a specific type of printer.
+	A Thai printer driver, when installing itself, will identify itself
+to TSM so that TSM can synchronize the entire Thai system's operation.
+
+	Generally for all calls to TSM:
+	INPUT:	AH = MUX # (0E7H)
+		AL = FUNCTION #
+		BH = SUB-CHANNEL # (0 - 3)
+			0 = SUB-CHANNEL 0 --- SYSTEM FUNCTIONS
+			1 = SUB-CHANNEL 1 --- THAI VIDEO MANAGER
+			2 = SUB-CHANNEL 2 --- THAI KEYBOARD MANAGER
+			3 = SUB-CHANNEL 3 --- THAI PRINTER MANAGER
+		BL = SUB-FUNCTION # (if required otherwise may be used
+				     for other purposes or not used at all.)
+		Plus other registers as specified by each function.
+
+	OUTPUT:
+		AH = Error code
+			0	Function complete
+			1	Invalid parameter
+			2	Handle not available
+			3	Invalid function (function not avilable)
+			5	Unable to deactivate
+			6	Memory deallocation error
+			7	Printer driver not installed
+
+		Results are returned in other registers only if the
+		error code returned in AH register is 0.
+		For details consult information on each specific function.
+
+	ALL REGISTERS PRESERVED EXCEPT THOSE USE FOR RETURNING RESULTS.
+
+===========================================================================
+SUB-CHANNEL 0 (BH = 0) : SYSTEM FUNCTIONS
+===========================================================================
+
+	AL = 0	GET INSTALLED STATE OF TSM
+		* Purpose:
+		*	Check to see if TSM is installed.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 0
+		*	BH = 0
+		*
+		* Return:
+		*	AH <-- error code
+		*	AL <-- 0	TSM NOT INSTALLED
+		*	       0FFH	TSM INSTALLED
+		*	BX <-- TSM VERSION #
+		*		BH <--	MAJOR VERSION #
+		*		BL <--	MINOR VERSION #
+
+	AL = 1	DEACTIVATE
+		* Purpose:
+		*	De-install TSM.
+		*	Restore interrupt vectors changed by TSM.
+		*	Deactivate all TSM's printer drivers (when possible)
+		*	Deallocated memory allocated to TSM
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 1
+		*	BH = 0
+		*
+		* Return:
+		*	AH <-- error code
+		*	ES <-- TSM's code segment if AH = ERR_NONE
+
+	AL = 2	GET/SET SYSTEM CONTROL BLOCK PARAMETERS
+		BL = 0	GET SYSTEM CONTROL BLOCK PARAMETERS
+			* Purpose:
+			*   To obtain a pointer to the configuration of scb
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 2
+			*	BH = 0
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	ES = segment of system's control block
+			*	DI = offset  of system's control block
+			*
+
+		BL = 1	SET SYSTEM CONTROL BLOCK PARAMETERS
+			* Purpose:
+			*   Set the configuration of system control block
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 2
+			*	BH = 0
+			*	BL = 1
+			*	DS = segment of caller's control block.
+			*	SI = offset  of caller's control block.
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 3 TO 7Fh		RESERVED.
+
+============================================================================
+SUB-CHANNEL 1 (BH = 1) : THAI VIDEO MANAGER
+============================================================================
+
+	AL = 0	GET INSTALLED STATE OF THAI VIDEO MANAGER
+		* Purpose:
+		*	Check to see if Thai video driver is installed.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 0
+		*	BH = 1
+		*
+		* Return:
+		*	AH <-- error code
+		*	AL <-- 0	video driver NOT INSTALLED
+		*	       0FFH	video driver INSTALLED
+		*	BX <-- Thai video driver VERSION #
+		*		BH <--	MAJOR VERSION #
+		*		BL <--	MINOR VERSION #
+
+	AL = 1	GET/SET ACTIVE VIDEO HANDLE
+		*	Handle is the identifier that used in referring to the
+		* configuration of screen.
+		*
+		* Handle	Configuration of screen		Program type
+		* ------	-----------------------		------------
+		*     0		Normal & Refresh mode 0		all unmodified packages
+		*     1		Normal & Refresh mode 1		modified Thai communication packages
+		*     2		Thai  8 lines mode		Thai 8 lines accounting packages
+		*     3		Thai 25 lines mode		modified Thai standard packages
+		*     4		Thai graphic mode		Thai word processor
+		*     5		Hercules graphic mode 0		packages that use Hercules page 0 (B000)
+		*     6		Hercules graphic mode 1		packages that use Hercules page 1 (B800)
+		*     7		English graphic  mode		packages that use standard graphic
+								mode of BIOS
+
+		BL = 0	GET ACTIVE VIDEO HANDLE
+			* Purpose:
+			*   To determined which handle is active.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 1
+			*	BH = 1
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	AL = video type (* update after v. 1.20C)
+			*	DH = active video handle
+			*	DL = CRT mode that make handle active
+			*	     (= value of AL in set mode function of INT 10H)
+			*	CX = mode option
+
+
+		BL = 1	SET ACTIVE VIDEO HANDLE
+			* Purpose:
+			*   To make current video displays with the specific
+			* configuration of a handle
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 1
+			*	BH = 1
+			*	BL = 1
+			*	DH = video handle
+			*	DL = CRT mode that make handle active
+			*	     (= value of AL in set mode function of INT 10H)
+			*	CX = mode option
+			*	D0 - 0 TSM initialize mode
+			*	     1 BIOS initialize mode
+			*
+			*	D1 - 0 Save current VCB before changing handle
+			*	     1 Unsave current VCB
+			*
+			*	D2 - 0 Set CRT mode = DL
+			*	     1 Unchange CRT mode
+			*
+			*	D3 - 0 Use emulated cursor type
+			*	     1 Use real cursor type
+			*
+			*	D4 - 0 Dash cursor
+			*	     1 Block cursor
+			*
+			*	D5 - 0 Normal dash cursor
+			*	     1 Dash cursor but depending on a character
+			*
+			*	D6 - 0 Unchange attribute
+			*	     1 Convert	attribute
+			*		for tga : underline -> reverse
+			*		for ega : highlight -> reverse
+			*
+			*	D7 - 0 Use monochrome palette for monochrome display
+			*	     1 Use color palette for monochrome display
+			*
+			*	D8 - 0 Disable adjust blank when attr. changed
+			*	     1 Enable adjust blank when attr. changed
+			*
+			*	D9 - 0 Enable status in Thai 25 line mode
+			*	     1 Disable status in Thai 25 line mode
+			*
+			*	DA - 0 Disable adjust blank of special char
+			*	     1 Enable adjust blank  of special char
+			*
+			*	DB - 0 Disable emulate tgaxface mode
+			*	     1 Enable emulate tgaxface mode
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 2	GET/SET VIDEO CONTROL BLOCK PARAMETERS
+		BL = 0	GET VIDEO CONTROL BLOCK PARAMETERS
+			* Purpose:
+			*   To obtain the pointer to the configuration of a
+			*   video handle.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 2
+			*	BH = 1
+			*	BL = 0
+			*	DH = video handle
+			*
+			* Return:
+			*	AH = error code
+			*	ES = segment of system's video control block
+			*	     mapped to the handle.
+			*	DI = offset  of system's video control block
+			*	     mapped to the handle.
+			*
+			* Note: Contents of system's video control block
+			*	should NOT be changed. If they are, the result
+			*	can be unpredictable.
+
+		BL = 1	SET VIDEO CONTROL BLOCK PARAMETERS
+			* Purpose:
+			*   Set the configuration of a video handle.
+			* Parameters as set in the caller's video control
+			* block will be used to set the system's video
+			* control block mapped to the handle specified.
+			* Note that this will not effect current video display
+			* until the handle is made active.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 2
+			*	BH = 1
+			*	BL = 1
+			*	DH = video handle
+			*	DS = segment of caller's video control block.
+			*	SI = offset  of caller's video control block.
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 3	GET/SET VIDEO MODE
+		BL = 0	GET CURRENT VIDEO MODE
+			* Purpose:
+			*   To find out what is the current video mode.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 3
+			*	BH = 1
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	DH = 0 -> Normal mode
+			*	     1 -> Thai	 mode
+			*
+
+		BL = 1	SET CURRENT VIDEO MODE
+			* Purpose:
+			*   To set the current video mode.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 3
+			*	BH = 1
+			*	BL = 1
+			*	DH = 0 -> Normal mode
+			*	     1 -> Thai	 mode
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 2	TOGGLE VIDEO MODE
+			* Purpose:
+			*   To toggle video display mode between normal mode
+			* and Refresh mode.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 3
+			*	BH = 1
+			*	BL = 2
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 3	GET VIDEO LOCKING STATUS
+			* Purpose:
+			*   To read current video locking status of current
+			* channel
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 3
+			*	BH = 1
+			*	BL = 3
+			*
+			* Return:
+			*	AH = error code
+			*	DH = 0 -> Unlock mode
+			*	     1 -> Lock	 mode
+			*
+
+		BL = 4	SET VIDEO LOCKING STATUS
+			* Purpose:
+			*   To set current video locking status of current
+			* channel
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 3
+			*	BH = 1
+			*	BL = 4
+			*	DH = 0 -> Unlock mode
+			*	     1 -> Lock	 mode
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 4	GET/SET CURRENT VIDEO CG FONT
+		BL = 0	GET CURRENT VIDEO CG FONT
+			* Purpose:
+			*   To find out what is the current video CG font.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 4
+			*	BH = 1
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	DH = 0 -> English font mode
+			*	     1 -> Thai font mode
+			*
+
+		BL = 1	SET CURRENT VIDEO CG FONT
+			* Purpose:
+			*   To set the current video CG font.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 4
+			*	BH = 1
+			*	BL = 1
+			*	DH = 0 -> English font mode
+			*	     1 -> Thai font mode
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 2	TOGGLE THAI AND ENGLISH CG FONT
+			* Purpose:
+			*   To switch between Thai and English CG font.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 4
+			*	BH = 1
+			*	BL = 2
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 3	GET FONT LOCKING STATUS
+			* Purpose:
+			*   To read current font locking status of current
+			* channel
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 4
+			*	BH = 1
+			*	BL = 3
+			*
+			* Return:
+			*	AH = error code
+			*	DH = 0 -> Unlock font
+			*	     1 -> Lock	 font
+			*
+
+		BL = 4	SET FONT LOCKING STATUS
+			* Purpose:
+			*   To prohibit switch between English & Thai font.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 4
+			*	BH = 1
+			*	BL = 4
+			*	DH = 0 -> Unlock font
+			*	     1 -> Lock	 font
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 5	DOWNLOAD FONT
+			* Purpose:
+			*   Load font to system font buffer.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 4
+			*	BH = 1
+			*	BL = 5
+			*	DH = 0 -> English font mode
+			*	     1 -> Thai font mode
+			*
+			*	DL = 0 -> 8 line font type
+			*	     1 -> 25 line font type
+			*
+			*	DS = segment of font pointer.
+			*	SI = offset  of font pointer.
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 5	GET/SET CHECK BLANK MODE
+		BL = 0	GET VIDEO CHECK BLANK MODE
+			* Purpose:
+			*   To find out what is the current video "check blank"
+			* mode.
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 5
+			*	BH = 1
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	DH = 0 -> check blank not active
+			*	     1 -> check blank active
+			*
+			*	DL = check blank count value
+
+		BL = 1	SET VIDEO CHECK BLANK MODE
+			* Purpose:
+			*   To find out what is the current video "check blank"
+			* mode. "Check blank" mode is only available in Thai
+			* Refresh mode.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 5
+			*	BH = 1
+			*	BL = 1
+			*	DH = 0 -> check blank not active
+			*	     1 -> check blank active
+			*
+			*	DL = check blank count value
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 2	TOGGLE CHECK BLANK MODE
+			* Purpose:
+			*   To toggle check blank mode that's used in Thai
+			* Refresh mode. This function also set printer driver
+			* check blank mode to match the video driver's check
+			* blank mode. Check blank mode is used to align
+			* columnar Thai texts.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 5
+			*	BH = 1
+			*	BL = 2
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 6	DISPLAY ON-LINE STATUS
+		*** Implement only THAI KEY in this version ***
+
+		* Purpose:
+		*   Display on-line status on screen.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 6
+		*	BH = 1
+		*	CL = <status ID>
+		*		0 = THAI KEY
+		*		1 = NUM KEY
+		*		2 = SCROLL KEY
+		*		3 = CAP KEY
+		*		4 = INS KEY
+		*		5 = TIMER
+		*
+		*	CH = STATUS SCREEN ATTRIBUTE
+		*	DX = CURSOR POSITION (DH=ROW,DL=COLUMN)
+		*
+		*	BL = 0	Set status number to display
+		*	BL = 1	Enable status display
+		*	BL = 2	Disable status display
+		*
+		* Return:
+		*	AH = error code
+
+	AL = 7	WINDOW SUPPORT ROUTINES
+		*** Not yet implement in this version ***
+
+		* Purpose:
+		*   Save and restore windows of current channel(text mode).
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 7
+		*	BH = 1
+		*	BL = 0 Read window buffer size (byte)
+		*	   = 1 Save window
+		*	   = 2 Restore window
+		*
+		*	CX = Upper left  ( 0,0	= top left )
+		*	DX = Lower right (24,79 = bottom right)
+		*	DS = Segment of buffer
+		*	SI = Offset of buffer
+		*
+		* Return:
+		*	AH = error code
+		*	CX = Size of window buffer (byte)
+
+	AL = 8	DEBUGING SUPPORT ROUTINES
+		*** Not yet implement in this version ***
+
+		BL = 0	TOGGLE NORMAL MODE & CURRENT MODE
+			* Purpose:
+			*   To help debugging program. This function can switch
+			* between text mode and graphic mode
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 8
+			*	BH = 1
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 1	SAVE SCREEN
+			* Purpose:
+			*   Save vido ram,cursor type and cursor position
+			* of current screen.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 8
+			*	BH = 1
+			*	BL = 1
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 2	RESTORE SCREEN
+			* Purpose:
+			*   Recall vido ram,cursor type and cursor position
+			* of current screen.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 8
+			*	BH = 1
+			*	BL = 2
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 09H TO 7FH		RESERVED.
+
+VIDEO CONTROL BLOCK PARAMETERS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TOTAL	LENGTH		xx56 bytes
+=============================================================================
+OFFSET	LENGTH		NAME
+=============================================================================
+0000	1 BYTE		CURRENT CRT MODE
+			* current CRT mode of BIOS
+
+0001	1 BYTE		ENABLE CRT MODE
+			* CRT mode that make a handle active
+
+0002	1 WORD		MODE OPTION
+			* option control setting mode
+
+0004	1 BYTE		CURRENT VIDEO MODE
+			* value 0 = Normal mode
+				1 = Thai   mode
+
+0005	1 BYTE		CURRENT FONT MODE
+			* value 0 = English font mode
+				1 = Thai font mode
+
+0006	1 BYTE		VIDEO LOCKING STATUS
+			* value 0 = Unlock mode
+				1 = Lock   mode
+
+0007	1 BYTE		FONT LOCKING STATUS
+			* value 0 = Unlock mode
+				1 = Lock   mode
+
+0008	1 BYTE		CHECK BLANK COUNT STATUS
+			* status of blank checking mode
+			  value 0 = Not blank checking mode
+				1 = Blank checking mode
+
+0009	1 BYTE		CHECK BLANK COUNT
+			* number of consecutive blank characters that triggers
+			  position adjustment.
+			  value 0  = No blank checking
+			  non zero = Blank count
+			  default  = 2
+
+000A	1 BYTE		CHECK SPECIAL CHARACTER COUNT
+			* length of character string that triggers
+			  position adjustment.
+			  value 0  = No character checking
+
+000B	1 DWORD		CHECK SPECIAL CHARACTER POINTER
+			* character string that triggers position adjustment.
+			  this field is valid only when set handle is called.
+
+000F	1 BYTE		CHECK SPECIAL ATTRIBUTE COUNT
+			* length of attribute string that triggers
+			  position adjustment.
+			  value 0  = No attribute checking
+
+0010	1 DWORD		CHECK SPECIAL ATTRIBUTE POINTER
+			* attribute string that triggers position adjustment.
+			  this field is valid only when set handle is called.
+
+0014	1 BYTE		CHECK DEFINE BLANK CHARACTER COUNT
+			* length of string that defined as blank character.
+			  value 0  = No character checking
+
+0015	1 DWORD		CHECK DEFINE BLANK CHARACTER POINTER
+			* character string that will be displayed as blank
+			  character
+			  this field is valid only when set handle is called.
+
+0019	1 WORD		VIRTUAL SCREEN 1 SEGMENT
+			* screen segment that keeps all middle-line characters
+			  shown on current screen (Used in Thai 25 mode ).
+			  if this word is zero, Video Manager will fill it with
+			  default virtual screen 1 segment.
+
+001B	1 WORD		VIRTUAL SCREEN 2 SEGMENT
+			* screen segment that keeps all vowel characters
+			  shown on current screen (Used in Thai 25 mode).
+			  if this word is zero, Video Manager will fill it with
+			  default virtual screen 2 segment.
+
+001D	1 WORD		VIRTUAL SCREEN 3 SEGMENT
+			* screen segment that keeps all middle-line characters
+			  and vowels (Used in Thai Refresh mode).
+			  if this word is zero, Video Manager will fill it with
+			  default virtual screen 3 segment.
+
+001F	1 BYTE		DISPLAY STATUS
+			* status of video
+			  xxxxxxx1 = enable display THAI KEY
+			  xxxxxx1x = enable display NUM KEY
+			  xxxxx1xx = enable display SCROLL KEY
+			  xxxx1xxx = enable display CAP KEY
+			  xxx1xxxx = enable display INS KEY
+			  xx1xxxxx = enable display TIMER
+
+
+0020	1 WORD		THAI KEY DISPLAY POSITION
+0022	1 WORD		NUM KEY DISPLAY POSITION
+0024	1 WORD		SCROLL KEY DISPLAY POSITION
+0026	1 WORD		CAP KEY DISPLAY POSITION
+0028	1 WORD		INS KEY DISPLAY POSITION
+002A	1 WORD		TIMER DISPLAY POSITION
+
+002C	1 BYTE		THAI KEY DISPLAY ATTRIBUTE
+002D	1 BYTE		NUM KEY DISPLAY ATTRIBUTE
+002E	1 BYTE		SCROLL KEY DISPLAY ATTRIBUTE
+002F	1 BYTE		CAP KEY DISPLAY ATTRIBUTE
+0030	1 BYTE		INS KEY DISPLAY ATTRIBUTE
+0031	1 BYTE		TIMER DISPLAY ATTRIBUTE
+
+
+0032	22 BYTE		RESERVED BYTE
+			* filled with zeros
+
+===========================================================================
+SUB-CHANNEL 2 (BH = 2) : THAI KEYBOARD MANAGER
+
+	KEYBOARD USAGE:
+
+		ALT		--- Toggle THAI/ENGLISH input mode.
+				    Toggle THAI/ENGLISH input mode.
+		ALT-LEFT SHIFT	--- Next video CG font.
+		ALT-RIGHT SHIFT --- Toggle between normal and Thai
+				    Refresh video modes
+		ALT-INS		--- Toggle "check blank" mode.
+
+		alternate select-Thai key (selectable by software)
+			SCROLL LOCK
+			ALT-SPACE BAR
+			other key may be defined.
+
+	PROPOSED KEY USAGE:
+
+		( Key pad area)
+
+		ALT-END		--- Toggle between normal and current
+				    video modes
+		ALT-PG DN	--- Reserved hot key
+		ALT-LEFT	--- Toggle Special Keypad Input mode.
+
+	PRIORITY:
+
+		ALT-LEFT SHIFT	--- Next video CG font.
+		ALT-RIGHT SHIFT --- Toggle between normal and Thai
+				    Refresh video modes
+		ALT-INS		--- Toggle "check blank" mode.
+		ALT-LEFT	--- Toggle Special Keypad Input mode.
+		ALT-END		--- Toggle between normal and current
+				    video modes
+		ALT-PG DN	--- Reserved key call
+
+	NOTE: The above 6 HOT-KEY COMBINATIONS will be disabled if keyboard is
+	      in NUM LOCK state.
+
+	PLANNED FEATURES:
+
+		- Sound bell when input mode change between Thai/English
+		  when ALT key is struck.
+		- Thai numeric keypad. In THAI input mode, TSM
+		  automatically enters into Thai numeric keypad mode
+		  unless this feature is disabled.
+		- A bigger keyboard input buffer. (Extended keyboard)
+		- Graphic keypad.
+		- More complete Thai keyboard mappings.
+
+===========================================================================
+	AL = 0	GET INSTALLED STATE OF THAI KEYBOARD MANAGER
+		* Purpose:
+		*	Check to see if Thai keyboard driver is installed.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 0
+		*	BH = 2
+		*
+		* Return:
+		*	AH <-- error code
+		*	AL <-- 0	keyboard driver NOT INSTALLED
+		*	       0FFH	keyboard driver INSTALLED
+		*	BX <-- Thai keyboard driver VERSION #
+		*		BH <--	MAJOR VERSION #
+		*		BL <--	MINOR VERSION #
+
+	AL = 1	GET/SET KB INPUT STATUS
+		BL = 0	GET CURRENT KB INPUT MODE
+			* Purpose:
+			*	Determine whether the current keyboard input
+			* mode is THAI or ENGLISH.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 1
+			*	BH = 2
+			*	BL = 0
+			*
+			* Return:
+			*	AH <-- error code
+			*	DL <-- [KB_FLAG]
+			*	DH <-- THAI STATUS
+			*		BIT 0 = 0 MEANS IN ENGLISH MODE
+			*			1 MEANS IN THAI MODE
+
+		BL = 1	SET KB INPUT MODE
+			* Purpose:
+			*	Set keyboard input mode to THAI or ENGLISH.
+			*	If keyboard input mode is locked in either
+			*	THAI or ENGLISH then this function will
+			*	have no effect.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 1
+			*	BH = 2
+			*	BL = 1
+			*	DH = MODE PARAMETER
+			*		BIT 0 = 0 SET INPUT MODE TO ENGLISH
+			*			1 SET INPUT MODE TO THAI
+			*
+			* Return:
+			*	AH = error code
+
+		Note: In THAI input mode, when in NUM LOCK state, the
+		      numeric keypad will produce Thai numbers
+		      instead of the usual English numbers.
+
+	AL = 2	LOCK/UNLOCK KB INPUT MODE
+		BL = 0	GET LOCK STATUS
+			* Purpose:
+			*	Get lock status on KB input mode.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 2
+			*	BH = 2
+			*	BL = 0
+			* Return:
+			*	AH = error code
+			*	DL = LOCK STATUS
+			*		0 = UNLOCK
+			*		1 = LOCK IN ENGLISH
+			*		2 = LOCK IN THAI
+			*		3 = LOCK IN CURRENT MODE
+
+		BL = 1	LOCK/UNLOCK KB INPUT MODE
+			* Purpose:
+			*	Lock/Unlock keyboard input mode.
+			*	When kb input is locked then ALT key will be disabled
+			* temporarily as the input mode toggle until the kb input
+			* mode is unlocked.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 2
+			*	BH = 2
+			*	BL = 1
+			*	DL = 0	UNLOCK
+			*	     1	LOCK KB INPUT MODE IN ENGLISH
+			*		Also enters ENGLISH input mode.
+			*	     2	LOCK KB INPUT MODE IN THAI
+			*		Also enters THAI input mode.
+			*	     3	LOCK KB INPUT MODE IN CURRENT MODE
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 3	ENABLE RESERVED KEY CALL
+		* Purpose:
+		*	Enable or disable reserved-key-call feature.
+		*	One keyboard key combination will be set aside as a
+		* 'reserved hot key', (ALT-PG DN) when enabled and this hot key
+		* is pressed the supplied call address will be called as a
+		* response.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 3
+		*	BH = 2
+		*	BL = 0	Disable reserved-key-call feature
+		*	     1	Enable reserved-key-call feature
+		*		DS:SI = call address value to be used
+		*			(SEG:OFFSET).
+		*
+		* Return:
+		*	AH = error code
+		*
+		* Note: The user supplied reserved-key-call procedure
+		*	must preserve all registers and when finish
+		*	execute a return far instruction.
+		*	After enabling this feature, the user must
+		*	disable it when finish.
+		*	If the user procedure uses int 21h calls, the
+		*	user must prevent int 21h call overlapping.
+
+	AL = 4	SOUND A TONE
+		* Purpose:
+		*	Make a sound.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 4
+		*	BH = 2
+		*	CX = DURATION
+		*	DX = TONE
+		*
+		* Return:
+		*	AH = error code
+
+	AL = 5	SELECT SPECIAL KEYPAD MODE
+		BL = 0	GET SPECIAL KEYPAD MODE
+			* Purpose:
+			*	Find the current special keypad mode.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 5
+			*	BH = 2
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	DL = 0	IN NORMAL MODE
+			*	     1	IN GRAPHIC KEYPAD MODE
+
+		BL = 1	SET SPECIAL KEYPAD MODE
+			* Purpose:
+			*	Select "graphic keypad" mode in which special graphic
+			* characters use for drawing tables can be entered through
+			* the numeric keypad.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 5
+			*	BH = 2
+			*	BL = 1
+			*	DL = 0	SELECT NORMAL MODE
+			*	     1	SELECT GRAPHIC KEYPAD MODE
+			*
+			* Return:
+			*	AH = error code
+			*
+			* Note: The Graphic Keypad mode once
+			*	selected will be effective only when in NUM LOCK state.
+			*	The mode can only be selected when this keyboard feature is enabled.
+			*	(See ENABLE KB FEATURES function.)
+
+	AL = 6 SELECT THAI KEYBOARD MAPPING
+		* Purpose:
+		*	Select keyboard mapping for Thai characters.
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 6
+		*	BH = 2
+		*	BL = 0	Select Patachote KB mapping.
+		*	     1	Select Gesmanee KB mapping
+		*	     2	Select user supplied KB mapping.
+		*
+		*	For BL = 2 other needed parameters are
+		*	  DS:SI = Seg:offset of Thai keyboard mapping table to used.
+		*		The mapping table should contain 53 entries,
+		*		supplying ASCII code mapping to scan code
+		*		1 - 53.
+		*		The first entry supplies ASCII code mapping
+		*		for KB scan code 1, the second for 2, and so on.
+		*		Each table entry consists of 2 data bytes. The
+		*		first byte is the ASCII code mapping for non-
+		*		shift state, the second is the ASCII code
+		*		mapping for shift state.
+		*		The supplied mapping table is therefore 106
+		*		bytes long.
+		*		Data in the supplied table will be copied to
+		*		an internal system table for use.
+		*	  CX   = scan code for special Thai character keys
+		*		CH = scan code of SALA-A ('à') key
+		*		CL = scan code of Thai 0 ('ð') key
+		*
+		* Return:
+		*	AH = error code
+
+	AL = 7 ENABLE KB HOT KEYS
+		BL = 0	GET ENABLED KB HOT KEYS STATUS
+			* Purpose:
+			*	Get status of enabled hot keys.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 7
+			*	BH = 2
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	DX = Enabled keyboard hot keys status word.
+			*	     (See below for bit mapping.)
+
+		BL = 1	ENABLE KB HOT KEYS
+			* Purpose:
+			*	Enable or disable various keyboard hot keys
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 7
+			*	BH = 2
+			*	BL = 1
+			*	DX = ENABLE MASK
+			*		BIT 0 = 1	Enable Next-video-CG-font hot key
+			*		    1 = 1	Enable toggle-Thai-refresh-mode hot key
+			*		    2 = 1	Enable check-blank-mode hot key
+			*		    3 = 1	Enable Toggle-special-keypad-input-mode hot key
+			*		    4 = 1	Enable toggle-current-video-mode hot key
+			*		    5 = 1	Enable reserved-key-call hot key
+			*		BIT 6 - 15	Reserved. (set to 0)
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 8	ENABLE KB FEATURES
+		BL = 0	GET ENABLED KB FEATURE STATUS
+			* Purpose:
+			*	Get kb features are enabled.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 8
+			*	BH = 2
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	DX = Enabled KB features status word
+			*	     (See below for bit mapping.)
+
+		BL = 1	ENABLE KB FEATURES
+			* Purpose:
+			*	Enable or disable various keyboard features
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 8
+			*	BH = 2
+			*	BL = 1
+			*	DX = ENABLE MASK
+			*		BIT 0		Reserved (Not care)
+			*		    1 = 1	Enable Graphic Keypad feature
+			*		    2 = 1	Enable Thai Numeric Keypad feature
+			*		    3 = 1	Enable Keyboard Click feature
+			*		    4		Reserved (Not care)
+			*		    5		Reserved (Not care)
+			*		    6 = 1	Enable Zero scan code feature
+			*		BIT 7 - 15	Reserved. (set to 0)
+			*
+			* Return:
+			*	AH = error code
+			*
+
+	AL = 9	ENABLE/DISABLE EXTENDED KEYBOARD BUFFER
+		BL = 0	DISABLE EXTENDED KEYBOARD BUFFER
+			* Purpose:
+			*	Disable extended keyboard buffer feature.
+			*	Discard any entries left in the extended buffer.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 9
+			*	BH = 2
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+
+		BL = 1	ENABLE EXTENDED KEYBOARD BUFFER
+			* Purpose:
+			*	Enable extended keyboard buffer feature.
+			*	Reinitialized the extended buffer and
+			*	set the limit on the # of entries it can hold.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 9
+			*	BH = 2
+			*	BL = 1
+			*	CX = Desired size of extended buffer
+			*	     (# entries, 1 to 128)
+			*
+			* Return:
+			*	AH = error code
+			*
+			* Note: If the specified buffer size (in CX) is not
+			*	within the allowable range then the maximum
+			*	buffer size will be used.
+			*
+
+	AL = 0A Reserved.
+
+	AL = 0B GET/SET KEYBOARD CONTROL BLOCK
+		BL = 0	GET KEYBOARD CONTROL BLOCK
+			* Purpose:
+			*   To obtain current operational parameters of
+			* TSM keyboard driver.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 0Bh
+			*	BH = 2
+			*	BL = 0
+			*
+			* Return:
+			*	AH = error code
+			*	ES = segment of TSM's KCB.
+			*	DI = offset of TSM's KCB.
+			*
+			* Note: Contents of TSM's KCB should NOT be
+			*	changed. If they are the result will be unpredictable.
+
+		BL = 1	SET KEYBOARD CONTROL BLOCK
+			* Purpose:
+			*	To set the operational parameters of TSM keyboard driver.
+			* Values in source KCB will be used to set
+			* operation of TSM keyboard driver.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 0Bh
+			*	BH = 2
+			*	BL = 1
+			*	DS = segment of source KCB
+			*	SI = offset  of source KCB
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 0ch TO 7Fh		RESERVED.
+
+KEYBOARD CONTROL BLOCK PARAMETERS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+	Note : For the SET KEYBOARD CONTROL BLOCK function of TKM,
+	       values in the source control block which corresponds
+	       to "informational only" entries will be disregarded.
+
+TOTAL	LENGTH		xx64 bytes
+=============================================================================
+OFFSET	LENGTH		NAME
+=============================================================================
+0000	1 BYTE		INPUT MODE
+			* Current KB input mode : THAI/ENGLISH
+				0    = ENGLISH
+				0FFh = THAI
+			* default = 0
+			* This value must agree with the current lock status
+			  (next byte)
+
+0001	1 BYTE		LOCK MODE
+			* Lock status of kb input mode
+				0 = unlock
+				1 = Lock input mode in ENGLISH
+				2 = Lock input mode in THAI
+				3 = Lock input mode in current mode
+			* default = 0
+
+0002	1 BYTE		KEYPAD MODE
+			* Current keypad mode
+				0 = normal keypad mode
+				1 = graphic keypad mode
+			* default = 0
+			* In graphic keypad mode, when in NUM LOCK state,
+			  the ASCII code returns when pressing one of
+			  the following keypad keys is
+				HOME		=	98H	(˜)
+				UP ARROW	=	9DH	()
+				PG UP		=	99H	(™)
+				LEFT ARROW	=	9CH	(œ)
+				CENTER		=	97H	(—)
+				RIGHT ARROW	=	9EH	(ž)
+				END		=	9AH	(š)
+				DOWN ARROW	=	9FH	(Ÿ)
+				PG DN		=	9BH	(›)
+				INS		=	96H	(–)
+				DEL		=	95H	(•)
+
+0003	1 WORD		KEYBOARD FEATURE ENABLE WORD
+			* Enable word for various keyboard features
+				BIT 0 = 1	RESERVED KEY_CALL ENABLE
+				    1 = 1	GRAPHIC KEYPAD ENABLE
+				    2 = 1	THAI NUMERIC KEYPAD ENABLE
+				    3 = 1	KB CLICK ENABLE
+				    4 = 1	EXTENDED BUFFER ENABLE
+				    5 = 1	TSM MENU ENABLE
+				    6 = 1	ZERO SCAN CODE ENABLE
+				    7 TO 15	Reserved set to 0
+			* default = 001EH	reserved key call disabled
+						graphic keypad enabled
+						Thai numeric keypad enabled
+						kb click enabled.
+						extended keyboard enabled.
+						TSM menu disabled.
+						Zero scan code disabled.
+
+0005	1 WORD		KEYBOARD HOT KEYS ENABLE WORD
+			* Enable word for various hot-key features
+				BIT 0 = 1	FONT KEY ENABLE
+				    1 = 1	REFRESH KEY ENABLE
+				    2 = 1	CHECK BLANK KEY ENABLE
+				    3 = 1	KEYPAD KEY ENABLE
+				    4 = 1	VIDEO MODE KEY ENABLE
+				    5 = 1	RESERVED KEY ENABLE
+				    6 = 1	TSM MENU KEY ENABLE
+				    7 to 15	Reserved
+			* default = 0FFffh	All hot keys enable
+
+0007	1 BYTE		VIDEO CG FONT KEY
+			* scan code of key assigned to video CG font hot key
+			* default = 2ah (LEFT SHIFT)
+
+0008	1 BYTE		TOGGLE REFRESH MODE KEY
+			* scan code of key assigned to toggle refresh
+			  mode hot key
+			* default = 36h (RIGHT SHIFT)
+
+0009	1 BYTE		CHECK BLANK MODE KEY
+			* scan code of key assigned to check blank
+			  mode hot key
+			* default = 4fh (keypad INS)
+
+000A	1 BYTE		KEYPAD MODE KEY
+			* scan code of key assigned to keypad mode
+			  hot key
+			* default = 4bh (keypad LEFT ARROW)
+
+000B	1 BYTE		TOGGLE VIDEO MODE KEY
+			* scan code of key assigned to toggle video
+			  mode hot key
+			* default = 4fh (keypad END)
+
+000C	1 BYTE		RESERVED KEY
+			* scan code of key assigned to reserved key
+			  call hot key
+			* default = 51h (keypad PG DN)
+
+000D	1 BYTE		TSM MENU KEY
+			* scan code of key assigned to TSM menu
+			  hot key
+			* default = 47h (keypad (HOME)
+
+000E	1 DWORD		RESERVED KEY CALL ADDRESS
+			* SEG:OFFSET of reserved key's call address
+
+0012	1 DWORD		TSM MENU CALL ADDRESS
+			* SEG:OFFSET of TSM menu's call address
+
+0016	1 BYTE		CURRENT CONVERT TABLE NUMBER
+			* Indicate the current code conversion table
+			  being used for assigning Thai ASCII code to
+			  keyboard input when in Thai input mode.
+				0 = system conversion table 1 (Patachote)
+				1 = system conversion table 2 (Gesmanee)
+				2 = user defined conversion table
+			* default = 0
+
+0017	1 WORD		CURRENT CONVERT TABLE
+			* address of current conversion table being
+			  used. (1 of 3)
+			* informational only
+
+0019	3 WORDS		KEYBOARD LAYOUT TABLE
+			* Table containing address of the 3 system
+			  conversion tables:
+				- system conversion table 1 (Patachote)
+				- system conversion table 2 (Gesmanee)
+				- user defined conversion table
+			* informational only
+
+001F	1 WORD		CLICK DURATION
+			* duration of each clicking sound which occurs
+			  every time the keyboard input mode change state
+			* default = 40
+
+0021	1 WORD		CLICK TONE
+			* Tonal value of the click
+			* default = 400
+
+0023	1 WORD		EXTENDED BUFFER SIZE
+			* size of keyboard extended buffer
+			* If extended keyboard buffer is enable then
+			  this value must be between 1 and 128 (inclusive)
+			* default = 128
+
+0025	1 WORD		EXTENDED BUFFER HEAD
+			* pointer to extended keyboard buffer's head
+			* informational only
+
+0027	1 WORD		EXTENDED BUFFER TAIL
+			* pointer to extended keyboard buffer's tail
+			* informational only
+
+0029	1 WORD		EXTENDED BUFFER START
+			* Offset of first byte of extended keyboard
+			  buffer
+			* informational only
+
+002B	1 WORD		EXTENDED BUFFER END
+			* offset of byte after last byte of extended
+			  keyboard buffer
+			* informational only
+
+002D	1 WORD		EXTENDED BUFFER COUNT
+			* the number of entries in extended keyboard
+			  buffer
+			* informational only
+
+002F	1 BYTE		SELECT-THAI KEYS ENABLE BYTE
+			* Enable byte for various keyboard keys that may be
+			  used to switch between Thai and English
+			  keyboard input mode
+				BIT 0 = 1	enable ALT key as select-Thai key
+				    1 = 1	enable SCROLL LOCK as select-Thai key
+				    2 = 1	enable ALT-SPACE as select Thai key
+				    3 = 1	enable special select-Thai key
+							the key that is currently being
+							used as the special select-Thai key
+							is indicate by the value in the next word
+			* Only 1 select-Thai key may be enabled at one time
+			  If all 4 slect-Thai keys are enabled then
+			  the priority is as follow
+				ALT key has 1st priority
+				SCROLL LOCK key has 2nd priority
+				ALT-SPACE BAR has 3rd priority
+				Special select-Thai key has last priority
+			* default = ALT key enable as select-Thai key
+				    all other disable
+
+0030	1 WORD		SPECIAL SELECT-THAI KEY VALUE
+			* Value of the key to be used as the special
+			  select-Thai key
+
+				LOW BYTE = ASCII CODE generates by key
+				HI  BYTE = scan code generates by key
+
+0032	14 BYTES	RESERVED
+			* Fill with 0
+
+===========================================================================
+SUB-CHANNEL 3 (BH = 3) : THAI PRINTER MANAGER
+
+	The Thai printer manager (TPM) manages Thai printer drivers.
+Concurrently, there could be 3 Thai printer drivers active at any one
+time. Each driver is assigned a unique printer number.
+	In normal operation, the printer numbers are assigned as follow:
+		- printer number 0 assigned to printer driver for LPT1
+		- printer number 1 assigned to printer driver for LPT2
+		- printer number 2 assigned to printer driver for LPT3.
+	In the future, Thai printer drivers shall be developed for COM1 and COM2.
+
+	Within TPM are two control blocks, printer control block (PCB) and
+default printer control block (DPCB). Hence forth they will be refered to as
+system PCB and system DPCB.
+	New Thai printer drivers will be developed to work with TPM. They
+will be refered to as TSM's printer drivers. The names of these new
+Thai printer drivers will terminate with the letter 'T', e.g.,
+LQ1050T.COM, LQ2500T.COM and LX800T.COM.
+	A TSM's printer driver when being installed will identify
+itself to TPM. And, as a consequence, TPM will initialize the
+driver's PCB and DPCB so they match those of TPM.
+
+	Sahaviriya Word's printer drivers will work independently of
+TSM, but shall be slightly modified so that their operations present
+a minimal number of conflicts.
+	Other non-TSM printer drivers will not be allowed to coexist with TSM.
+
+	PLANNED FEATURES:
+		- Synchronization between video and printer's check blank
+		  and character check modes.
+		- Allowance of illegal Thai character sequences.
+
+===========================================================================
+	AL = 0	GET INSTALLED STATE OF THAI PRINTER MANAGER
+		* Purpose:
+		*	Check to see if TPM is installed and if a
+		* Thai printer driver is active.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 0
+		*	BH = 3
+		*	DX = PRINTER NUMBER (0, 1 or 2)
+		*		0 = LPT1 driver
+		*		1 = LPT2 driver
+		*		2 = LPT3 driver.
+		*
+		* Return:
+		*	AH <-- error code
+		*	AL <-- 0	TPM NOT INSTALLED
+		*	       0FFh	TPM INSTALLED
+		*	BX <-- THAI PRINTER MANAGER'S VERSION #
+		*	CX <-- ID OF ACTIVE THAI PRINTER DRIVER (with assigned printer #)
+		*		(= 0 if no driver is active.)
+		*	DX <-- DRIVER TYPE
+		*			BIT 0 = 0 9-PIN
+		*				1 24-PIN
+		*			BIT 1 = 0 SHORT CARRIAGE
+		*				1 LONG CARRIAGE
+		*
+		* Note:
+		*	Corresponding values are return in BX, CX and DX only if
+		* TPM is installed.
+		*
+		* Assigned Thai printer driver's ID numbers are:
+		*
+		*	===================================
+		*		NON TSM's DRIVERS
+		*	===================================
+		*
+		*	101h	LQ800L		;EPSON 24-PIN'S
+		*	102h	LQ1000L
+		*	103h	LQ1500L
+		*	104h	LQ2500L
+		*	105h	SEIKO_L
+		*	106h	LQ850L
+		*	107h	LQ1050L
+		*	108h	LQ500L
+		*
+		*
+		*	111h	LQ800
+		*	112h	LQ1000
+		*	113h	LQ1500
+		*	114h	LQ2500
+		*	115h	SEIKOSHA
+		*	116h	LQ850
+		*	117h	LQ1050
+		*	118h	LQ500
+		*
+		*	121H	LX80L		;EPSON 9-PIN'S
+		*	122H	FX80L
+		*	123H	FX85L
+		*	124H	FX100L
+		*	125H	FX105L
+		*	126H	FX800L
+		*	127H	FX1000L
+		*	128H	EX800L
+		*	129H	EX1000L
+		*	12AH	RX80L
+		*	12BH	RX80FTPL
+		*	12CH	RX100L
+		*
+		*	141H	LX80
+		*	142H	FX80
+		*	143H	FX85
+		*	144H	FX100
+		*	145H	FX105
+		*	146H	FX800
+		*	147H	FX1000
+		*	148H	EX800
+		*	149H	EX1000
+		*	14AH	RX80
+		*	14BH	RX80FTP
+		*	14CH	RX100
+		*
+		*	;	NON EPSON PRINTERS
+		*
+		*	161H	C. ITOH CI3500 (Model 20)
+		*	162H	COMPUPRINTER
+		*	163H	KIENZLE PASSBOOK PRINTER
+		*	166H	GENICOML
+		*	167h	LQ1500BL
+		*	168h	LQ1500PL
+		*
+		*	181h	C. ITOH CI3500L
+		*	183h	KIENZLE PASSBOOK PRINTER (LAN config)
+		*	184h	LQ2500A (BANK AYUDHAYA VERSION)
+		*	185h	SEIKO_A (BANK AYUDHAYA VERSION)
+		*	186H	GENICOM
+		*	187H	LQ1500B
+		*	188h	LQ1500P
+		*
+		*	;	SPECIAL CASE
+		*
+		*	200h	GQ3500 LASER PRINTER
+		*
+		*	===================================
+		*		   TSM's DRIVERS
+		*	===================================
+		*
+		*	201h	LQ800T		;EPSON 24-PIN'S
+		*	202h	LQ1000T
+		*	203h	LQ1500T
+		*	204h	LQ2500T
+		*	205h	SEIKO_T
+		*	206h	LQ850T
+		*	207h	LQ1050T
+		*	208h	LQ500T
+		*	209h	LQ2550T
+		*
+		*	240h	EPSONLQT (LQ2550)
+		*
+		*	284h	LQ2500TB	;BAY's old SIC ASCII
+		*
+		*	301H	LX80T		;EPSON 9-PIN'S
+		*	302H	LX800T
+		*	303H	FX80T
+		*	304H	FX85T
+		*	305H	FX100T
+		*	306H	FX105T
+		*	307H	FX800T
+		*	308H	FX1000T
+		*	309H	EX800T
+		*	30AH	EX1000T
+		*	30BH	RX80T
+		*	30CH	RX80FTPT
+		*	30DH	RX100T
+		*
+		*	340H	EPSONFXT (FX1050)
+		*
+		*	389H	EX800TX
+		*	38AH	EX1000TX
+		*
+		*	;	NON EPSON PRINTERS
+		*
+		*	401H	CI3500T (C. ITOH Model 20)
+		*
+		*	;	EPSON LASER PRINTERS
+		*
+		*	501H	GQ3500T
+		*
+		*	;	HP LASER PRINTERS
+		*
+		*	601H	TSF1LJ2 (HP LaserJet soft-font)
+		*	602H	TNW1LJ2 (HP LaserJet catridge-font)
+		*
+		*	701H	TSF1PDJ (HP DeskJet soft-font)
+		*
+		*	801H	TSF1PJ  (HP PaintJet soft-font)
+		*	802H	TSF1PJXL (HP PaintJet XL soft-font)
+		*
+		*	*Note*	GENEUS and any Thai applications that use
+		*		Turbo Pascal Library assume printer id.
+		*		100-120 and 200-300 are LQ printers
+		*		else assume FX printers
+
+	AL = 1	INSTALL A TSM PRINTER DRIVER
+		* Purpose:
+		*	Allow a TSM printer driver being installed to
+		* identify itself to TSM so that TSM will know of its existence.
+		* Initialize the driver's printer control blocks and operating parameters
+		* from TSM's printer control blocks and operating parameters.
+		* A printer driver has 2 control blocks --- printer control block (PCB)
+		* and default printer control block (DPCB).
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 1
+		*	BH = 3
+		*	DX = PRINTER NUMBER (0, 1 or 2)
+		*	DS:SI = Ptr to driver's printer control block. (PCB)
+		*	DS:DI = Ptr to driver's default printer control block. (DPCB)
+		*
+		* Return:
+		*	AH = error code
+		*
+
+	AL = 2	DEACTIVATE TSM PRINTER DRIVER
+		* Purpose:
+		*	Notify TPM that an active TPD is about to be deactivated.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 2
+		*	BH = 3
+		*	DX = PRINTER NUMBER (0, 1 or 2)
+		*
+		* Return:
+		*	AH = error code
+
+	AL = 3	RETURN ORIGINAL INT 17H VECTOR
+		* Purpose:
+		*	Get original int 17h vector. The original int 17h
+		* vector is the vector before any TSM's printer driver is
+		* installed.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 3
+		*	BH = 3
+		*
+		* Return:
+		*	AH = error code
+		*	ES:DI <-- ORIGINAL INT 17H VECTOR (segment:offset)
+
+	AL = 4	SELECT TABLE PRINTING MODE
+		* Purpose:
+		*	Set the table printing mode of an active TSM printer driver.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 4
+		*	BH = 3
+		*	BL = 0	SELECT NORMAL MODE
+		*		(cancel table printing mode)
+		*	     1	SELECT TABLE PRINTING MODE 1
+		*		Enter the table printing mode in which special
+		*		graphic characters are extended downward so
+		*		that gap between the graphic chars are reduced.
+		*	     2	SELECT TABLE PRINTING MODE 2
+		*		Enter table printing mode 2, special graphic
+		*		chars are extended both upward and downward.
+		*	DX = PRINTER NUMBER (0, 1 or 2)
+		*
+		* Return:
+		*	AH = error code
+		*
+		* Note: Also selectable through ESC 0bfh n command.
+		*	ESC '@' will reset the driver's table printing mode to the
+		*	default as specified by the driver's DPCB.
+
+	AL = 5	GET/SET PRINTER CONTROL BLOCK
+		BL = 0	GET PRINTER CONTROL BLOCK
+			* Purpose:
+			*   To obtain current operational parameters of an active
+			* TSM printer driver.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 5
+			*	BH = 3
+			*	BL = 0
+			*	DX = PRINTER NUMBER (0, 1 or 2)
+			*
+			* Return:
+			*	AH = error code
+			*	ES = segment of driver's PCB.
+			*	DI = offset of driver's PCB.
+			*
+			* Note: Contents of a driver's PCB should NOT be
+			*	changed. If they are the result will be unpredictable.
+
+		BL = 1	SET PRINTER CONTROL BLOCK
+			* Purpose:
+			*	To set the operational parameters of
+			* an active TSM printer driver.
+			* Values in source PCB will be copied to driver's PCB.
+			* Control strings will be sent to printer to set
+			* its operation to match the values in source PCB.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 5
+			*	BH = 3
+			*	BL = 1
+			*	DX = PRINTER NUMBER (0, 1 or 2)
+			*	DS = segment of source PCB
+			*	SI = offset  of source PCB
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 6	GET/SET DEFAULT PRINTER CONTROL BLOCK
+		BL = 0	GET DEFAULT PRINTER CONTROL BLOCK
+			* Purpose:
+			*	To get an active TSM printer driver's default operating
+			* parameters.
+			* When the printer driver receives an initialize
+			* printer command (ESC '@'), all settings will revert
+			* to the default values as specified by its default printer
+			* control block. (DPCB).
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 6
+			*	BH = 3
+			*	BL = 0
+			*	DX = PRINTER NUMBER (0, 1 or 2)
+			*
+			* Return:
+			*	AH = error code
+			*	ES = segment of driver's DPCB.
+			*	DI = offset of driver's DPCB.
+			*
+			* Note: Contents of a driver's default printer control
+			*	block should NOT be changed. If they are the
+			*	result will be unpredictable.
+
+		BL = 1	SET DEFAULT PRINTER CONTROL BLOCK
+			* Purpose:
+			*	To set an active TSM printer driver's default operating parameters.
+			*	Values in source DPCB will be copied to the driver's DPCB.
+			*
+			* Entry:
+			*	AH = _TSM_MUX_NUM
+			*	AL = 6
+			*	BH = 3
+			*	BL = 1
+			*	DX = PRINTER NUMBER (0, 1 or 2)
+			*	DS = segment of source DPCB.
+			*	SI = offset of source DPCB.
+			*
+			* Return:
+			*	AH = error code
+
+	AL = 7	SELECT BYPASS MODE
+		* Purpose:
+		*	Set the BYPASS mode of an active TSM printer driver.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 7
+		*	BH = 3
+		*	BL = 0	ENTER NORMAL MODE
+		*	   = 1	ENTER BYPASS MODE in which all print requests are
+		*		passed through to original 17h handler.
+		*	DX = PRINTER NUMBER (0, 1 or 2)
+		*
+		* Return:
+		*	AH = error code
+		*
+		* Note:
+		*	ESC 0B7H n command also selects BYPASS mode
+		*	but only temporarily.
+		*	ESC '@' will reset the driver's BYPASS mode to the
+		*	default as specified by the driver's DPCB.
+
+	AL = 8	SELECT A0 EXPANSION MODE
+		* Purpose:
+		*	Set the A0-EXPANSION mode of an active TSM printer driver.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 8
+		*	BH = 3
+		*	BL = 0	CANCEL A0-EXPANSION MODE
+		*		The character A0 is treated no differently than
+		*		other printable character.
+		*	     1	ENTER A0-EXPANSION MODE 1
+		*		In this mode, the driver keeps a running count
+		*		of all lower vowels and upper vowels seen
+		*		since the beginning of the current line or
+		*		the last A0 character seen. When the next A0 is
+		*		received, if n is the number of lower and
+		*		upper vowels seen since the beginning of the
+		*		line or the last A0 seen, then the driver will
+		*		expand A0 to n spaces.
+		*	     2	ENTER A0-EXPANSION MODE 2
+		*		Same as mode 1 except that the # of spaces is
+		*		n + 1 instead. This is the default operating
+		*		mode at driver installation time.
+		*	DX = PRINTER NUMBER (0, 1 or 2)
+		*
+		* Return:
+		*	AH = error code
+		*
+		* Note: ESC 0b7h n will also select A0 expansion mode.
+		*	ESC '@' will reset A0-expansion mode to the
+		*	default as specified by the driver's DPCB.
+
+	AL = 9	RETURN TO DEFAULT TAB SETTINGS
+		* Purpose:
+		*	Set a printer's tab stops at columns 9, 17, 25, 33 ...
+		*	(relative to 10 CPI)
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 9
+		*	BH = 3
+		*	DX = PRINTER NUMBER (0, 1 or 2)
+		*
+		* Return:
+		*	AH = error code
+
+	AL = 0A SET INITIALIZE STRING
+		* Purpose:
+		*	Set the initialize string which is to be sent to printer
+		* every time the driver receives an initialize printer command
+		* (ESC '@'). The initialize routine of the driver will
+		* send the initialize string before it does anything else.
+		*
+		* Entry:
+		*	AH = _TSM_MUX_NUM
+		*	AL = 0ah
+		*	BH = 3
+		*	CX = String length ( <= 128)
+		*	DX = PRINTER NUMBER (0, 1 or 2)
+		*	DS:SI = Ptr to initialize string.
+		*
+		* Return:
+		*	AH = error code
+
+	AL = 0Bh TO 7Fh		RESERVED.
+
+PRINTER CONTROL BLOCK PARAMETERS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+	The following information applies to both
+		1) PRINTER CONTROL BLOCKS (PCBs).
+	   and	2) DEFAULT PRINTER CONTROL BLOCKS (DPCBs).
+
+	Values in a driver's PCB reflect its current operating status.
+	Values in a driver's DPCB specify the operating condition
+which the driver should revert to when an initialize printer command
+(ESC '@') has been received.
+
+	Note : For the SET PRINTER CONTROL BLOCK and SET DEFAULT
+	       PRINTER CONTROL BLOCK FUNCTION functions of TPM,
+	       values in the source control block which corresponds
+	       to "informational only" entries will be disregarded.
+
+TOTAL	LENGTH		77 bytes
+=============================================================================
+OFFSET	LENGTH		NAME
+=============================================================================
+0000	1 WORD		THAI PRINTER DRIVER'S ID.
+			* Informational only.
+			* ID is the same as in listed in GET INSTALLED STATE
+			  function.
+			* This is only set in each printer driver's
+			  control blocks.
+
+0002	1 WORD		DRIVER TYPE & GROUP
+				BIT 0 = 0 9-PIN
+					1 24-PIN
+				BIT 1 = 0 SHORT CARRIAGE
+					1 LONG CARRIAGE
+
+			* Informational only.
+			* This is only set in each printer driver's
+			  control blocks.
+
+0004	1 WORD		ASSIGNED PRINTER NUMBER
+				0 = LPT1 driver
+				1 = LPT2 driver
+				2 = LPT3 driver
+
+			* Informational only.
+			* This is only set in each printer driver's
+			  control blocks.
+
+0006	1 DWORD		ORIGINAL INT 17H VECTOR (SEG:OFFSET)
+			* Informational only.
+			* To be set by TSM only.
+			* This the value of int 17h vector before any of
+			  Thai printer drivers are installed.
+
+000A	1 DWORD		OLD INT 17H VECTOR (SEG:OFFSET)
+			* Informational only
+			* This is only set in each printer driver's
+			  control blocks.
+			* It is the value of int 17h vector just before
+			  the Thai printer driver is installed.
+
+000E	1 DWORD		ENTRY POINT OF THAI PRINTER DRIVER (SEG:OFFSET)
+			* Informational only
+			* This is only set in each printer driver's
+			  control blocks.
+			* The segment value is also the driver's code segment.
+			* This is entry point of the driver's interrupt 17h
+			  handler.
+
+0012	1 DWORD		THAI PRINTER DRIVER PRIVATE ENTRY POINT (SEG:OFFSET)
+			* Informational only.
+			* This is only set in each printer driver's
+			  control blocks.
+			* Entry point for accessing private driver-dependent
+			  functions.
+
+0016	1 BYTE		CUT SHEET FEEDER
+				Bit 0 = 0 Not using cut sheet feeder
+					1 Using cut sheet feeder
+
+			* default = Not used
+
+0017	1 BYTE		ORIENTATION
+				Bit 0 = 0 Portrait orientation
+					1 Landscape orientation
+
+			* default = Portrait orientation
+
+0018	1 WORD		PAPER LENGTH
+			* if LO BYTE not = 0 then LO BYTE contains the total
+			  number of lines in a page. Page length is then
+			  equal to the current line spacing times the total
+			  number of lines in a page.
+			* if LO BYTE = 0 then HI BYTE contains the page length
+			  in number of inches.
+
+			* default = 11 inches page length
+
+001A	1 BYTE		PAPER SIZE
+				1 = A4
+				2 = A5
+				3 = Reserved
+				4 = B5
+				5 = LETTER
+				6 = HALF LETTER
+				7 = LEGAL
+				8 = Reserved
+
+001B	1 BYTE		BOTTOM MARGIN
+			* bottom margin in N lines of the current line
+			  spacing.
+			* default = 0
+
+001C	1 BYTE		LEFT MARGIN
+			* N columns of PICA characters
+			* default = 0
+
+001D	1 BYTE		RIGHT MARGIN
+			* N columns of PICA characters
+			* default = 80 or 136 depending on printer max.
+
+001E	1 BYTE		LINE SPACING
+			* N/216 inch for 9-pin printers
+			* N/180 inch for 24-pin printers
+			* default = 1/6 inch
+
+001F	1 BYTE		INTRA-LINE SPACING
+			* line spacing between vowel line and consonant line
+			  of a 3-pass Thai printing.
+
+0020	1 BYTE		FONT
+				0 = Roman
+				1 = Sans Serif
+				2 = Courier
+				3 = Prestige
+				4 = Script
+
+			* default = Romans
+
+0021	1 BYTE		CHARACTER TABLE
+				0 = Epson standard character set
+				1 = Epson character graphics set
+				2 = combined download character set.
+			* select character table
+
+0022	1 BYTE		INTERNATIONAL CHAR SET
+				0 = USA
+				1 = France
+				2 = Germany
+				3 = UK
+				4 = Denmark
+				5 = Sweden
+				6 = Italy
+				7 = Spain
+				8 = Japan
+				9 = Norway
+
+			* default = USA
+
+0023	1 WORD		STYLE
+				BIT 0 = 0  PICA
+					1  ELITE
+				BIT 1 = 1  PROPORTIONAL
+				BIT 2 = 1  CONDENSED
+				BIT 3 = 1  EMPHASIZED
+				BIT 4 = 1  DOUBLE-STRIKE
+				BIT 5 = 1  ENLARGED
+				BIT 6 = 1  ITALIC
+				BIT 7 = 1  UNDERLINE
+				BIT 8 = 1  DOUBLE-UNDERSCORE
+				BIT 9 = 1  SUPERSCRIPT
+				BIT 10 = 1 SUBSCRIPT
+				BIT 11 = 1 15-PITCH
+				BIT 12 = 1 DOUBLE-HEIGHT
+				BIT 13 = 1 NLQ
+				BIT 14	   RESERVED
+				BIT 15	   RESERVED
+
+			* default = normal pica
+
+0025	1 BYTE		COLOR
+				0 = black
+				1 = red
+				2 = blue
+				3 = violet
+				4 = yellow
+				5 = orange
+				6 = green
+
+			* default = black
+
+0026	1 BYTE		CHARACTER STYLE
+				0 = NORMAL
+				1 = OUTLINE
+				2 = SHADOW
+				3 = OUTLINE WITH SHADOW
+
+			* default = normal
+
+0027	1 BYTE		JUSTIFICATION
+				0 = Left justification
+				1 = center
+				2 = right
+				3 = full
+
+			* default = left justification
+
+0028	1 BYTE		TABLE PRINTING MODE
+				0 = normal mode
+				1 = table printing mode 1
+				2 = table printing mode 2
+
+			* default = normal
+
+0029	1 BYTE		BYPASS MODE
+				0 = normal mode
+				1 = bypass mode
+
+			* default = normal
+
+002A	1 BYTE		POSITIONAL ADJUSTMENT STATUS
+				0 = dormant
+				1 = active
+			* Indicate whether A0-EXPANSION MODE, CHECK-BLANK MODE
+			  or SPECIAL CHARACTER CHECK MODE are active or dormant.
+			  If dormant then the effective states of the 3 modes are
+				A0-EXPANSION MODE = Normal
+				CHECK-BLANK MODE  = Not checking
+				SPECIAL CHARACTER CHECK MODE = Not checking
+			  If active then the effective states of the 3 modes are
+			  the same as their current states.
+			* default = active
+
+002B	1 BYTE		SECONDARY POSITIONAL ADJUSTMENT STATUS
+				0 = dormant
+				1 = active
+			* Indicate whether CHECK-BLANK MODE
+			  or SPECIAL CHARACTER CHECK MODE are active or dormant.
+			  If dormant then the effective states of the 2 modes are
+				CHECK-BLANK MODE  = Not checking
+				SPECIAL CHARACTER CHECK MODE = Not checking
+			  If active then the effective states of the 2 modes are
+			  the same as their current states.
+			* The value of POSITIONAL ADJUSTMENT STATUS byte will
+			  take precedent, that is
+				- if POSITIONAL ADJUSTMENT STATUS's value = 0
+				  then it will not matter what the value of the
+				  SECONDARY POSITIONAL ADJUSTMENT STATUS is.
+				- But if POSITIONAL ADJUSTMENT STATUS's value = 1
+				  then the value of the SECONDARY POSITIONAL
+				  ADJUSTMENT STATUS effects the effective states
+				  of the 2 modes as described above.
+			* default = active
+
+002C	1 BYTE		A0-EXPANSION MODE
+				0 = normal mode
+				1 = A0 expansion mode 1
+				2 = A0 expansion mode 2
+
+			* default = A0-expansion mode 2
+
+002D	1 BYTE		CHECK BLANK COUNT STATUS
+			* status of blank checking mode
+			  value 0 = Not blank checking mode
+				1 = Blank checking mode
+			  default = 0
+
+002E	1 BYTE		CHECK BLANK COUNT
+			* # of consecutive blanks which will trigger blank expansion.
+				non zero = Blank checking mode
+				       0 = Not blank checking mode
+			* default = 2
+
+002F	1 DWORD		PTR TO SPECIAL CHARACTER CHECKING TABLE
+			* Points to a table which is to be used for determining
+			  whether a character is one of many which will
+			  trigger columnal adjustment.
+			* The table is 256 bytes long.
+
+0033	1 BYTE		SPECIAL CHARACTER CHECKING TABLE'S MASK BYTE
+			* Containing the masking byte that will be used to
+			  mask data in the special character checking table
+			  before it can be used to indicate whether a char
+			  should trigger columnal adjustment.
+			* Different video display modes require differing
+			  masks.
+			* A mask value of 0 indicates no special
+			  character check.
+
+0034	1 BYTE		STATUS PRE-CHECKING FLAG
+			* Indicate whether a printer status check should be
+			  made at entrance to int 17h's function 0 (AH = 0)
+			  or not.
+				0 = No pre-checcking
+				1 = Do pre-checking
+			* When status pre-checking mode is on and the printer
+			  is not ready then the function will return immediately
+			  to the caller with the printer status, no further
+			  action is performed.
+			* Default = 0
+
+0035	16 BYTES	RESERVED
+			Filled with 0
+
+0045	1 WORD		AVAIL1
+			* Indicate capability of a printer to support
+			  various features (set to 1 = supported)
+			* Informational only.
+			* This is only set in each printer driver's
+			  control blocks.
+
+				BIT 0 = 1  CUT SHEET FEEDER
+				BIT 1 = 1  PAPER SIZE
+				BIT 2 = 1  FONT
+				BIT 3 = 1  CHARACTER TABLE
+				BIT 4 = 1  INTERNATIONAL CHAR SET
+				BIT 5 = 1  BOTTOM MARGIN
+				BIT 6 = 1  JUSTIFICATION
+				BIT 7 = 1  ORIENTATION
+				BIT 8 = 1  COLOR
+				BIT 9 = 1  CHARACTER STYLE
+				BIT 10 - 15 RESERVED.
+
+0047	1 WORD		AVAIL2
+			* Indicate capability of a printer to support
+			  various features (set to 1 = supported)
+			* Informational only.
+			* This is only set in each printer driver's
+			  control blocks.
+
+				BIT 0 = 1  ELITE
+				BIT 1 = 1  PROPORTIONAL
+				BIT 2 = 1  CONDENSED
+				BIT 3 = 1  EMPHASIZED
+				BIT 4 = 1  DOUBLE-STRIKE
+				BIT 5 = 1  ENLARGED
+				BIT 6 = 1  ITALIC
+				BIT 7 = 1  UNDERLINE
+				BIT 8 = 1  DOUBLE-UNDERSCORE
+				BIT 9 = 1  SUPERSCRIPT
+				BIT 10 = 1 SUBSCRIPT
+				BIT 11 = 1 15-PITCH
+				BIT 12 = 1 DOUBLE-HEIGHT
+				BIT 13 = 1 NLQ
+				BIT 14 = 1 RESERVED
+				BIT 15 = 1 RESERVED
+
+0049	1 BYTE		DOWNLOAD FONT STATUS
+			* Indicate whether a printer driver would download
+			  soft-font to printer when first start up
+			  or not.
+				0 = Not download fonts
+				1 = Download fonts
+			* Default = 0
+
+004A	1 BYTES		THAI CG TYPE
+			* If this byte is not zero (NSIC_CODE) then printer
+			  driver will use internal cg translation table to
+			  print Thai character.
+				0 = use default code
+				1 = Sahaviriya TISI code
+				2 = TISI 988-2533 code
+				3 = IBM TISI code
+				4 = Gerneral TISI code
+				5 = Old Sahaviriya code
+				6 = KU-1 code
+				7 = KU-2 code
+
+004B	2 BYTES		RESERVED
+		-------------------- End of File --------------------------
+

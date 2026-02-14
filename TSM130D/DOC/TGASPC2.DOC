@@ -1,0 +1,204 @@
+Difference of Interrupt video(10h) between TGAXFACE and BIOS	       25/04/91
+============================================================
+
+function (00) - SET DISPLAY MODE
+		input	: (AL) = 08  Thai 25 line mode
+				other value set English monochrome mode
+
+function (01) - SET CURSOR TYPE
+		input	: (CH) = Cursor value start line (0-5)
+			: (CL) = Cursor value stop  line (0-5)
+
+function (02) - SET CURSOR POSITION
+		input	: (DH) = Cursor Row <0-24>
+			: (DL) = Cursor Column <0-79>
+			: (BH) = 0 (Page)
+
+function (03) - READ CURSOR POSITION
+		input	: (BH) = 0 (Page)
+
+		output  : (CX) = Current cursor mode
+			: (DX) = Row,Column of current cursor position
+
+function (04) - READ LIGHT PEN
+		not supported
+
+function (05) - SELECT ACTIVE PAGE
+		input	: (AL) = 0 (Page)
+
+function (06) - SCROLL UP
+		similar to BIOS
+
+function (07) - SCROLL DOWN
+		similar to BIOS
+
+function (08) - READ AC CURRENT
+		input	: (BH) = 0 (Page)
+
+		output  : (AL) = Character  (English or Thai middle line char)
+			: (AH) = Attribute
+			: (BL) = Character  ( Ñ Ô Õ Ö × Ø Ù Ú ç í) or 00h
+			: (BH) = Character  (è é ê ë ì ) or 00h
+
+function (09) - WRITE AC CURRENT
+		input	: (BH) = 0 (Page)
+			: (AL) = Character
+			: (BL) = Attribute
+			: (CX) = no. of char to write
+
+		if (AL) in ( Ñ Ô Õ Ö ×  ç í ) then
+			the character is written on top line
+			at current cursor position - 1
+
+		else if (AL) in ( Ø Ù Ú ) then
+			the character is written on bottom line
+			at current cursor position - 1
+
+		else if (AL) in (è é ê ë ì ) then
+			the character is written on top line
+			with combination ( Ñ Ô Õ Ö × )
+			at current cursor position - 1
+		else
+			similar to BIOS
+								       25/04/91
+function (0A) - WRITE C CURRENT
+		similar to WRITE AC CURRENT but no attribute
+
+function (0B) - SET COLOR PALETTE
+		not supported
+
+function (0C) - WRITE DOT
+		not supported
+
+function (0D) - READ DOT
+		not supported
+
+function (0E) - WRITE TELETYPE
+		input	: (AL) = Character
+
+		if (AL) in ( Ñ Ô Õ Ö × Ø Ù Ú ç í è é ê ë ì ) then
+			after writing cursor position not change
+
+function (0F) - READ VIDEO STATE
+		similar to BIOS
+
+function (80) - CHECK GROUP THAI CHARACTER
+		input	: (AL) = Character
+
+		output	: Carry flag
+		if (AL) in  ( Ñ Ô Õ Ö × Ø Ù Ú ç í è é ê ë ì )
+			or (AL) is control character then
+			Carry flag set
+		else
+		       Carry flag clear
+
+		* Note * This function is obsolate.
+
+function (81) - MOVE SCREEN
+		input	: (CX) = Upper left
+			: (DX) = Lower right
+			: (AL) = 0 Move Screen to Buffer (Read)
+			:        1 Move Screen to Buffer (Read)
+			: (ES:DI) = Pointer to Buffer
+				    +----------------+
+				    | VC 1ST BUFFER  |
+				    +----------------+
+				    | VC 2ND BUFFER  |
+				    +----------------+
+			Length of Buffer = 4*(DH-CH+1)*(DL-CL+1)
+
+			output	: (ES:DI) = Screen data (Read Mode)
+
+function (82) - READ AC SEQUENCE
+		input	: none
+
+		output	: (AL) = Character  at VC_1ST
+			: (AH) = Attribute  at VC_1ST
+			: (BL) = Character  at VC_2ND
+			: (BH) = Character  at VC_2ND+1
+
+function (83) - CHECK GROUP MIDDLE OF THAI CHARACTER
+		input	: (AL) = Character
+
+		output  : (AH) = 0 if character in AL is not in middle group
+
+								       25/04/91
+function (86) - SCROLL SCREEN LEFT
+		input	: (CX) = Upper left
+			: (DX) = Lower right
+			: (BH) = Fill value for blank line
+			: (AL) = # of column to scroll (al = 0 means blank window)
+
+		output	: none
+
+function (87) - SCROLL SCREEN RIGHT
+		input	: (CX) = Upper left
+			: (DX) = Lower right
+			: (BH) = Fill value for blank line
+			: (AL) = # of column to scroll (al = 0 means blank window)
+
+		output	: none
+
+								       25/04/91
+function (89) - Lotus video function set
+		input	: (BL) = 0 Write 1 character
+			: (AL) = Character
+			: (BH) = Attribute
+			: (ES:DX) = Group display table	
+			: (ES:BP) = Attribute table	
+
+		input	: (BL) = 1 Write string with the same attribute
+			: (BH) = Attribute
+			: (CX) = Column count
+			: (DS:SI) = Character string	
+			: (ES:DX) = Group display table	
+			: (ES:BP) = Attribute table	
+
+		input	: (BL) = 2 Write string with control attribute
+			: (CX) = Column count
+			: (DS:SI) = Character string	
+			: (ES:DX) = Group display table	
+			: (ES:BP) = Attribute table	
+
+		input	: (BL) = 3 Write dup character
+			: (AL) = Character
+			: (BH) = Attribute
+			: (CX) = Count
+			: (ES:DX) = Group display table	
+			: (ES:BP) = Attribute table	
+
+		input	: (BL) = 4 Change Attribute
+			: (BH) = Attribute
+			: (CX) = Count
+			: (ES:DX) = Group display table	
+			: (ES:BP) = Attribute table	
+
+		input	: (BL) = 5 Set Attribute
+			: (BH) = Attribute
+			: (CX) = Count
+			: (ES:DX) = Group display table	
+			: (ES:BP) = Attribute table	
+
+		input	: (BL) = 6 Reset Attribute
+			: (BH) = Attribute
+			: (CX) = Count
+			: (ES:DX) = Group display table	
+			: (ES:BP) = Attribute table	
+
+		input	: (BL) = 7 Invert Attribute
+			: (BH) = Attribute
+			: (CX) = Count
+			: (ES:DX) = Group display table	
+			: (ES:BP) = Attribute table	
+
+		input	: (BL) = 8 Read string
+			: (CX) = Count
+			: (SI) = Read offset
+			: (DS:DI) = Read buffer
+
+		input	: (BL) = 9 Read string with attribute
+			: (CX) = Count
+			: (SI) = Read offset
+			: (DS:DI) = Read buffer
+			: (ES:BP) = Attribute table	
+

@@ -1,0 +1,11 @@
+\sys\tc\lib\c0m+
+cxlat.obj+
+tsmvdo.obj+
+tsm_int.obj+
+tsms_db.obj+
+tnwid.obj+
+tsmsetup.obj
+tsmsetup
+tsmsetup
+\sys\tc\lib\emu+\sys\tc\lib\cm
+

@@ -1,0 +1,21 @@
+;============================================================================
+;
+;	MOVE SCREEN - function 81h
+;
+;	This procedure read or write data to screen by buffer allow quick
+;	access to screen and support window handle
+;
+;	input
+;		: (AH) = 081h	int 10h function number
+;		: (AL) = 0	Move Screen to Buffer (Read)
+;		       = 1	Move Buffer to Screen (Write)
+;		: (CX) = 	Upper left row,column
+;		: (DX) = 	Lower right row,column
+;		: (ES:DI) = 	Pointer to Buffer for keep screen contents
+;		  		which must have storage at least
+;				= 4*(DH-CH+1)*(DL-CL+1) bytes
+;
+;	output	: (ES:DI) = Screen data (Read Mode)
+;
+;============================================================================
+

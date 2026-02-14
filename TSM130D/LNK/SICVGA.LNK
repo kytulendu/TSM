@@ -1,0 +1,18 @@
+TSMOBJ\v-ft8x16.obj  +TSMOBJ\v-f25buf.obj +
+TSMOBJ\d-vga.obj     +TSMOBJ\tsm-l.obj    +
+TSMOBJ\tsm-e.obj     +TSMOBJ\tsm&lib.obj  +
+TSMOBJ\tsm-s.obj     +TSMOBJ\tsm-v.obj    +
+TSMOBJ\tsm-k.obj     +TSMOBJ\tsm-p.obj    +
+TSMOBJ\tsm-e2.obj    +TSMOBJ\v-vdata.obj  +
+TSMOBJ\v-cbios.obj   +TSMOBJ\v-vbios.obj  +
+TSMOBJ\v-cwrite.obj  +TSMOBJ\v-vwrite.obj +
+TSMOBJ\v-thai25.obj  +TSMOBJ\v-t25rf.obj  +
+TSMOBJ\v-t25ex.obj   +TSMOBJ\v-tosx.obj   +
+TSMOBJ\v-thairf.obj  +TSMOBJ\v-trftm.obj  +
+TSMOBJ\v-trfex.obj   +TSMOBJ\v-video.obj  +
+TSMOBJ\v-prtsc.obj   +TSMOBJ\v-data.obj   +
+TSMOBJ\tsm-i.obj     +TSMOBJ\sicmain.obj  +
+TSMOBJ\v-fthi25.obj
+SICEXE\tsmvga.exe
+SICEXE\tsmvga.map/map;
+

@@ -1,0 +1,47 @@
+{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; Routine Name       : __Cursor
+; File    Name       : CURSOR.T25
+; Version Number     : 1.00
+; Created By         : Supoat Satirapaputkun
+; Modified By        :
+; Date Create        : 15/01/87  Time  8:30:00
+; Date Last Modified :
+; Hardware           : IBM PC,XT,AT or compatible
+; Operating System   : MsDos,PcDos 2.xx or higher
+; Developing Tools   : Turbo Pascal (BCD) 3.01 A
+;
+; Function           : Set cursor on/off and set type
+;
+; Requirement        : Definition/Declaration files
+;                         GLOBAL.DEF
+}
+
+procedure __Cursor(Code : integer);
+
+const
+{ Cursor Table keep actual values that map to Cursor Code }
+  _CursorTable  :       array [0..4] of integer
+    =   ( $2020,                        { Cursor off / off status       }
+          $0405,                        { Cursor on  / on  status       }
+          $0005,                        { Full size Cursor              }
+          $0205,                        { Half size Cursor              }
+          $0405);                       { Underscore Cursor             }
+
+  begin {__Cursor}
+
+    { check input parameter }
+    if (Code >= _OFF) and (Code <= _UNDERSCORE) then
+       with _DosReg do
+         begin
+           _Ah := $01;                  { BIOS VIDEO subfunction 1      }
+           _Bl := $00;                  { Select Page 0                 }
+           _Cx := _CursorTable[Code];   { Select Cursor Type            }
+           Intr(_VIDEO,_DosReg);        { Set Cursor Type Function      }
+         end;
+
+    { Save Old Setting      }
+    if (Code >= _FULLSIZE) and (Code <= _UNDERSCORE) then
+       _CursorTable[_ON] := _CursorTable[Code]; { in Cursor ON position }
+
+  end; {__Cursor}
+

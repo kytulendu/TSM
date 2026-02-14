@@ -1,0 +1,6 @@
+TSM : Thai System Manager.  Serial No. 110013-%06ld
+Version 1.30D  Copyright (c) 1990, 1993 ThaiSoft Co., Ltd.
+$
+
+
+

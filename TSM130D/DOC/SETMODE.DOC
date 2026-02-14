@@ -1,0 +1,18 @@
+
+;
+;	How to set video mode
+;	=====================
+	.
+	.
+	.
+	mov	ah,0E7h		;TSM multiplexer number
+	mov	bh,1		;for video
+	mov	al,3		;function 3
+	mov	bl,1		;set operation
+	mov	dh,0		;dh = 0 for normal mode
+				;dh = 1 for Thai 25 line mode
+	int	2Fh		;call to TSM
+	.
+	.
+	.
+

@@ -1,0 +1,2 @@
+xcopy x\*.exe a:\
+

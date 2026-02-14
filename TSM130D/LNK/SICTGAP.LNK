@@ -1,0 +1,18 @@
+TSMOBJ\v-fp8x14.obj  +TSMOBJ\v-fttpa.obj  +
+TSMOBJ\v-fttp0.obj   +TSMOBJ\v-fttp4.obj  +
+TSMOBJ\d-tgap.obj    +TSMOBJ\tsm-l.obj    +
+TSMOBJ\tsm-e.obj     +TSMOBJ\tsm&lib.obj  + 
+TSMOBJ\tsm-s.obj     +TSMOBJ\tsm-v.obj    +
+TSMOBJ\tsm-k.obj     +TSMOBJ\tsm-p.obj    +
+TSMOBJ\tsm-e2.obj    +TSMOBJ\v-tpdata.obj +
+TSMOBJ\v-cbios.obj   +TSMOBJ\v-tpbios.obj +
+TSMOBJ\v-cwrite.obj  +TSMOBJ\v-tpwrt.obj  +
+TSMOBJ\v-thai25.obj  +TSMOBJ\v-t25rf.obj  +
+TSMOBJ\v-t25ex.obj   +TSMOBJ\v-tosx.obj   +
+TSMOBJ\v-thairf.obj  +TSMOBJ\v-trftm.obj  +
+TSMOBJ\v-trfex.obj   +TSMOBJ\v-video.obj  +
+TSMOBJ\v-prtsc.obj   +TSMOBJ\v-data.obj   +
+TSMOBJ\tsm-i.obj     +TSMOBJ\sicmain.obj
+SICEXE\tsmtgap.exe
+SICEXE\tsmtgap.map/map;
+
