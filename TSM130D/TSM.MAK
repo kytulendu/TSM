@@ -52,10 +52,10 @@ _OBJ_EXE	= tlink $(_LNK)
 !ELSE
 _ASM		= /i$(PINC)
 _DEF		= /dPD=$(PRODUCT)
-_LNK		= /exepack
+_LNK		= 
 _ASM_OBJ 	= masm $(_ASM) $(_DEF) $(?R), $@;
 _ASM_OBJd 	= masm $(_ASM) $(_DEF) $(?R), $@;
-_OBJ_EXE	= link7 $(_LNK)
+_OBJ_EXE	= link $(_LNK)
 !ENDIF
 
 [MAIN]	:\
@@ -316,6 +316,3 @@ $(POBJ)\d-vga.obj	: $(PASM)\$$(@B).asm	; $(_ASM_OBJ)
 $(POBJ)\d-mcga.obj	: $(PASM)\$$(@B).asm	; $(_ASM_OBJ)
 $(POBJ)\d-lcd.obj	: $(PASM)\$$(@B).asm	; $(_ASM_OBJ)
 $(POBJ)\d-irc.obj	: $(PASM)\$$(@B).asm	; $(_ASM_OBJ)
-
-
-

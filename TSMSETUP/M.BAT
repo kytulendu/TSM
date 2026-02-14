@@ -1,2 +1,1 @@
-make tsmsetup.mak
-
+nmake tsmsetup.mak

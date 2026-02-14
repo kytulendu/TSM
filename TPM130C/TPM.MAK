@@ -41,7 +41,7 @@ _OBJ_EXE1	= tlink $(_LNK) @$(PLNK)\PRT.lnk
 _LNK		= 
 _ASM_OBJ 	= masm $(_ASM) $(_DEF) $(?R), $@;
 _ASM_OBJd 	= masm $(_ASM) $(_DEF) $(?R), $@;
-_OBJ_EXE1	= link6 $(_LNK) @$(PLNK)\PRT.lnk
+_OBJ_EXE1	= link $(_LNK) @$(PLNK)\PRT.lnk
 _OBJ_EXE2	= exe2bin $(PEXE)\PRT $(PEXE)\PRT.com
 _OBJ_EXE3	= del $(PEXE)\PRT.exe
 _OBJ_EXE4	= del $(PEXE)\PRTt.com
@@ -334,4 +334,3 @@ $(POBJ)\lqtestb.obj	: $(PASM)\lq1050tb.asm	; $(_ASM_OBJd:PRT=LQ1050T)
 $(POBJ)\lqtestc.obj	: $(PASM)\lq1050tc.asm	; $(_ASM_OBJd:PRT=LQ1050T)
 $(POBJ)\lqtestj.obj	: $(PASM)\lq1050tj.asm	; $(_ASM_OBJd:PRT=LQ1050T)
 $(POBJ)\lqtestp.obj	: $(PASM)\print17t.asm	; $(_ASM_OBJd:PRT=LQ1050T)
-

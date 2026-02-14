@@ -1,3 +1,2 @@
-bcc -c -f- -ms -Ic:\sys\bc\include  tsminst.c
+bcc -c -f- -ms -Ic:\bc\include tsminst.c
 tlink @l.lnk
-

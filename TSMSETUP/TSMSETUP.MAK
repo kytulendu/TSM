@@ -2,20 +2,23 @@
 # PROJECT	TSM, SetUp Utility
 # UPDATE	1.11 JUL.11/89 -- Vipas s.ps
 # SYSTEM	MS-DOS 3.20
-# USE		Microsoft MAKE
+# USE		Microsoft NMAKE
 
-MSC	= -Gs -Olas -Zp -AM 
-# MSC	= -Gs -Od -Zp -AM
+CC = cl
+CFLAGS = /Gs /Olas /Zp /AM
+#CFLAGS = /Gs /Od /Zp /AM
+ASM  = masm
+AFLAGS = /Mx /T
+#AFLAGS = /Zi
+LINKER = link
 
-tsms_db.obj:	tsms_db.asm
-	masm -Mx $*;
-	lib tsmsetup -+$*;
+all: tsmsetup.exe
 
-tsmsetup.obj:	tsmsetup.c tsmsetup.h tsm'cb.h
-	cl  $(MSC) -c tsmsetup.c
+tsms_db.obj: tsms_db.asm
+	$(ASM) $(AFLAGS) $*;
 
-tsmsetup.exe:	tsmsetup.obj tsms_db.obj tsmsetup.lib
-	link7 tsmsetup.obj+tsms_db.obj,tsmsetup.exe,nul,tsmsetup.lib;
+tsmsetup.obj: tsmsetup.c tsmsetup.h tsm'cb.h stddf.h
+	$(CC) $(CFLAGS) /c tsmsetup.c
 
-##
-
+tsmsetup.exe: tsmsetup.obj tsms_db.obj
+	$(LINKER) tsmsetup.obj+tsms_db.obj,tsmsetup.exe,nul,tsmsetup.lib;

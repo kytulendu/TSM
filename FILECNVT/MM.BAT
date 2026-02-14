@@ -7,6 +7,11 @@ bc /m txt_dtm.prj
 bc /m dbf_t08.prj
 bc /m wk1_t08.prj
 bc /m txt_t08.prj
+bc /m dbf_ly.prj
+bc /m wk1_ly.prj
+bc /m txt_ly.prj
+
+bc /m wps_cu.prj
 
 tdstrip dbf_ku.exe
 tdstrip wk1_ku.exe
@@ -17,16 +22,10 @@ tdstrip txt_dtm.exe
 tdstrip dbf_t08.exe
 tdstrip wk1_t08.exe
 tdstrip txt_t08.exe
+tdstrip dbf_ly.exe
+tdstrip wk1_ly.exe
+tdstrip txt_ly.exe
 
-pklite -e  dbf_ku.exe
-pklite -e  wk1_ku.exe
-pklite -e  txt_ku.exe
-pklite -e  dbf_dtm.exe
-pklite -e  wk1_dtm.exe
-pklite -e  txt_dtm.exe
-pklite -e  dbf_t08.exe
-pklite -e  wk1_t08.exe
-pklite -e  txt_t08.exe
+tdstrip wps_cu.exe
 
 dir *.exe
-
