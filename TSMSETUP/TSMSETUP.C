@@ -188,14 +188,31 @@ const CHOICE
 /* bug: supoat change intra-line spacing from 6 to 15 */
     { 0x1501, "TSF1LJ2.com", "LaserJet(Soft Font)" },
     { 0x1501, "TNW1LJ2.com", "LaserJet(Catridge)" },
-    { 0x1501, "TSF1PDJ.com", "DeskJet(Soft Font)" }, },
+    { 0x1501, "TSF1PDJ.com", "DeskJet(Soft Font)" },
+    /* BAYTSM */
+    { 0x1802, "bp-5780t.com", "Seikosha BP-5780"},
+    { 0x1603, "bp-7800t.com", "Seikosha BP-7800"},
+    { 0x1503, "p-5300t.com" , "NEC P-5300"},
+    { 0x1503, "p-6300t.com" , "NEC P-6300"},
+    { 0x1503, "p-7300t.com" , "NEC P-7300"},
+    { 0x1501, "TSF1IBM.com" , "IBM 4019/4029/4039"}
+
+    },
  *prt_drvs[] = {
     &prt_drv[0], &prt_drv[1], &prt_drv[2], &prt_drv[3],
     &prt_drv[4], &prt_drv[5], &prt_drv[6], &prt_drv[7],
     &prt_drv[8], &prt_drv[9], &prt_drv[10], &prt_drv[11],
     &prt_drv[12], &prt_drv[13], &prt_drv[14], &prt_drv[15],
     &prt_drv[16], &prt_drv[17], &prt_drv[18],
-	 NULL },
+    /* BAYTSM */
+    &prt_drv[19],
+    &prt_drv[20],
+    &prt_drv[21],
+    &prt_drv[22],
+    &prt_drv[23],
+    &prt_drv[24],
+
+    NULL },
 
  prt_or[] = {  /* printing orientation */
     { 0, NULL, "ตั้ง" },  /* Default value */

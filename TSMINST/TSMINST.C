@@ -5,6 +5,7 @@
 	Modify	26 Mar 1991 - Supoat: add option /BW to select mono mode
             19 Dec 1992 - Supoat: for TSM 1.30D update printer list
 *----------------------------------------------*/
+
 #include <io.h>
 #include <mem.h>
 #include <conio.h>
@@ -13,7 +14,12 @@
 #include <alloc.h>
 #include <string.h>
 #include <stdio.h>
+#include <ctype.h>
+#include <process.h>
+#include <stdlib.h>
+
 #include "tsminst.h"
+
 static   char	sdir[MAX_PATH+1];
 static   char   tdir[MAX_PATH+1];
 char     monitor;
@@ -70,7 +76,15 @@ static DRV Printer[] =	{
 						  {2,"Epson LQ Compatible","epsonlqt.com","epsonlqt.com",CFG_PL24,FALSE},
 						  {2,"Seikosha AI","seiko_t.com","seiko_t.com",CFG_PL24,FALSE},
 						  {3,"Laserjet Series II","TSF1LJ2.com","TSF1LJ2.com",CFG_LJ,FALSE},
-						  {4,"Deskjet","TSF1PDJ.com","TSF1PDJ.com",CFG_DJ,FALSE}
+						  {4,"Deskjet","TSF1PDJ.com","TSF1PDJ.com",CFG_DJ,FALSE},
+						  {2,"NEC P5300","p-5300t.com","p-5300t.com",CFG_PL24,FALSE},
+						  {2,"NEC P6300","p-6300t.com","p-6300t.com",CFG_PL24,FALSE},
+						  {2,"NEC P7300","p-7300t.com","p-7300t.com",CFG_PL24,FALSE},
+						  {2,"SEIKOSHA BP7800","bp-7800t.com","bp-7800t.com",CFG_PL24,FALSE},
+						  {2,"SEIKOSHA BP5780","bp-5780t.com","bp-5780t.com",CFG_PL24,FALSE},
+						  {3,"IBM LASER 4019","TSF1IBM.com","TSF1IBM.com",CFG_LJ,FALSE},
+						  {3,"IBM LASER 4029","TSF1IBM.com","TSF1IBM.com",CFG_LJ,FALSE},
+						  {3,"IBM LASER 4039","TSF1IBM.com","TSF1IBM.com",CFG_LJ,FALSE}
 						};
 #define  PRDNUM         (int) (sizeof(Printer)/sizeof(DRV))
 
@@ -84,13 +98,15 @@ static  DRV CGmap[]  ={	{1,"Sahaviriya TISI code","","",1,TRUE},
 								{8,"DTM code","","",8,TRUE},
 								{9,"SANYO code","","",9,TRUE}
 							};
+
+//id is the type of printer
 #define	 CGMNUM			(int) (sizeof(CGmap)/sizeof(DRV))
 
 static  char* label[] = {NULL,
-						 "SYSTEM",
-						 "EPSON",
-						 "HP LASERJET",
-						 "HP DESKJET"};
+						 "SYSTEM",        // id=1
+						 "EPSON",         // id=2
+						 "HP LASERJET",   // id=3
+						 "HP DESKJET"};   // id=4
 VIDEO_MEM far *videobuf;
 static char *err_msg[] = {
     "Write protect",
@@ -1269,6 +1285,3 @@ int	main( int argc,char *argv[] )
 	TSM_endinstall();
 	return(0);
 }
-
-
-
