@@ -1,3 +1,2 @@
-tcc -v -c -mm -I\sys\tc\include tsmsetup.c
-tlink  /v @l.lnk
-
+bcc -v -c -mm -Ic:\bc\include tsmsetup.c
+tlink /v @l.lnk

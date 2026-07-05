@@ -1,4 +1,4 @@
-\sys\tc\lib\c0m+
+c:\bc\lib\c0m+
 cxlat.obj+
 tsmvdo.obj+
 tsm_int.obj+
@@ -7,5 +7,4 @@ tnwid.obj+
 tsmsetup.obj
 tsmsetup
 tsmsetup
-\sys\tc\lib\emu+\sys\tc\lib\cm
-
+c:\bc\lib\emu+c:\bc\lib\cm
