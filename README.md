@@ -1,0 +1,99 @@
+# Thai System Manager for DOS
+
+Thai System Manager for DOS is a Thai driver originally developed by Sahaviriya Infotech Computer (SIC) or later Sahaviriya OA Co.,Ltd. (now known as SVOA) for bundled with their computer, software and Thai card products.
+Later the software division spin off to a company as ThaiSoft Co., Ltd. to focus on software.
+
+This software allows text mode DOS software to support Thai language.
+
+It support various graphic cards such as TGA (Thai Graphic Adaptor from Sahaviriya), TGA Plus, iRC Monochrome Graphic Card (Thai Standard), EGA, MCGA, VGA and VGA LCD.
+
+The source code is from [Backup of ThaiSoft's Thai System Manager for DOS development directory at archive.org](https://archive.org/details/thai-system-manager-for-dos-collections).
+
+Include changes from TSM 1.30D1 and special build for Bank of Ayudhya.
+
+## Compiling
+
+Required
+
+* Borland C++ 3.0
+* Microsoft C 6.0
+* Microsoft Macro Assembler 5.1
+
+Put it to root, something like D:\PRJ_TSM
+
+Source code use TIS-620 character encoding, tab size 8.
+
+## Directory Information
+
+### DOC
+
+Documentations in plain text and [Sahaviriya Word](https://archive.org/details/sahaviriya-word) format.
+
+### FILECNVT
+
+Convert dBASE III Plus (.dbf), Lotus 1-2-3 (.wk1), word processor and plain text files using old Thai character encoding to TIS-620 (SMO).
+
+Supported character encoding:
+* Kaset (KU)
+* TIS-08 (T08)
+* Datamate (DTM)
+* Loxley (LY)
+
+Compile using MM.BAT
+
+### NV
+
+Note Viewer.
+
+### PRODUCT
+
+Store compiled software.
+
+### TPM130C
+
+Thai System Manager for DOS printer driver.
+
+        M.BAT       Make ThaiSoft TSM
+        MALL.BAT    Make all TSM products
+        MDE.BAT     Make Development TSM
+        MSIC.BAT    Make Sahaviriya TSM
+        MTSM.BAT    Make ThaiSoft TSM
+
+### TSM123
+
+Thai System Manager for 1-2-3.
+
+For use with Lotus 1-2-3 Release 2.3 Thai Edition.
+
+Compile using BUILD.BAT
+
+### TSM130D
+
+Thai System Manager for DOS TSR.
+
+        1.BAT       Link TSMVGA
+        L.BAT       Link all TSM
+        M.BAT       Make ThaiSoft TSM
+        MALL.BAT    Make all TSM products
+        MDE.BAT     Make Development TSM
+        MSIC.BAT    Make Sahaviriya TSM
+        MTSM.BAT    Make ThaiSoft TSM
+        V.BAT       Link TSMLCD and TSMVGA
+
+The linking process use Microsoft's exepack, if you want to use other executable packer like [UPX](https://github.com/upx/upx), simply remove `/exepack` link option from `TSM.MAK`.
+
+### TSMINST
+
+Thai System Manager for DOS installer.
+
+Compile using M.BAT or MDEBUG.BAT
+
+### TSMSETUP
+
+Thai System Manager for DOS setup.
+
+Compile using M.BAT
+
+### WSERIAL
+
+Executable personalizer/serializer and encryptor.
