@@ -1,0 +1,652 @@
+{*******************************************************}
+{                                                       }
+{       Turbo Pascal Version 6.0                        }
+{       Thai Video Bitmap Interface Unit                }
+{                                                       }
+{       Copyright (C) 1992 ThaiSoft Co.,Ltd.            }
+{                                                       }
+{*******************************************************}
+
+unit VBTHAI;
+
+{$S-}		(* Turn off statck check *)
+
+interface
+
+uses Crt,Graph;
+const
+CharHeight	= 19;
+
+FSizeCPI_10	= 0;
+FSizeCPI_12	= 1;
+FSizeCPI_17	= 2;
+FSizeCPI_20	= 3;
+FSizeCPI_15	= 4;
+
+FStyleNormal		= $0000;
+FStyleReverse		= $0800;
+FStyleDUnderLine 	= $0400;
+FStyleSuperScript	= $0200;
+FStyleSubScript  	= $0100;
+FStyleUnderline  	= $0080;
+FStyleItalic		= $0040;
+FStyleEnlarge		= $0020;
+FStyleEmphaSize		= $0010;
+FStyleBold		= $0008;
+FStyleCondense		= $0004;
+FStyleQuality		= $0002;
+FStyleElite		= $0001;
+
+UnitSizeCPI_10	= 408;
+UnitSizeCPI_12	= 340;
+UnitSizeCPI_17	= 240;
+UnitSizeCPI_20	= 204;
+UnitSizeCPI_15	= 272;
+UnitSizePerInch	= 4080;
+
+
+type
+ vbGobalMark = record
+    FontStyle : Word;
+    ColorSet  : Integer;
+ end;
+
+var
+ vbMarkFontAndColor : array [0..70] of vbGobalMark;
+ vbPositionLine : array [1..70] of Word;
+ vbPointToBufferRpt : pointer;
+ vbPointerSize      : Word;
+ vbMarkStartColumn,vbStartLine,vbEndLine,vbShowPage, vbEndPage  : Word;
+ vbSkipLine : Word;
+ vbCurLine, vbSkipPage, vbSkipColumn, vbStartPage : Word;
+ vbCtlCode : integer;
+ vbRptHandle  : file;
+ vbRptFileName  : string[83];
+ vbbSaveSet  : Boolean;
+ _xColor    : integer;
+
+
+{ DefualtStr : string[255];}
+ MaxX,MaxY,MaxColor: Integer;
+ CurFSize, CurFStyle, CurUwidth: Integer;
+ CurBg, CurFg: Integer;
+ CurPosY: Integer;
+ CurPosUx: Word;
+ CurUx: Word;
+
+
+
+procedure SetThaiMode;
+procedure SetThaiColor(Fg,Bg: Integer);
+procedure CheckToSetFSize;
+procedure SetThaiFStyle(FStyle: Integer);
+procedure ClearThaiFStyle(FStyle : Integer);
+procedure SetThaiFSize(FSize: Integer);
+procedure ClearGlobalVal;
+procedure WriteThaiStrXY(Ux:Word; Y:Integer; S: String);
+procedure WriteThaiStr(S: String);
+procedure vbWriteThaiStr(S: String);
+procedure WriteThaiMem( ptoS : pointer; wStart, wEnd : Word);
+function  GetThaiStrWidth(S: String):Integer;
+procedure ShowStatusLine;
+procedure VBClearStatusLine;
+procedure WriteStatusLine(S: String);
+procedure WriteStatusLineX(Wtmp: Word; TempStr: String);
+
+implementation
+{$L VBTHAI.OBJ}
+
+procedure SetVBMode(Mode:Integer);
+far; external;
+
+procedure SetVBColor(Fg,Bg: Integer);
+far; external;
+
+procedure WriteVBChar(Ux:Word; Y: Integer; Ch: Char; FSize, FStyle, Uwidth: Integer);
+far; external;
+
+procedure ClearVBEOF(Ux:Word; Y: Integer);
+far; external;
+
+procedure SetThaiMode;
+var
+   VBMode:Integer;
+   GraphDriver,GraphMode:Integer;
+begin
+   MaxX  := GetMaxX;
+   MaxY  := GetMaxY;
+   MaxColor  := GetMaxColor;
+   DetectGraph(GraphDriver,GraphMode);
+   case GraphDriver of
+	HercMono: VBMode := 0;
+	EGA,EGA64,EGAMono : VBMode := 1;
+	MCGA    : VBMode := 2;
+	VGA     : VBMode := 3;
+   else
+	VBMode := 3;
+   end;
+
+   SetVBMode(VBMode);
+{   SetVBColor(White,GetBkColor);}
+   SetVBColor(White,Blue);
+   SetWriteMode(COPYPUT);
+   CurPosUx :=0;
+   CurPosY :=0;
+   _xColor :=  MaxColor;
+   ShowStatusLine;
+   {
+   WriteStatusLine('test for show status line   slfjslfjasaaa¹Õèà»ç¹ÅÍ§ÃÙéÊÙéÍÂÙè·ÕèÃÙ»ÀÒ¾');
+   }
+
+end;
+
+procedure SetThaiColor(Fg,Bg: Integer);
+begin
+   Fg := Fg mod (MaxColor + 1);
+   Bg := Bg Mod (MaxColor + 1);
+   CurFg := Fg;
+   CurBg := Bg;
+   SetVBColor(Fg,Bg);
+   setcolor(Fg);
+{   setbkcolor(Bg);}
+end;
+
+procedure CheckToSetFSize;
+begin
+   if CurFStyle and FStyleElite > 0 then
+   begin
+     if CurFStyle and FStyleCondense > 0 then
+       SetThaiFSize(FSizeCPI_20)
+     else
+       SetThaiFSize(FSizeCPI_12);
+   end
+   else
+   begin
+     if CurFStyle and FStyleCondense > 0 then
+       SetThaiFSize(FSizeCPI_17)
+     else
+       SetThaiFSize(FSizeCPI_10);
+   end;
+end;
+procedure SetThaiFStyle(FStyle: Integer);
+begin
+   CurFStyle := CurFStyle or FStyle;
+   CheckToSetFSize;
+end;
+
+procedure ClearThaiFStyle(FStyle : Integer);
+begin
+   CurFStyle := CurFStyle and not FStyle;
+   CheckToSetFSize;
+end;
+
+procedure SetThaiFSize(FSize: Integer);
+begin
+   CurFSize := FSize;
+end;
+
+(*-------------------------------------------------------------*)
+(*  sw screen column resolution unit  = 4080*8 dot unit	       *)
+(*  vga screen column resolution unit =	 640 dot unit	       *)
+(*  and vga memory 1 byte	      =	   8 dot unit	       *)
+(*  so, X column of sw                =	640*X/(4080*8) vga dot *)
+(*                  		      =	X/51	       vga dot *)
+(*							       *)
+(* tga screen column resolution unit  =	 720 dot unit	       *)
+(* and vga memory 1 byte	      =	   8 dot unit	       *)
+(* so, X column of sw                 =	720*X/(4080*8) tga dot *)
+(* 		                      =	3*X/136	       tga dot *)
+(*							       *)
+function U2Dwidth(UnitWidth:Integer):Integer;
+var
+   DotWidth:Integer;
+
+begin
+   If MaxX = 720
+   then DotWidth := (3*UnitWidth) div 136
+   else DotWidth := UnitWidth div 51;
+
+   U2Dwidth := DotWidth;
+end;
+
+function D2Uwidth(DotWidth:Integer):Integer;
+var
+   UnitWidth:Integer;
+
+begin
+   If MaxX = 720
+   then UnitWidth := (DotWidth*136) div 3
+   else UnitWidth := DotWidth*51;
+
+   D2Uwidth := UnitWidth;
+end;
+
+function GetThaiUwidth(Ch:Char):Integer;
+var
+   Uwidth:Integer;
+begin
+   If ch in ['Ñ','Ô','Õ','Ö','×','Ø','Ù','Ú','ç','è','é','ê','ë','ì','í']
+   then
+      Uwidth := 0
+   else
+      case CurFSize of
+	FSizeCPI_10: Uwidth := UnitSizeCPI_10;
+	FSizeCPI_12: Uwidth := UnitSizeCPI_12;
+	FSizeCPI_17: Uwidth := UnitSizeCPI_17;
+	FSizeCPI_20: Uwidth := UnitSizeCPI_20;
+	FSizeCPI_15: Uwidth := UnitSizeCPI_15;
+      else
+	Uwidth := 0;
+      end;
+
+   If (CurFStyle AND FStyleEnlarge) >0
+   then Uwidth := Uwidth*2;
+
+   GetThaiUwidth := Uwidth;
+end;
+
+function GetThaiStrWidth(S: String):Integer;
+var
+  i:Integer;
+  Ux:Word;
+begin
+  Ux := 0;
+  for i := 1 to Length(S) do
+    Ux := Ux + GetThaiUwidth(S[i]);
+
+  GetThaiStrWidth:=U2Dwidth(Ux);
+end;
+
+procedure ClearGlobalVal;
+var
+  i:integer;
+begin
+  for i := 2 to 70 do
+  begin
+    vbMarkFontAndColor[i].FontStyle := FStyleElite;
+    vbMarkFontAndColor[i].ColorSet  := -1;
+    vbPositionLine[i]               := 0;
+  end;
+end;
+
+
+procedure WriteThaiStrXY(Ux:Word; Y:Integer; S: String);
+var
+  i:Integer;
+
+begin
+{  CurPosUx := D2Uwidth(X);}
+  CurPosUx  := Ux;
+  for i := 1 to Length(S) do
+  begin
+    CurUx :=  GetThaiUwidth(S[i]);
+    if i > 1 then
+	CurPosUx := CurPosUx + CurUx;
+    WriteVBChar(CurPosUx,Y,S[i],CurFSize,CurFStyle,CurUwidth);
+  end;
+end;
+
+procedure vbWriteThaiStr(S: String);
+var
+  l,vbSeg,vbOfs : Word;
+  ptostring     : pointer;
+begin
+
+  l := Word(length(S));
+{  vbSeg := Seg(S);
+  vbOfs := Ofs(S);}
+  ptostring := ptr(Seg(S), Ofs(S));
+  WriteThaiMem(ptostring, 1, l);
+
+end;
+
+procedure WriteThaiStr(S: String);
+begin
+
+  vbbSaveSet := False;
+  vbWriteThaiStr(S);
+  vbbSaveSet := True;
+
+end;
+
+procedure WriteThaiMem( ptoS : pointer; wStart, wEnd : Word);
+type
+  TPtrRec = record
+     Ofs, Seg: Word;
+  end;
+var
+  firstprn : boolean;
+  c : Integer;
+  ch    : char;
+  w,wseg, wofs : Word;
+
+begin
+  w := wStart;
+  FirstPrn := True;
+  wseg := TPtrRec(ptos).Seg;
+  wofs := TPtrRec(ptos).Ofs;
+
+  while (w <= wEnd) do
+  begin
+    ptos := ptr(wseg, wofs+w);
+    case char(ptos^) of
+     #$0F: SetThaiFStyle(FStyleCondense);
+     #$12:
+       begin
+         ClearThaiFStyle(FStyleCondense);
+       end;
+     #$0E: CurFStyle := CurFStyle or FStyleEnlarge;
+     #$14: CurFStyle := CurFStyle and not FStyleEnlarge;
+     #$1B:
+     begin
+       if (w < wEnd) then
+       begin
+         w := w+1;
+         ptos := ptr(wseg, wofs+w);
+         case char(ptoS^) of
+           #$0F: SetThaiFStyle(FStyleCondense);
+           #$0E: CurFStyle := CurFStyle or FStyleEnlarge;
+           'W' :
+           begin
+             w:= w+1;
+             ptos := ptr(wseg, wofs+w);
+             if char(ptoS^) = #$00 then
+               CurFStyle := CurFStyle or not FStyleEnlarge
+             else
+               CurFStyle := CurFStyle or FStyleEnlarge;
+           end;
+           '!' :
+            if (w < wEnd) then
+            begin
+              w := w+1;
+              ptos := ptr(wseg, wofs+w);
+              CurFStyle := Ord(BYTE(ptoS^));
+            end;
+           '4': CurFStyle := CurFStyle or FStyleItalic;
+           '5': CurFStyle := CurFStyle or not FStyleItalic;
+           'g':
+             SetThaiFSize(FSizeCPI_15);
+           'M':
+           begin
+             SetThaiFStyle(FStyleElite);
+           end;
+           'P':
+           begin
+             ClearThaiFStyle(FStyleElite);
+           end;
+           'E', 'F': CurFStyle := CurFStyle xor FStyleEmphaSize;
+           'G', 'H': CurFStyle := CurFStyle xor FStyleBold;
+           'x':
+             begin
+               if (w < wEnd) then
+               begin
+                 w := w+1;
+                 ptos := ptr(wseg, wofs+w);
+                 if (char(ptoS^) = #$01) then
+                   CurFStyle := CurFStyle or FStyleQuality
+                 else
+                   CurFStyle := CurFStyle and not FStyleQuality;
+               end;
+             end;
+           '-':
+             begin
+               if (w < wEnd) then
+               begin
+                 w := w+1;
+                 ptos := ptr(wseg, wofs+w);
+                 if (char(ptoS^) = #$01) then
+                   CurFStyle := CurFStyle or FStyleUnderline
+                 else
+                   CurFStyle := CurFStyle and not FStyleUnderline;
+               end;
+             end;
+            'r' :
+             begin
+               if (w < wEnd) then
+               begin
+                 w := w+1;
+                 ptos := ptr(wseg, wofs+w);
+                 c := Integer(BYTE(ptoS^));
+                 c := c mod (MaxColor + 1);
+                 SetThaiColor(c, CurBg);
+               end;
+             end;
+            #$00:
+            begin
+              CurFStyle := FStyleNormal;
+              SetThaiFStyle(FStyleElite);
+
+            end;
+            'C':
+            begin
+              w:= w+1;
+              ptos := ptr(wseg, wofs+w);
+              if char(ptoS^) = #$00 then
+                w:= w+1;
+            end;
+           #$19,#$1B,'%','3','A','J','N','Q'..'S','U','a','l','m','s','t','w','p':
+             w:= w+1;
+         end;
+       end;
+     end;
+
+     #$0D: begin
+       if CurPosUx < (UnitSizePerInch*vbMarkStartColumn) then
+	        ClearVBEOF(0,CurPosY)
+       else
+	       if CurPosUx < Word(UnitSizePerInch*(8+vbMarkStartColumn)) then
+	         ClearVBEOF(CurPosUx+CurUx-(UnitSizePerInch*vbMarkStartColumn),CurPosY);
+	     CurUx := 0;
+	     CurPosUx := 0;
+	     CurPosY := CurPosY + CharHeight;
+            if vbbSaveSet then
+            begin
+              c     := integer(CurPosY div CharHeight) + vbStartLine;
+              if (c < 71) then
+              begin
+                vbMarkFontAndColor[c].FontStyle := CurFStyle;
+                vbMarkFontAndColor[c].ColorSet  := CurFg;
+              end;
+            end;
+          end;
+
+     #$0A: begin
+	     CurUx := 0;
+	     CurPosUx := 0;
+	     CurPosY := CurPosY + CharHeight;
+            if vbbSaveSet then
+            begin
+              c     := integer(CurPosY div CharHeight) + vbStartLine;
+              if (c < 71) then
+              begin
+                vbMarkFontAndColor[c].FontStyle := CurFStyle;
+                vbMarkFontAndColor[c].ColorSet  := CurFg;
+              end;
+            end;
+          end;
+
+     #$0C: begin
+	{     CurUx := 0;
+	     CurPosUx := 0;
+	     CurPosY := 0;
+            CurBg := Blue mod (MaxColor + 1);
+	     setfillstyle(SolidFill,CurBg);
+	     bar(0, 0, MaxX, MaxY - 25); }
+{       CurFStyle := FStyleQuality;
+       SetThaiFStyle(FStyleQuality);}
+          end;
+     else
+       if (char(ptoS^) > #$1F) and (char(ptoS^) <> #$7F) then
+       begin
+         if (vbShowPage = 1) and (vbStartLine = 1) and
+            (vbMarkFontAndColor[0].ColorSet = -1) then
+         begin
+           vbMarkFontAndColor[0].FontStyle := CurFStyle;
+           vbMarkFontAndColor[0].ColorSet  := CurFg;
+         end;
+	  if CurPosY <= (MaxY - 24) then
+	    begin
+        CurUx := GetThaiUwidth(char(ptoS^));
+      if CurPosUx < Word(UnitSizePerInch*(8+vbMarkStartColumn)) then
+        if not FirstPrn then
+	         CurPosUx := CurPosUx + CurUx
+        else
+          FirstPrn := False;
+
+        if (CurPosUx >= (vbMarkStartColumn * UnitSizePerInch)) then
+        begin
+          if (CurPosUx < Word((vbMarkStartColumn + 8) * UnitSizePerInch)) then
+            WriteVBChar(CurPosUx-(vbMarkStartColumn*UnitSizePerInch),CurPosY,char(ptoS^),CurFSize,CurFStyle,CurUwidth);
+
+        end;
+
+	 {    if (CurPosUx + (vbMarkStartColumn * 4080)) < (UnitSizePerInch*8)
+	     then
+                WriteVBChar(CurPosUx,CurPosY,char(ptoS^),CurFSize,CurFStyle,CurUwidth)
+	     else
+	        begin
+                 WriteVBChar(CurPosUx - (vbMarkStartColumn * 4080),CurPosY, char(ptoS^), CurFSize, CurFStyle, CurUwidth);
+
+	        end;}
+           end; {else case}
+       end;
+     end; {case}
+     w:=w+1;
+   end;{for}
+end;
+
+procedure ShowStatusLine;
+const
+  SZSTATUSLINE = 'Key: '#252#254#253#255' PgUp PgDn  Esc=Exit';
+
+var
+  ofg, obg, ostyle, ofont, oposy, oposux : integer;
+  Keyposition : Word;
+begin
+  ofg := CurFg;
+  obg := CurBg;
+  ostyle := CurFStyle;
+  ofont := CurFSize;
+  oposy := CurPosY;
+  oposux := CurPosUx;
+  CurBg := 7 mod (MaxColor + 1);
+  CurFg := DARKGRAY mod (MaxColor + 1);
+  CurFStyle := FStyleElite;
+  SetThaiFStyle(FStyleElite);
+
+  setfillstyle(SolidFill,CurBg);
+  if (MaxColor > 2) then
+    bar(0, MaxY - 23, MaxX, MaxY-1)
+  else
+    bar(0, MaxY - 23, MaxX, MaxY-1);
+
+  SetThaiColor(DARKGRAY mod (MaxColor + 1), 7 mod (MaxColor + 1));
+  Setlinestyle(solidln, 0, normwidth);
+  rectangle(0, MaxY - 23, 405, MaxY);
+  rectangle(405, MaxY - 23, MaxX-1, MaxY);
+  rectangle(0, MaxY - 23, 1, MaxY);
+  rectangle(MaxX-1, MaxY - 23, MaxX, MaxY);
+  Keyposition := 20808;
+
+  WriteThaiStrXY(Keyposition, MaxY - 22, SZSTATUSLINE);
+
+  CurFg     := ofg;
+  CurBg     := obg;
+  CurFStyle := ostyle;
+  CurFSize  := ofont;
+  CurPosY   := oposy;
+  CurPosUx  := oposux;
+  SetThaiFStyle(ostyle);
+  SetThaiColor(ofg, obg);
+
+end;
+
+procedure VBClearStatusLine;
+var
+  tmpcolor : integer;
+begin
+  tmpcolor := 7 mod (MaxColor + 1);
+  setfillstyle(SolidFill,TmpColor);
+  if (MaxColor > 1) then
+    bar(5, MaxY - 22, 404, MaxY-1)
+  else
+    bar(5, MaxY - 22, 404, MaxY-1);
+end;
+
+procedure WriteStatusLine(S: String);
+var
+  ofg, obg, ostyle, ofont, oposy, oposux : integer;
+  icount : integer;
+  Ux     : Word;
+  Stmp : string[255];
+begin
+
+  VBClearStatusLine;
+  ofg    := CurFg;
+  obg    := CurBg;
+  ostyle := CurFStyle;
+  ofont  := CurFSize;
+  oposy  := CurPosY;
+  oposux := CurPosUx;
+  CurBg  := 7 mod (MaxColor + 1);
+  CurFg  := MaxColor;
+  CurFStyle := FStyleElite;
+  SetThaiFStyle(FStyleElite);
+
+  SetThaiColor(MaxColor, 7 mod (MaxColor + 1));
+  icount := 1;
+  Ux     := 0;
+  while ((iCount <= length(S)) and (Ux < 20400)) do
+  begin
+    Ux := Ux + GetThaiUwidth(S[iCount]);
+    iCount := iCount + 1;
+  end;
+  iCount := iCount - 1;
+
+  Stmp := Copy(S, 1, iCount);
+
+  WriteThaiStrXY(340, MaxY - 22, Stmp);
+  CurFg     := ofg;
+  CurBg     := obg;
+  CurFStyle := ostyle;
+  CurFSize  := ofont;
+  CurPosY   := oposy;
+  CurPosUx  := oposux;
+  SetThaiFStyle(ostyle);
+  SetThaiColor(ofg, obg);
+
+end;
+
+procedure WriteStatusLineX(Wtmp: Word; TempStr: String);
+var
+  ofg, obg, ostyle, ofont, oposy, oposux : integer;
+  icount : integer;
+  Ux     : Word;
+  Stmp : string[255];
+begin
+  ofg    := CurFg;
+  obg    := CurBg;
+  ostyle := CurFStyle;
+  ofont  := CurFSize;
+  oposy  := CurPosY;
+  oposux := CurPosUx;
+  CurBg  := 7 mod (MaxColor + 1);
+  CurFg  := YELLOW mod (MaxColor + 1);
+  CurFStyle := FStyleElite;
+  SetThaiFStyle(FStyleElite);
+
+  SetThaiColor(MaxColor, 7 mod (MaxColor + 1));
+
+  WriteThaiStrXY(Wtmp, MaxY - 22, TempStr);
+  CurFg     := ofg;
+  CurBg     := obg;
+  CurFStyle := ostyle;
+  CurFSize  := ofont;
+  CurPosY   := oposy;
+  CurPosUx  := oposux;
+  SetThaiFStyle(ostyle);
+  SetThaiColor(ofg, obg);
+
+end;
+
+end.

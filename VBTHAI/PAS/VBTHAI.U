@@ -1,0 +1,372 @@
+{*******************************************************}
+{                                                       }
+{       Thai Video Bitmap Interface Unit                }
+{                                                       }
+{       Copyright (C) 1993 ThaiSoft Co.,Ltd.            }
+{                                                       }
+{       Version 1.0 Saupoat Satirapiputkun              }
+{                                                       }
+{ 29 Oct 1993 - Update to version 1.03                  }
+{                                                       }
+{*******************************************************}
+
+unit VBTHAI;
+
+{$S-}   (* Turn off statck check *)
+
+{ Start of public function and data variable }
+interface
+
+const
+ CharHeight  = 19;	{ 19 scan line height for all VGA & HGC}
+
+ ThaiHGCMode  = 0;
+ ThaiEGAMode  = 1;
+ ThaiMCGAMode = 2;
+ ThaiVGAMode  = 3;
+
+ FSizeCPI_10 = 0;
+ FSizeCPI_12 = 1;
+ FSizeCPI_17 = 2;
+ FSizeCPI_20 = 3;
+ FSizeCPI_15 = 4;
+
+ FStyleNormal      = $0000;
+ FStyleReverse     = $0800;
+ FStyleDUnderLine  = $0400;
+ FStyleSuperScript = $0200;
+ FStyleSubScript   = $0100;
+ FStyleUnderline   = $0080;
+ FStyleItalic      = $0040;
+ FStyleEnlarge     = $0020;
+ FStyleEmphaSize   = $0010;
+ FStyleBold        = $0008;
+ FStyleCondense    = $0004;
+ FStyleQuality     = $0002;
+ FStyleElite       = $0001;
+
+ UnitSizeCPI_10  = 408;
+ UnitSizeCPI_12  = 340;
+ UnitSizeCPI_17  = 240;
+ UnitSizeCPI_20  = 204;
+ UnitSizeCPI_15  = 272;
+ UnitSizePerInch = 1020;
+{Tepasit 11/10/93   UnitSizePerInch = 4080;}
+
+ ColorBlack	     = 0;
+ ColorBlue	     = 1;
+ ColorGreen	     = 2;
+ ColorCyan	     = 3;
+ ColorRed	     = 4;
+ ColorMagenta	     = 5;
+ ColorBrown	     = 6;
+ ColorWhite	     = 7;
+ ColorGray	     = 8;
+ ColorLightBlue	     = 9;
+ ColorLightGreen     = 10;
+ ColorLightCyan	     = 11;
+ ColorLightRed	     = 12;
+ ColorLightMagenta   = 13;
+ ColorYellow	     = 14;
+ ColorIntensityWhite = 15;
+
+var
+ VBMode: Integer;		{Video Bitmap mode}
+ MaxRow: Integer;
+ CurFSize, CurFStyle, CurUwidth: Integer;
+ CurBG, CurFG: Integer;		{Current foreground & background}
+ CurPosY: Integer;		{Current row 0-24}
+{tepasit 28/09/93 CurPosUx: Word;		Current column unit position}
+ CurPosUx: Longint;
+ TextBGColor,TextFGColor: Integer;	{Default text foreground & background}
+ StatusBGColor,StatusFGColor: Integer;	{Default status line foreground & background}
+ StatusRow:Integer;
+ _xColor    : integer; { -1 = text, else graph mode}
+
+procedure WriteThaiChar(Ux:Word; Y:Integer; Ch:Char; FSize, FStyle, Uwidth:Integer);
+procedure ClearThaiEOL(Ux:Word; Y:Integer);
+procedure ClearThaiLine(Ux:Word; Y:Integer; Ul:Word);
+function  GetThaiStrWidth(S:String):Integer;
+function  GetThaiUwidth(Ch:Char):Integer;
+procedure SetThaiMode;
+procedure ExitThaiMode;
+procedure WriteThaiStrXY(Ux:Word; Y:Integer; S:String);
+
+{procedure ClearStatusLine;}
+procedure WriteStatusLine(S:String);
+procedure WriteStatusLineX(Ux:Word; S:String);
+
+{ End of public function and data variable }
+
+{ Start of local function and data variable }
+implementation
+{$L VBTHAI.OBJ}
+
+procedure SetVBMode(Mode:Integer);
+far; external;
+
+procedure SetVBColor(Fg,Bg: Integer);
+far; external;
+
+procedure WriteVBChar(Ux:Word; ScanY: Integer; Ch: Char; FSize, FStyle, Uwidth: Integer);
+far; external;
+
+procedure ClearVBEOL(Ux:Word; ScanY: Integer);
+far; external;
+
+procedure ClearVBLine(Ux:Word; ScanY: Integer; Ul:Word);
+far; external;
+
+procedure ExitVBMode;
+far; external;
+
+function DetectVBMode:Integer;
+far; external;
+
+procedure WriteThaiChar(Ux:Word; Y: Integer; Ch: Char; FSize, FStyle, Uwidth: Integer);
+begin
+ SetVBColor(CurFG,CurBG);
+ WriteVBChar(Ux,Y*CharHeight,Ch,FSize,FStyle,Uwidth);
+end;
+
+procedure ClearThaiEOL(Ux:Word; Y: Integer);
+begin
+ SetVBColor(CurFG,CurBG);
+ ClearVBEOL(Ux,Y*CharHeight);
+end;
+
+procedure ClearThaiLine(Ux:Word; Y: Integer; Ul:Word);
+begin
+ SetVBColor(CurFG,CurBG);
+ ClearVBLine(Ux,Y*CharHeight,Ul);
+end;
+
+(*-------------------------------------------------------------*)
+(*  sw screen column resolution unit  = 4080*8 dot unit        *)
+(*  vga screen column resolution unit =    640 dot unit        *)
+(*  and vga memory 1 byte             =      8 dot unit        *)
+(*  so, X column of sw                = 640*X/(4080*8) vga dot *)
+(*                                    =           X/51 vga dot *)
+(*                                                             *)
+(* tga screen column resolution unit  =  720 dot unit          *)
+(* and vga memory 1 byte              =    8 dot unit          *)
+(* so, X column of sw                 = 720*X/(4080*8) tga dot *)
+(*                                    = 3*X/136        tga dot *)
+(*-------------------------------------------------------------*)
+function U2Dwidth(UnitWidth:Integer):Integer;
+var
+   DotWidth:Integer;
+
+begin
+   If VBMode = ThaiHGCMode
+   then DotWidth := (3*UnitWidth) div 136
+   else DotWidth := UnitWidth div 51;
+
+   U2Dwidth := DotWidth;
+end;
+
+function D2Uwidth(DotWidth:Integer):Integer;
+var
+   UnitWidth:Integer;
+
+begin
+   If VBMode = ThaiHGCMode
+   then UnitWidth := (DotWidth*136) div 3
+   else UnitWidth := DotWidth*51;
+
+   D2Uwidth := UnitWidth;
+end;
+
+function GetThaiUwidth(Ch:Char):Integer;
+var
+   Uwidth:Integer;
+begin
+   If ch in ['Ñ','Ô','Õ','Ö','×','Ø','Ù','Ú','ç','è','é','ê','ë','ì','í']
+   then
+      Uwidth := 0
+   else
+      case CurFSize of
+  FSizeCPI_10: Uwidth := UnitSizeCPI_10;
+  FSizeCPI_12: Uwidth := UnitSizeCPI_12;
+  FSizeCPI_17: Uwidth := UnitSizeCPI_17;
+  FSizeCPI_20: Uwidth := UnitSizeCPI_20;
+  FSizeCPI_15: Uwidth := UnitSizeCPI_15;
+      else
+  Uwidth := 0;
+      end;
+
+   If (CurFStyle AND FStyleEnlarge) >0
+   then Uwidth := Uwidth*2;
+
+   GetThaiUwidth := Uwidth;
+end;
+
+function GetThaiStrWidth(S: String):Integer;
+var
+  i:Integer;
+  Ux:Word;
+begin
+  Ux := 0;
+  for i := 1 to Length(S) do
+    Ux := Ux + GetThaiUwidth(S[i]);
+
+  GetThaiStrWidth:=U2Dwidth(Ux);
+end;
+
+
+procedure WriteThaiStrXY(Ux:Word; Y:Integer; S: String);
+var
+  i:Integer;
+
+begin
+  CurPosUx  := Ux;
+  if Length(S) = 1 then
+  begin
+    WriteThaiChar(CurPosUx,Y,S[1],CurFSize,CurFStyle,CurUwidth);
+    Ux :=  GetThaiUwidth(S[1]);
+  end
+  else
+
+     for i := 1 to Length(S) do
+     begin
+       Ux :=  GetThaiUwidth(S[i]);
+       if i > 1 then
+         CurPosUx := CurPosUx + Ux;
+       WriteThaiChar(CurPosUx,Y,S[i],CurFSize,CurFStyle,CurUwidth);
+     end;
+
+  CurPosUx := CurPosUx + Ux;
+end;
+
+procedure SetThaiMode;
+begin
+  VBMode := DetectVBMode;
+  if (VBMode = ThaiHGCMode) or (VBMode = ThaiMCGAMode) then { if monochrome }
+    begin
+{      TextBGColor := ColorBlack;
+      TextFGColor := ColorWhite;}   {Tepasit 15/10/93}
+      TextBGColor   := 0;
+      TextFGColor   := -1;
+      StatusBGColor := -1; {Reverse}
+      StatusFGColor := 0; {Reverse}
+   end
+  else
+    begin
+      TextBGColor := ColorBlue;
+      TextFGColor := ColorWhite;
+      StatusBGColor := ColorLightRed;
+      StatusFGColor := ColorYellow;
+   end;
+
+  if (VBMode = ThaiHGCMode) or (VBMode = ThaiEGAMode) then { if 350 scan line }
+  begin
+      MaxRow := 17;
+      StatusRow := 17;
+  end
+  else
+  begin
+      MaxRow := 24;
+      StatusRow := 24;
+  end;
+
+  SetVBMode(VBMode);
+
+  CurPosY :=0;
+  CurPosUx :=0;
+  CurFStyle := FStyleNormal;
+  CurFSize := FSizeCPI_10;
+  CurFG := TextFGColor;
+  CurBG := TextBGColor;
+  SetVBColor(CurFG,CurBG);
+  _xColor :=  ColorWhite; {Graph mode}
+end;
+
+procedure ExitThaiMode;
+begin
+  ExitVBMode;
+  _xColor :=  -1; {Text mode}
+end;
+
+procedure ClearStatusLine;
+var
+ ofg, obg: integer;
+begin
+  ofg := CurFG;
+  obg := CurBG;
+  CurFG := StatusFGColor;
+  CurBG := StatusBGColor;
+  ClearThaiEOL(0,StatusRow);
+  CurFG := ofg;
+  CurBG := obg;
+end;
+
+procedure WriteStatusLine(S: String);
+const
+  SZSTATUSLINE = 'F1=Lock/UnLock -+.Inch *.Vscr /.Hscr '#252#254#253#255' PgUp PgDn Esc=Exit';
+var
+  ofg, obg, ostyle, ofont, oposy, oposux : integer;
+begin
+
+  ofg    := CurFG;
+  obg    := CurBG;
+  ostyle := CurFStyle;
+  ofont  := CurFSize;
+  oposy  := CurPosY;
+  oposux := CurPosUx;
+
+  CurFStyle:=FStyleNormal;
+  CurFSize:=FSizeCPI_12;
+  CurFG := StatusFGColor;
+  CurBG := StatusBGColor;
+  WriteThaiStrXY(0, StatusRow, ' ');
+  WriteThaiStrXY(CurPosUx, StatusRow, S);
+
+  while (CurPosUx <= (50*UnitSizeCPI_10)) do
+  begin
+    WriteThaiStrXY(CurPosUx, StatusRow, ' ');
+  end;
+
+  WriteThaiStrXY((30*UnitSizeCPI_10), StatusRow, SZSTATUSLINE);
+  {ClearThaiEOL(CurPosUx,StatusRow);}
+  while (CurPosUx < (80*UnitSizeCPI_10)) do
+  begin
+    WriteThaiStrXY(CurPosUx, StatusRow, ' ');
+  end;
+
+  CurPosY   := oposy;
+  CurPosUx  := oposux;
+  CurFStyle := ostyle;
+  CurFSize  := ofont;
+  CurFG := ofg;
+  CurBG := obg;
+
+end;
+
+procedure WriteStatusLineX(Ux: Word; S: String);
+var
+  ofg, obg, ostyle, ofont, oposy, oposux : integer;
+begin
+  ofg    := CurFG;
+  obg    := CurBG;
+  ostyle := CurFStyle;
+  ofont  := CurFSize;
+  oposy  := CurPosY;
+  oposux := CurPosUx;
+
+  CurFStyle:=FStyleNormal;
+  CurFSize:=FSizeCPI_12;
+  CurFG := StatusFGColor;
+  CurBG := StatusBGColor;
+  WriteThaiStrXY(Ux, StatusRow, S);
+  ClearThaiEOL(CurPosUx,StatusRow);
+
+  CurPosY   := oposy;
+  CurPosUx  := oposux;
+  CurFStyle := ostyle;
+  CurFSize  := ofont;
+  CurFG := ofg;
+  CurBG := obg;
+
+end;
+
+end.
