@@ -12,7 +12,7 @@ Title	V-TPWRT.ASM --- Video Write TGA+ thai driver for TGA+
 ;	Start date	: Nov 16, 1987
 ;	Last update	: Nov  1, 1989
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -40,7 +40,7 @@ extrn	print_screen_table_tgap	:BYTE
 extrn	video_disp_table	:BYTE
 extrn	thai_disp_seq_table	:BYTE
 extrn	video_offset_table	:WORD
-extrn	row_update_table	:BYTE	
+extrn	row_update_table	:BYTE
 extrn	pad_blank_table		:BYTE
 extrn	mask_spe_byte		:BYTE
 extrn	mask_atb_byte		:BYTE
@@ -111,17 +111,17 @@ code		segment	para public 'code'
 
 video_write_table_tgap	label	word
 		dw	convert_attr_tgap
-		dw	update_attr_tgap	
+		dw	update_attr_tgap
 		dw	recall_cursor_rf_tgap
 		dw	recall_cursor_t25_tgap
 		dw	write_cursor_rf_tgap
 		dw	write_cursor_t25_tgap
-		dw	write_thai_tgap	
-		dw	write_blank_tgap	
-		dw	write_vowel_tgap	
-		dw	write_middle_tgap		
+		dw	write_thai_tgap
+		dw	write_blank_tgap
+		dw	write_vowel_tgap
+		dw	write_middle_tgap
 		dw	write_bottom_tgap
-		dw	read_screen_tgap	
+		dw	read_screen_tgap
 
 
 TOP_BLOCK_TGAP		=	0*PAGE_SIZE
@@ -134,7 +134,7 @@ page
 ;
 ;	CONVERT DISPLAY ATTRIBUTE
 ;
-;	This procedure change display attribute 
+;	This procedure change display attribute
 ;	On entry  :-
 ;
 ;		AH = Input attribute
@@ -152,13 +152,13 @@ convert_attr_tgap	proc	near
 			jnz	convert_attr_tgap_1	;no
 			mov	al,SPACE
 			mov	ah,07h	;normal attribute
-			
+
 convert_attr_tgap_1:	;
 			test	cs:mode_option_1,CONVERT_ATB
 			jz	convert_attr_tgap_2
 			cmp	ah,09h	;Is underline
 			jnz	convert_attr_tgap_2
-			mov	ah,0f0h	;change to reverse			
+			mov	ah,0f0h	;change to reverse
 
 convert_attr_tgap_2:	;
 			;	Monochrome attribute to RAM Font attribute
@@ -171,11 +171,11 @@ convert_attr_tgap_2:	;
 
 			or	ah,RMF_4
 			mov	cs:save_attr,ah	;use for middle block only
-			
+
 			; Cut out overstrike and underline
 			and	ah,NOT (OVRS_ATB+UNDL_ATB)
-			ret			
-			
+			ret
+
 convert_attr_tgap	endp
 
 subttl		update_attr_tgap
@@ -243,7 +243,7 @@ page
 ;
 ;	MAP CURSOR POSITION
 ;
-;	This procedure map cursor position 
+;	This procedure map cursor position
 ;	On entry  :-
 ;
 ;		CL = Attribute
@@ -267,9 +267,9 @@ write_cursor_rf_tgap	proc	near
 		push	dx
 		push	cx
 		push	bx
-		
+
 		;
-		;	Because DI is write-address which normally more 
+		;	Because DI is write-address which normally more
 		;	than 1000h in TGA PLUS
 		;
 		sub	di,CRT1_START_TGAP
@@ -278,7 +278,7 @@ write_cursor_rf_tgap	proc	near
 		mov	ds,ax
 		assume	ds:code
 		mov	es,video_seg
-	
+
 		call	map_cursor_tgap
 
 write_cursor_tgap_rf_1:
@@ -287,10 +287,10 @@ write_cursor_tgap_rf_1:
 
 		test	cursor_flag,CURSOR_INPAGE
 		jz	write_cursor_rf_tgap_x
-		
+
 		test	cursor_flag,CURSOR_VISIBLE
 		jz	write_cursor_rf_tgap_x
-		
+
 ;		add	di,bx
 		shr	di,1			;DIVIDE BY 2
 		mov	cx,di
@@ -316,7 +316,7 @@ subttl		recall_cursor_rf_tgap
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
@@ -344,7 +344,7 @@ subttl		recall_cursor_t25
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
@@ -379,14 +379,14 @@ write_video_tgap	proc	near
 		push	ds
 		push	es
 		push	di
-		
+
 		mov	es,video_seg
 		push	dx			;Save vc2 char
 		call	get_video_offset	;Convert offset in DI
 						;and return in DI
-		
+
 		xor	bh,bh			;Get char control attribute
-		mov	bl,al			
+		mov	bl,al
 		mov	dl,video_disp_table[bx]	;Get display attribute
 		push	ax			;keep attribute
 		call	write_middle_tgap    	;Write vc 1 char
@@ -405,7 +405,7 @@ write_video_tgap	proc	near
 		mov	ah,ch			;AH =attribute,AL=bottom char
 		call	write_bottom_tgap
 		pop	ax
-		
+
 write_video_tgap_1:
 		or	ah,ah			;Check top char
 		jz	write_video_tgap_x   	;Exit
@@ -440,7 +440,7 @@ check_um	proc	near
 		xor	bx,bx
 		mov	bl,al			;Char 1
 		mov	bl,thai_disp_seq_table[bx]
-		cmp	bl,SEQ_G01		
+		cmp	bl,SEQ_G01
 		jne	check_um_x		;Can't combine
 
 		or	dl,dl
@@ -468,7 +468,7 @@ subttl		write_thai_tgap
 page
 ;==============================================================================
 ;
-;	WRITE THAI CHARACTER 
+;	WRITE THAI CHARACTER
 ;
 ;	This procedure write ASCII character and its attribute on screen
 ;	On entry :-
@@ -491,7 +491,7 @@ write_thai_tgap	proc	near
 		je	write_um_tgap		;Yes,Go write UM
 
 		cmp	byte ptr es:[di+2],0d3h	;Has it a UM after?
-		je	write_um_tgap_3		;Yes,Go write UM 
+		je	write_um_tgap_3		;Yes,Go write UM
 
 write_nor_tgap:	;
 		;	Write as normal char and exit
@@ -532,7 +532,7 @@ write_um_tgap_4:
 		je	write_um_tgap_5
 		ret
 write_um_tgap_5:
-	      	jmp	write_nor_tgap	
+		jmp	write_nor_tgap
 
 ;	Write Sub UM char:- write current at [DI] and [DI+2]
 ;	Assume [DI] is not UM char
@@ -550,7 +550,7 @@ write_sub_um_tgap_1:
 		mov	dx,es:[di]
 		mov	es,vc1_seg		;Get current vc 1 char
 		mov	ax,es:[di]
-		call	check_um       		
+		call	check_um
 		jnc	write_sub_um_tgap_2  	;Can combine UM
 		jmp	write_video_tgap		;Can't combine UM
 
@@ -631,7 +631,7 @@ write_vowel_tgap	endp
 ;==============================================================================
 ;
 ;	WRITE MIDDLE
-;	Input 
+;	Input
 ;		AH = attribute
 ;		AL = character middle
 ;		DL = display attribute
@@ -663,11 +663,11 @@ write_middle_tgap	proc	near
 		lodsw
 		xchg	ch,cs:save_attr
 		and	ch,0f0h			;Cut font number
-		or	ah,ch			
+		or	ah,ch
 		mov	es:[di+MIDDLE_BLOCK_TGAP],ax
 		xchg	ch,cs:save_attr
 		lodsw
-		or	ah,ch			
+		or	ah,ch
 		mov	es:[di+BOTTOM_BLOCK_TGAP],ax
 		ret
 
@@ -768,17 +768,17 @@ page
 	SARA_UM			equ	0d3h
 
 thai_down_char_tgap	label	byte
-		;	Ø    Ù	  Ú   
+		;	Ø    Ù	  Ú
 		db	0d8h,0d9h,0dah
 thai_down_char_tgap_end	= $-thai_down_char_tgap
 
 thai_up_char_tgap	label	byte
-		;	Ñ    Ô	  Õ    ×    Ö	 ç    í	   
+		;	Ñ    Ô	  Õ    ×    Ö	 ç    í
 		db	0d1h,0d4h,0d5h,0d6h,0d7h,0e7h,0edh
 thai_up_char_tgap_end	= $-thai_up_char_tgap
 
 thai_top_char_tgap	label	byte
-		;	è    é	  ê    ë    ì	 
+		;	è    é	  ê    ë    ì
 		db	0e8h,0e9h,0eah,0ebh,0ech
 thai_top_char_tgap_end	= $-thai_top_char_tgap
 
@@ -832,7 +832,7 @@ read_screen_tgap	proc	near
 		push	dx
 		push	cx
 
-		cld 
+		cld
 		mov	es,cs:video_seg
 		call	get_position_offset	;CONVERT DX TO OFFSET IN DI
 
@@ -844,16 +844,16 @@ read_screen_tgap	proc	near
 
 ;font 0
 		mov	ax,es:[di+MIDDLE_BLOCK_TGAP]
-		cmp	al,0b0h			
+		cmp	al,0b0h
 		jb	not_grap
-		cmp	al,0dfh			
+		cmp	al,0dfh
 		ja	not_grap
 		xor	bx,bx
 		sub	al,0b0h
 		mov	bl,al
 		mov	al,cs:thai_grap_char_tgap[bx]
 		mov	dx,0
-		jmp	read_screen_tgap_x	
+		jmp	read_screen_tgap_x
 
    not_grap:	mov	al,20h
    		mov	dx,0
@@ -875,7 +875,7 @@ read_screen_tgap	proc	near
 		mov	dl,cs:thai_com_char_tgap_1[bx]
 		mov	dh,cs:thai_com_char_tgap_2[bx]
 		jmp	read_screen_tgap_bot
-		
+
 read_screen_tgap_top:
 		;	SCAN TOP LINE - Top char
 		;
@@ -917,10 +917,10 @@ read_screen_tgap_up:
 		jne	not_sr_um
 
 ;NA_RU_KA_HIT is a component of SARA_UM
-		mov	al,00h	       
+		mov	al,00h
 
 ;NA_RU_KA_HIT is not a component of SARA_UM
-    not_sr_um:  pop	dx		
+    not_sr_um:  pop	dx
 
 read_screen_tgap_up_1:
 		;
@@ -991,9 +991,9 @@ read_screen_tgap_mid_1:
 		mov	bl,al
 		mov	al,cs:print_screen_table_tgap[bx]
 		cmp	al,0h
-		jne	read_screen_tgap_x		
+		jne	read_screen_tgap_x
 		mov	al,bl			;Recall al
-		xor	dx,dx			;clear 
+		xor	dx,dx			;clear
 
 read_screen_tgap_x:
 		;	EXIT
@@ -1073,7 +1073,7 @@ xdump		proc	near
 		mov	es:[di+4],ax
 		mov	al,dl
 		mov	es:[di+6],ax
-		
+
 		pop	dx
 		pop	cx
 		pop	si
@@ -1082,14 +1082,4 @@ xdump		proc	near
 xdump		endp
 	~
 code		ends
-		end   
-
-
-  
-
-
-
-
-
-
-
+		end

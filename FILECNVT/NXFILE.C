@@ -181,7 +181,7 @@ int	xfcopy( FILE *fp_in,FILE	*fp_out )
 	char *buffer;
 	long	l;
 	int	rw_byte;
-	
+
 	buffer = xmalloc( COPY_BUFFER_SIZE );
 
 	/* copy file */
@@ -204,7 +204,7 @@ int	xfwbuff( char *name, int index, void *buffer, unsigned int count  )
 {
 	FILE *fp_buff;
 	char fname[14];
-	
+
 	sprintf(fname,name,index);
 	fp_buff = xfopen ( fname, "w+b" );		/* open file */
 	xfwrite(fp_buff, buffer, count);
@@ -216,11 +216,10 @@ int	xfrbuff( char *name, int index, void *buffer, unsigned int count  )
 {
 	FILE *fp_buff;
 	char fname[14];
-	
+
 	sprintf(fname,name,index);
 	fp_buff = xfopen ( fname, "rb" );		/* open file */
 	xfread(fp_buff, buffer, count);
 	xfclose(fp_buff);
 	return( 1 );
 }
-

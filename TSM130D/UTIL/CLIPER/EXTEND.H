@@ -93,5 +93,3 @@ typedef struct
 
 extern DBF_HEADER *_dbfhead();
 extern int _dbfopen();
-
-

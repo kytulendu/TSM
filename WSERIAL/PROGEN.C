@@ -23,17 +23,17 @@ typedef unsigned short		WORD;
 typedef unsigned long		DWORD;
 typedef unsigned short		HANDLE;
 
-#define LOAD_HEADER			0x3			/* size of load header code			*/		
+#define LOAD_HEADER			0x3			/* size of load header code			*/
 #define CIPHER_KEY			0x55		/* decoded key byte					*/
-#define SIZE_ADDR			0x0111		/* encripted file size address		*/								
+#define SIZE_ADDR			0x0111		/* encripted file size address		*/
 
 FILE	*shield_stream;		  			/* pointer to encript shield file	*/
 FILE	*loader_stream;	  				/* pointer to loader file		 	*/
 FILE	*input_stream;					/* pointer to encript input file 	*/
 FILE	*output_stream;					/* pointer to output file			*/
 
-WORD	shield_size;				  	/* size of shield file				*/	
-WORD	loader_size;				  	/* size of loader file				*/	
+WORD	shield_size;				  	/* size of shield file				*/
+WORD	loader_size;				  	/* size of loader file				*/
 WORD	input_size;						/* keep file size of input file		*/
 
 char	*encript_buff1;					/* encript buffer 1					*/
@@ -109,18 +109,18 @@ make_encript()
 
 	/* encript step 3 : recursive xor */
 	for (i = buff1_size - 1; i > 0; i--)
-		*(encript_buff1 + i-1) ^= *(encript_buff1 + i);		 	
+		*(encript_buff1 + i-1) ^= *(encript_buff1 + i);
 
 	/* encript step 2 : decrese xor */
 	xsum = CIPHER_KEY;
 	for (i = 0; i < buff1_size; i++)
-		*(encript_buff1 + i) ^= xsum--;		 	
+		*(encript_buff1 + i) ^= xsum--;
 
 	/* encript step 1 : constant xor */
 	xsum = CIPHER_KEY;
 	for (i = 0; i < buff1_size; i++)
 			*(encript_buff1 + i) ^= xsum;
-		 	
+
 }
 
 make_shield()
@@ -145,11 +145,11 @@ make_encript3()
 		buff3_size += 0x80;
 
 	encript_buff3 = malloc(buff3_size);
-	
+
 	/* fill with random value */
 	for (i=0; i < buff3_size; i++)
 	   *(encript_buff3 + i) = rand();
-		
+
 }
 
 save_file()
@@ -170,4 +170,3 @@ save_file()
 		exit(1);
 	}
 }
-

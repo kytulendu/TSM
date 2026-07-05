@@ -48,7 +48,7 @@ prompt_string	db	" กดแป้นพิมพ์ <ESC> = เลิกการทำงาน,"
 		db	"           ",0
 display_flag	db	TRUE
 last_page	db	FALSE
-normal		db	07H		
+normal		db	07H
 inverse		db	16H		;default for color, else = inverse
 save_crt	db	00H		;0 = if not yet init tsm video mode
 EVEN
@@ -74,7 +74,7 @@ begin:
 		mov	ss,ax
 		mov	sp,bx		;Move the stack downward
 		sti
-		
+
 		add	bx,15
 		mov	cl,4		;Convert program size to
 		shr	bx,cl		; paragraphs
@@ -293,7 +293,7 @@ pgup		proc	near
 		mov	si,[top_of_screen]
 		or	si,si		;TOP File ?
 		je	pgup_x
-		
+
 		mov	[cursor],si
 		mov	cx,ROWS
 pgup_loop:
@@ -354,7 +354,7 @@ write_screen:
 		jz	write_x		;jump if vowel
 
 		inc	dl
-		
+
 write_x:	ret
 write_inverse	endp
 
@@ -365,7 +365,7 @@ erase_eol	proc	near
 		mov	cx,COLUMNS+1	;Get screen size
 		sub	cl,dl		;Subtract current position
 		jcxz	no_clear
-		
+
 		call	set_cursor
 		mov	al,SPACE	;Write blanks to erase
 		mov	ah,9		;Write BIOS + ATTR
@@ -431,7 +431,7 @@ next_row:
 		pop	si
 		pop	dx
 		pop	cx
-		
+
 		inc	dh		;Move to the next row
 		dec	cx		;At end of screen yet?
 		jz	next_x
@@ -443,7 +443,7 @@ next_x:
 display_screen	endp
 
 ;-----------------------------------------------------------------------
-; This subroutine displays a single line to the screen. DH holds the 
+; This subroutine displays a single line to the screen. DH holds the
 ; row number, SI has the offset into the file buffer. Tabs are expanded.
 ; Adjustment is made for side shift.
 ;-----------------------------------------------------------------------
@@ -545,14 +545,14 @@ find_start	proc	near
 		mov	si,[cursor]	;Get the current cursor
 		or	si,si		;At start of the file?
 		jz	at_start	;If yes, were done
-		call	find_cr		;Find the 
+		call	find_cr		;Find the
 		call	skip_cr_lf
 at_start:
 		ret
 find_start	endp
 
 ;-----------------------------------------------------------------------
-; This finds the offset of the start of the next line.  The search is 
+; This finds the offset of the start of the next line.  The search is
 ; started at location ES:SI.  On return CF=1 of no CR was found.
 ;-----------------------------------------------------------------------
 find_next	proc	near
@@ -561,7 +561,7 @@ find_next	proc	near
 		jc	at_next		;If at end of file, return
 		call	skip_cr_lf	;Skip past CR and LF
 		clc			;Indicate end of line found
-at_next:                  
+at_next:
 		pop	cx
 		ret
 find_next	endp
@@ -612,7 +612,7 @@ setup_tsm_1:	;
 		mov	[save_crt],al	;recall later
 		cmp	al,07h		;Is monochrome
 		jne	setup_tsm_2	;No
-		
+
 		;
 		;	Set monochrome attribute
 		;
@@ -622,11 +622,11 @@ setup_tsm_2:	;
 		;	Set Thai mode
 		;
 		mov	dl,al		;select mode
-	       	mov	ah,0E7H		;_TSM_MUX_NUM  
-		mov	al,01H		;_V_VIDEO_HANDLE 
-		mov	bh,01H		;_TVM_CHANNEL_NUM 
-		mov	bl,01H		;_SET_VIDEO_HANDLE 
-		mov	dh,03H		;select handle 
+	       	mov	ah,0E7H		;_TSM_MUX_NUM
+		mov	al,01H		;_V_VIDEO_HANDLE
+		mov	bh,01H		;_TVM_CHANNEL_NUM
+		mov	bl,01H		;_SET_VIDEO_HANDLE
+		mov	dh,03H		;select handle
 		mov	cx,00H		;mode option
 		int	2FH
 
@@ -672,4 +672,3 @@ new_stack	equ	$ + 500h
 cseg		ends
 ;-----------------------------------------------------------------------
 end		start
-

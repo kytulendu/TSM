@@ -92,5 +92,3 @@ column_width_vary	label	byte		; for LQ-1050
 			db	133,33		; 15 & l & e
 			db	133,33		; 15 & l & c
 			db	133,33		; 15 & l & e & c
-
-

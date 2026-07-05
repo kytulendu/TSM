@@ -45,39 +45,39 @@ public	vcb_max
 public	handle_map_table
 
 public	system_vcb
-public	ccrt_mode	
-public	ecrt_mode	
-public	mode_option	
-public	mode_option_1	
-public	mode_option_2	
-public	video_mode	
-public	font_mode	
-public	video_lock	
-public	font_lock	
-public	check_blank	
-public	chk_blk_cnt	
-public	chk_spe_cnt	
-public	chk_spe_ptr	
-public	chk_atb_cnt	
-public	chk_atb_ptr	
-public	chk_dbc_cnt	
-public	chk_dbc_ptr	
-public	vc1_seg		
-public	vc2_seg		
-public	vc3_seg		
-public	disp_status	
-public	thai_posn	
-public	numl_posn	
-public	scrl_posn	
-public	capl_posn	
-public	inst_posn	
-public	time_posn	
-public	thai_attr	
-public	numl_attr	
-public	scrl_attr	
-public	capl_attr	
-public	inst_attr	
-public	time_attr	
+public	ccrt_mode
+public	ecrt_mode
+public	mode_option
+public	mode_option_1
+public	mode_option_2
+public	video_mode
+public	font_mode
+public	video_lock
+public	font_lock
+public	check_blank
+public	chk_blk_cnt
+public	chk_spe_cnt
+public	chk_spe_ptr
+public	chk_atb_cnt
+public	chk_atb_ptr
+public	chk_dbc_cnt
+public	chk_dbc_ptr
+public	vc1_seg
+public	vc2_seg
+public	vc3_seg
+public	disp_status
+public	thai_posn
+public	numl_posn
+public	scrl_posn
+public	capl_posn
+public	inst_posn
+public	time_posn
+public	thai_attr
+public	numl_attr
+public	scrl_attr
+public	capl_attr
+public	inst_attr
+public	time_attr
 public	act_thai_posn
 public	act_numl_posn
 public	act_scrl_posn
@@ -95,10 +95,10 @@ public	scrl_msg
 public	caps_msg
 public	inst_msg
 public	time_msg
-public	video_gate		
-public	tsm_gate		
-public	save_port21		
-public	video_seg		
+public	video_gate
+public	tsm_gate
+public	save_port21
+public	video_seg
 public	font_block
 public	font_page
 public	video_type
@@ -120,52 +120,52 @@ public	timer_delay
 public	current_cursor_type
 public	cursor_dash_set
 public	cursor_block_set
-public	cursor_bias	
-public	cursor_last_set	
+public	cursor_bias
+public	cursor_last_set
 public	um_char
-public	vc3_buffer_seg		
-public	old_cursor_position	
+public	vc3_buffer_seg
+public	old_cursor_position
 public	old_cursor_column
 public	old_cursor_row
-public	old_cursor_offset	
-public	old_cursor_attr		
-public	old_cursor_block	
+public	old_cursor_offset
+public	old_cursor_attr
+public	old_cursor_block
 public	select_cursor_attr
 public	cursor_dash_position
-public	cursor_dash_attr	
+public	cursor_dash_attr
 public	cursor_block_attr
-public	seq_blank_count		
-public	previous_thai_mode	
-public	previous_kb_flag	
-public	current_kb_flag	
-public	cursor_flag		
-public	refresh_flag		
+public	seq_blank_count
+public	previous_thai_mode
+public	previous_kb_flag
+public	current_kb_flag
+public	cursor_flag
+public	refresh_flag
 public	refresh_flag2
-public	pad_blank_flag		
+public	pad_blank_flag
 public	delay_update_count
 public	message_status
-public	character_top		
-public	char_top		
-public	attr_top		
-public	disp_attr_top		
-public	character_up		
-public	char_up			
-public	attr_up			
-public	disp_attr_up		
-public	character_mid		
-public	char_mid		
-public	attr_mid		
-public	disp_attr_mid		
-public	character_bot		
-public	char_bot		
-public	attr_bot		
-public	disp_attr_bot		
-public	character_next		
-public	char_next		
-public	attr_next		
-public	disp_attr_next		
-public	row_update_table	
-public	select_row_update_table	
+public	character_top
+public	char_top
+public	attr_top
+public	disp_attr_top
+public	character_up
+public	char_up
+public	attr_up
+public	disp_attr_up
+public	character_mid
+public	char_mid
+public	attr_mid
+public	disp_attr_mid
+public	character_bot
+public	char_bot
+public	attr_bot
+public	disp_attr_bot
+public	character_next
+public	char_next
+public	attr_next
+public	disp_attr_next
+public	row_update_table
+public	select_row_update_table
 public	working_row
 
 ;============================================================================
@@ -186,15 +186,15 @@ public	conv_attr_flag
 ; Public for Thai Video Manager
 ;
 public	install_ok_flag
-public	video_handle	
+public	video_handle
 public	current_vcb
 public	mask_spe_byte
 public	mask_atb_byte
 public	mask_dbc_byte
-public	select_handle	
+public	select_handle
 public	select_mode
-public	select_vcb	
-public	select_option	
+public	select_vcb
+public	select_option
 public	activate_flag
 public	init_thai_flag
 public	current_crt_parm
@@ -221,7 +221,7 @@ vcb0		label	byte
 		db	UNLOCK_MODE	;Video locking status (Lock & Unlock)
 		db 	UNLOCK_MODE	;Font locking status  (Lock & Unlock)
 		db	ACTIVE_MODE	;Check blank mode status (On & Off)
-		db	DEFAULT_BLANK	;Check blank character count  
+		db	DEFAULT_BLANK	;Check blank character count
 		db	NUL		;Check special character count
 		dd	NUL		;Check special character pointer
 		db	NUL		;Check attribute count
@@ -262,7 +262,7 @@ vcb1		label	byte
 		db	UNLOCK_MODE	;Video locking status (Lock & Unlock)
 		db 	UNLOCK_MODE	;Font locking status  (Lock & Unlock)
 		db	ACTIVE_MODE	;Check blank mode status (On & Off)
-		db	DEFAULT_BLANK	;Check blank character count  
+		db	DEFAULT_BLANK	;Check blank character count
 		db	NUL		;Check special character count
 		dd	NUL		;Check special character pointer
 		db	NUL		;Check attribute count
@@ -303,7 +303,7 @@ vcb2		label	byte
 		db	LOCK_MODE	;Video locking status (Lock & Unlock)
 		db 	LOCK_MODE	;Font locking status  (Lock & Unlock)
 		db	IDLE_MODE	;Check blank mode status (On & Off)
-		db	NUL		;Check blank character count  
+		db	NUL		;Check blank character count
 		db	NUL		;Check special character count
 		dd	NUL		;Check special character pointer
 		db	NUL		;Check attribute count
@@ -344,7 +344,7 @@ vcb3		label	byte
 		db	LOCK_MODE	;Video locking status (Lock & Unlock)
 		db 	LOCK_MODE	;Font locking status  (Lock & Unlock)
 		db	IDLE_MODE	;Check blank mode status (On & Off)
-		db	NUL		;Check blank character count  
+		db	NUL		;Check blank character count
 		db	NUL		;Check special character count
 		dd	NUL		;Check special character pointer
 		db	NUL		;Check attribute count
@@ -371,7 +371,7 @@ vcb3		label	byte
 Page
 ;============================================================================
 ;
-;  VCB4 for handle 4 :Thai graphic mode 
+;  VCB4 for handle 4 :Thai graphic mode
 ;
 ;============================================================================
 vcb4		label	byte
@@ -384,7 +384,7 @@ vcb4		label	byte
 		db	LOCK_MODE	;Video locking status (Lock & Unlock)
 		db 	LOCK_MODE	;Font locking status  (Lock & Unlock)
 		db	IDLE_MODE	;Check blank mode status (On & Off)
-		db	NUL		;Check blank character count  
+		db	NUL		;Check blank character count
 		db	NUL		;Check special character count
 		dd	NUL		;Check special character pointer
 		db	NUL		;Check attribute count
@@ -424,7 +424,7 @@ vcb5		label	byte
 		db	LOCK_MODE	;Video locking status (Lock & Unlock)
 		db 	LOCK_MODE	;Font locking status  (Lock & Unlock)
 		db	IDLE_MODE	;Check blank mode status (On & Off)
-		db	NUL		;Check blank character count  
+		db	NUL		;Check blank character count
 		db	NUL		;Check special character count
 		dd	NUL		;Check special character pointer
 		db	NUL		;Check attribute count
@@ -465,7 +465,7 @@ vcb6		label	byte
 		db	LOCK_MODE	;Video locking status (Lock & Unlock)
 		db 	LOCK_MODE	;Font locking status  (Lock & Unlock)
 		db	IDLE_MODE	;Check blank mode status (On & Off)
-		db	NUL		;Check blank character count  
+		db	NUL		;Check blank character count
 		db	NUL		;Check special character count
 		dd	NUL		;Check special character pointer
 		db	NUL		;Check attribute count
@@ -506,7 +506,7 @@ vcb7		label	byte
 		db	LOCK_MODE	;Video locking status (Lock & Unlock)
 		db 	LOCK_MODE	;Font locking status  (Lock & Unlock)
 		db	IDLE_MODE	;Check blank mode status (On & Off)
-		db	NUL		;Check blank character count  
+		db	NUL		;Check blank character count
 		db	NUL		;Check special character count
 		dd	NUL		;Check special character pointer
 		db	NUL		;Check attribute count
@@ -548,7 +548,7 @@ font_mode	db	0		;Current font mode  (English& Thai)
 video_lock	db	0		;Video locking status (Lock & Unlock)
 font_lock	db 	0		;Font locking status  (Lock & Unlock)
 check_blank	db	0		;Check blank mode status (On & Off)
-chk_blk_cnt	db	0		;Check blank character count  
+chk_blk_cnt	db	0		;Check blank character count
 chk_spe_cnt	db	0		;Check special character count
 chk_spe_ptr	dd	0		;Check special character pointer
 chk_atb_cnt	db	0		;Check attribute count
@@ -683,7 +683,7 @@ cursor_bias		dw	0
 cursor_last_set		dw	0
 um_char			db	0
 conv_attr_flag		db	OFF
-vc3_buffer_seg		dw	0	     
+vc3_buffer_seg		dw	0
 
 old_cursor_position	label	word
 old_cursor_column	db	0
@@ -706,7 +706,7 @@ cursor_flag		db	CURSOR_UPDATE+CURSOR_VISIBLE+CURSOR_INPAGE
 refresh_flag		db	0
 refresh_flag2		db	0
 pad_blank_flag		db	0
-delay_update_count	db	7	
+delay_update_count	db	7
 message_status		db	0
 enable_use_bw		db	OFF
 timer_delay		db	0	;0=normal ,use 2 for tape backup system
@@ -725,7 +725,7 @@ char_up			db	0	;Upper line character
 attr_up			db	0	;Upper line attribute
 disp_attr_up		db	0	;Upper line display attribute
 
-character_mid		label	word		
+character_mid		label	word
 char_mid		db	0	;Middle line character
 attr_mid		db	0	;Middle line attribute
 disp_attr_mid		db	0	;Middle line display attribute
@@ -753,7 +753,7 @@ font_page		db	1	;thai hare ware page
 ;==============================================================================
 pad_blank_table	label	byte
 
-		db	PAD_DBC		;00 NUL 
+		db	PAD_DBC		;00 NUL
 		db	PAD_NORM	;01 SOH
 		db	PAD_NORM	;02 STX
 		db	PAD_NORM	;03 EXT
@@ -771,7 +771,7 @@ pad_blank_table	label	byte
 		db	PAD_NORM	;0F SI
 		db	PAD_NORM	;10 DLE
 		db	PAD_NORM	;11 DC1
-		db	PAD_NORM	;12 DC2 
+		db	PAD_NORM	;12 DC2
 		db	PAD_NORM	;13 DC3
 		db	PAD_NORM	;14 DC4
 		db	PAD_NORM	;15 NAK
@@ -1037,7 +1037,7 @@ thai_disp_seq_table	label	byte
 		db	SEQ_G04		;0F SI
 		db	SEQ_G04		;10 DLE
 		db	SEQ_G04		;11 DC1
-		db	SEQ_G04		;12 DC2 
+		db	SEQ_G04		;12 DC2
 		db	SEQ_G04		;13 DC3
 		db	SEQ_G04		;14 DC4
 		db	SEQ_G04		;15 NAK
@@ -1301,7 +1301,7 @@ video_disp_table	label	byte
 		db	DISP_NORM	;0F SI
 		db	DISP_NORM	;10 DLE
 		db	DISP_NORM	;11 DC1
-		db	DISP_NORM	;12 DC2 
+		db	DISP_NORM	;12 DC2
 		db	DISP_NORM	;13 DC3
 		db	DISP_NORM	;14 DC4
 		db	DISP_NORM	;15 NAK
@@ -1566,7 +1566,7 @@ end_vc_2nd	dw	ROW_SIZE/2     dup(?)		; protect from scroll
 
 ;;
 ;; after TSM 1.20 August move vc_3rd to vc_1st
-;; 
+;;
 ;;ALIGN	16	;make paragraph
 ;;vc_3rd		dw	CRT_BUF_SIZE/2 dup(?)
 ;;end_vc_3rd	dw	ROW_SIZE/2     dup(?)		; protect from scroll
@@ -1585,21 +1585,4 @@ temp_stack	label	word			;and also end of resident
 						;area
 code		ends
 ;
-end	
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+end

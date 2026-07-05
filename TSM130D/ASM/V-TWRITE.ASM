@@ -11,7 +11,7 @@ Title	V-TWRITE.ASM --- Video Write TGA thai driver for TGA
 ;	Start date	: Nov 16, 1987
 ;	Last update	: June 18,1989
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -54,17 +54,17 @@ code		segment	para public 'code'
 
 video_write_table_tga	label	word
 		dw	convert_attr_tga
-		dw	update_attr_tga	
+		dw	update_attr_tga
 		dw	recall_cursor_rf_tga
 		dw	recall_cursor_t25_tga
 		dw	write_cursor_rf_tga
 		dw	write_cursor_t25_tga
-		dw	write_thai_tga	
-		dw	write_blank_tga	
-		dw	write_vowel_tga	
-		dw	write_middle_tga		
+		dw	write_thai_tga
+		dw	write_blank_tga
+		dw	write_vowel_tga
+		dw	write_middle_tga
 		dw	write_bottom_tga
-		dw	read_screen_tga	
+		dw	read_screen_tga
 
 TOP_BLOCK_TGA_1		=	0*ROW_SIZE
 MIDDLE_BLOCK_TGA_1	=	1*ROW_SIZE
@@ -77,7 +77,7 @@ page
 ;
 ;	CONVERT DISPLAY ATTRIBUTE
 ;
-;	This procedure change display attribute 
+;	This procedure change display attribute
 ;	On entry  :-
 ;
 ;		AH = Input attribute
@@ -93,7 +93,7 @@ convert_attr_tga	proc	near
 			jz	convert_attr_tga_1
 			cmp	ah,09h	;Is underline
 			jnz	convert_attr_tga_1
-			mov	ah,0f0h	;change to reverse			
+			mov	ah,0f0h	;change to reverse
 			mov	cs:save_attr,ah	;use for middle block 2 only
 			ret
 
@@ -109,8 +109,8 @@ convert_attr_tga_1:	;
 
 convert_attr_tga_2:
 			or	ah,00000110b	;change 01h to 07h
-			ret			
-			
+			ret
+
 convert_attr_tga	endp
 
 subttl		update_attr_tga
@@ -163,7 +163,7 @@ page
 ;
 ;	MAP CURSOR POSITION
 ;
-;	This procedure map cursor position 
+;	This procedure map cursor position
 ;	On entry  :-
 ;
 ;		CL = Attribute
@@ -188,10 +188,10 @@ map_cursor_tga	proc	near
 
 		mov	bx,MIDDLE_BLOCK_TGA_2
 
-map_cursor_tga_x:		
+map_cursor_tga_x:
 		ret
 
-map_cursor_tga	endp	
+map_cursor_tga	endp
 
 ;==============================================================================
 ;
@@ -206,12 +206,12 @@ write_cursor_rf_tga	proc	near
 		push	dx
 		push	cx
 		push	bx
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
 		mov	es,video_seg
-	
+
 		call	map_cursor_tga
 
 write_cursor_tga_rf_1:
@@ -220,10 +220,10 @@ write_cursor_tga_rf_1:
 
 		test	cursor_flag,CURSOR_INPAGE
 		jz	write_cursor_rf_tga_x
-		
+
 		test	cursor_flag,CURSOR_VISIBLE
 		jz	write_cursor_rf_tga_x
-		
+
 		add	di,bx
 		shr	di,1			;DIVIDE BY 2
 		mov	cx,di
@@ -249,7 +249,7 @@ subttl		recall_cursor_rf_tga
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
@@ -277,7 +277,7 @@ subttl		recall_cursor_t25
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
@@ -319,7 +319,7 @@ write_video_tga	proc	near
 		push	dx			;Save vc2 char
 		call	get_video_offset	;Convert offset in DI
 						;and return in DI
-		
+
 		push	ax			;keep attribute
 		call	write_middle_tga	;Write vc 1 char
 		pop	ax
@@ -337,7 +337,7 @@ write_video_tga	proc	near
 		mov	ah,ch			;AH =attribute,AL=bottom char
 		call	write_bottom_tga
 		pop	ax
-		
+
 write_video_tga_1:
 		or	ah,ah			;Check top char
 		jz	write_video_tga_x	;Exit
@@ -359,7 +359,7 @@ subttl		write_thai_tga
 page
 ;==============================================================================
 ;
-;	WRITE THAI CHARACTER 
+;	WRITE THAI CHARACTER
 ;
 ;	This procedure write ASCII character and its attribute on screen
 ;	On entry :-
@@ -379,7 +379,7 @@ write_thai_tga	proc	near
 		mov	ax,es:[di]
 		jmp	write_video_tga		;Write it normal
 
-write_thai_tga	endp	
+write_thai_tga	endp
 
 
 ;==============================================================================
@@ -439,7 +439,7 @@ write_vowel_tga	endp
 ;==============================================================================
 ;
 ;	WRITE MIDDLE
-;	Input 
+;	Input
 ;		AH = attribute middle
 ;		AL = character middle
 ;		DL = display attribute
@@ -511,17 +511,17 @@ page
 ;
 ;==============================================================================
 thai_down_char_tga	label	byte
-		;	Ø    Ù	  Ú   
+		;	Ø    Ù	  Ú
 		db	0d8h,0d9h,0dah
 thai_down_char_tga_end	= $-thai_down_char_tga
 
 thai_up_char_tga	label	byte
-		;	Ñ    Ô	  Õ    ×    Ö	 ç    í	   
+		;	Ñ    Ô	  Õ    ×    Ö	 ç    í
 		db	0d1h,0d4h,0d5h,0d6h,0d7h,0e7h,0edh
 thai_up_char_tga_end	= $-thai_up_char_tga
 
 thai_top_char_tga	label	byte
-		;	è    é	  ê    ë    ì	 
+		;	è    é	  ê    ë    ì
 		db	0e8h,0e9h,0eah,0ebh,0ech
 thai_top_char_tga_end	= $-thai_top_char_tga
 
@@ -549,7 +549,7 @@ read_screen_tga	proc	near
 		push	dx
 		push	cx
 
-		cld 
+		cld
 		mov	es,cs:video_seg
 		call	get_position_offset	;CONVERT DX TO OFFSET IN DI
 		xor	dx,dx			;Clear vc 2 char
@@ -568,7 +568,7 @@ read_screen_tga	proc	near
 		mov	dl,cs:thai_com_char_tga_1[bx]
 		mov	dh,cs:thai_com_char_tga_2[bx]
 		jmp	read_screen_tga_mid
-		
+
 read_screen_tga_1:
 		;	SCAN TOP LINE - Top char
 		;
@@ -608,7 +608,7 @@ read_screen_tga_bot:
 		;
 		mov	ax,es:[di+BOTTOM_BLOCK_TGA]	;bottom char
 		cmp	al,0d8h			;start of bottom
-		jb	read_screen_tga_mid 	;not bottom 
+		jb	read_screen_tga_mid 	;not bottom
 		cmp	al,0dah			;end of bottom
 		ja	read_screen_tga_mid 	;not bottom
 		mov	dl,al
@@ -624,11 +624,11 @@ read_screen_tga_mid_1:
 		mov	bl,al
 		mov	al,cs:print_screen_table_tga[bx]
 		cmp	al,0h
-		jne	read_screen_tga_mid_x		
+		jne	read_screen_tga_mid_x
 		mov	al,bl			;Recall al
 		jmp	read_screen_tga_mid_3
 read_screen_tga_mid_3:
-		xor	dx,dx			;clear 
+		xor	dx,dx			;clear
 
 read_screen_tga_mid_x:
 read_screen_tga_x:
@@ -648,5 +648,3 @@ read_screen_tga	endp
 code		ends
 ;
 end
-
-

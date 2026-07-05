@@ -11,12 +11,12 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include	<stdarg.h>
+#include <stdarg.h>
 #include <string.h>
 #include <dos.h>
-#include	<mem.h>
+#include <mem.h>
 #include <memory.h>
-#include	<alloc.h>
+#include <alloc.h>
 #include <ctype.h>
 #include <time.h>
 #include <conio.h>
@@ -151,7 +151,7 @@ void xerror(char *fmt, ... )
 
 void check_serial(void)
 {
-	strcpy(serial_no_file, fname);		/* User exe file name */	
+	strcpy(serial_no_file, fname);		/* User exe file name */
 	strcat(serial_no_file, ".ser");		/* make .SER extension */
 
 	if ((tmp_stream = fopen(serial_no_file,"r")) == NULL)
@@ -183,7 +183,7 @@ void check_list(void)
 		for (i = strlen(line_buf) ; i > 0; i--)
 		{
 			c = line_buf[i-1];
-			if ( (c == '\n') || (c==' ') ) 
+			if ( (c == '\n') || (c==' ') )
 				line_buf[i-1] = 0;
 		}
 
@@ -597,5 +597,3 @@ int main(int argc, char *argv[])
 		disk_no++;
 	}
 }
-
-

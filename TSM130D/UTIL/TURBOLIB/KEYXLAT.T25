@@ -11,4 +11,3 @@
 FUNCTION __ixlat(what :integer)    :integer; EXTERNAL 'keyxlat.bin';
 FUNCTION __cxlat(what :char)       :integer; EXTERNAL __ixlat[0];
 FUNCTION __callow(who, whom :char) :boolean; EXTERNAL __ixlat[3];
-

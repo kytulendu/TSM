@@ -55,7 +55,7 @@ procedure __ThaiConOut;                { New ConOut procedure           }
 	_Dh := $03;			{ Set Thai 25 line mode		}
 	_Cx := $0818;			{ Mode option			}
         Intr(_MUX,_DosReg);             { Call TSM			}
-		
+
 	_Ah := $00;			{ Set Video mode 		}
 	_Al := _Dl;			{ CRT Mode 			}
 	inline($CC);
@@ -64,4 +64,3 @@ procedure __ThaiConOut;                { New ConOut procedure           }
     _CrtMode    := 8;			{ Change CRT mode in turbo      }
 
   end;  {__ThaiMode}
-

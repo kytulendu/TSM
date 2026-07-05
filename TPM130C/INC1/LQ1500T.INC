@@ -121,5 +121,3 @@ C_BIT		equ	04h			;Condensed
 N_BIT		equ	10h			;NLQ
 DW_BIT		equ	20h			;Enlarged (double-width)
 DU_BIT		equ	80h			;Double-underscore
-
-

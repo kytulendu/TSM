@@ -16,7 +16,7 @@ TITLE	TSM-I.ASM --- INITIALIZE MODULE OF THAI SYSTEM MANAGER.
 ;
 ;============================================================================
 
-include	tsm.inc	
+include	tsm.inc
 ifdef debug
 include tsm-i.pub
 endif
@@ -215,7 +215,7 @@ get_vector_int	endp
 
 ;==============================================================================
 ;
-;	Make Video table 1 : for VGA,EGA,TGA or MCGA Compatible 
+;	Make Video table 1 : for VGA,EGA,TGA or MCGA Compatible
 ;	input : DI = CRT1_START
 ;		AL = font block
 ;		AH = font page
@@ -232,7 +232,7 @@ make_video_table1	proc	near
 		;
 		xor	cx,cx
 		lea	si,video_offset_table
-		
+
 		mov	font_block,al		;Save block size
 		mov	font_page,ah		;Save page size
 		mov	bl,ROW_SIZE
@@ -258,7 +258,7 @@ make_video_table1	endp
 
 ;==============================================================================
 ;
-;	Make Video table 2 : for IBM MCGA 
+;	Make Video table 2 : for IBM MCGA
 ;	input : DI = CRT1_START
 ;		AL = font block
 ;		AH = font page
@@ -274,13 +274,13 @@ make_video_table2	proc	near
 		;
 		xor	cx,cx
 		lea	si,video_offset_table
-		mov	di,CRT1_START_MCGA		
+		mov	di,CRT1_START_MCGA
 		mov	al,FONT_BLOCK_MCGA
 		mov	font_block,al		;Save block size
 		mov	font_page,ah		;Save page size
 		mov	bl,ROW_SIZE
 		mul	bl
-		
+
 		mov	bx,ax
 		sub	bx,ROW_SIZE
 		mov	cursor_dash_position,bx	;BOTTOM BLOCK
@@ -335,7 +335,7 @@ scan_rom_string_2:
 		mov	al,es:[di]		;Get cmd line character
 		cmp	al,ah
 		je	scan_rom_string_4	;if it's equal then compare
-						;next character					
+						;next character
 scan_rom_string_3:
 		inc	di
 		loop	scan_rom_string_2
@@ -374,14 +374,14 @@ scan_rom_string_6:
 		pop	dx			;discard old di
 		pop	dx			;discard old si
 		jmp	scan_rom_string_ok
-		
+
 scan_rom_string_7:
 		pop	ax
 		pop	cx
 		pop	dx
 		pop	di
 		pop	si
-		jmp	scan_rom_string_3	
+		jmp	scan_rom_string_3
 
 scan_rom_string_err:
 		stc
@@ -437,7 +437,7 @@ check_IBM_machine_1:
 		call	scan_rom_string
 		jc	check_IBM_machine_1a
 		jmp	check_IBM_machine_is_Acer
-		
+
 check_IBM_machine_1a:
 		;
 		;	Search for 'Acer' signature at 0E000h
@@ -463,7 +463,7 @@ check_IBM_machine_2:
 		call	scan_rom_string
 		jc	check_IBM_machine_2a
 		jmp	check_IBM_machine_is_IBM
-		
+
 check_IBM_machine_2a:
 		xor	di,di
 		mov	cx,100h
@@ -471,7 +471,7 @@ check_IBM_machine_2a:
 		call	scan_rom_string
 		jc	check_IBM_machine_2b
 		jmp	check_IBM_machine_is_IBM
-		
+
 check_IBM_machine_2b:
 		;
 		;	Search for 'IBM' signature at 0E000h
@@ -484,7 +484,7 @@ check_IBM_machine_2b:
 		call	scan_rom_string
 		jc	check_IBM_machine_2c
 		jmp	check_IBM_machine_is_IBM
-		
+
 check_IBM_machine_2c:
 		xor	di,di
 		mov	cx,100h
@@ -492,7 +492,7 @@ check_IBM_machine_2c:
 		call	scan_rom_string
 		jc	check_IBM_machine_2d
 		jmp	check_IBM_machine_is_IBM
-		
+
 check_IBM_machine_2d:
 		;
 		;	Search for 'IBM' signature at 0C000h
@@ -505,7 +505,7 @@ check_IBM_machine_2d:
 		call	scan_rom_string
 		jc	check_IBM_machine_2e
 		jmp	check_IBM_machine_is_IBM
-		
+
 check_IBM_machine_2e:
 		xor	di,di
 		mov	cx,100h
@@ -513,7 +513,7 @@ check_IBM_machine_2e:
 		call	scan_rom_string
 		jc	check_IBM_machine_3
 		jmp	check_IBM_machine_is_IBM
-		
+
 check_IBM_machine_3:
 check_IBM_machine_err:
 		mov	al,UNKNOWN_BAND			;unknown
@@ -526,7 +526,7 @@ check_IBM_machine_is_IBM:
 check_IBM_machine_is_Acer:
 		mov	al,ACER_BAND			;Acer
 ;		jmp	check_IBM_machine_x
-		
+
 check_IBM_machine_x:
 		mov	machine_band,al
 		pop	di
@@ -567,7 +567,7 @@ setup_vga	proc	near
 		mov	ds,ax
 		assume	ds:code
 
-		mov	di,CRT1_START_VGA		
+		mov	di,CRT1_START_VGA
 		mov	al,FONT_BLOCK_VGA
 		mov	ah,FONT_PAGE_VGA
 		call	make_video_table1
@@ -580,7 +580,7 @@ setup_vga	proc	near
 		mov	video_entry_table_ptr,offset video_entry_table_vga
 		mov	video_write_table_ptr,offset video_write_table_vga
 		mov	thai_text_crt_mode,COLOR_MODE_3
-		
+
 		mov	enable_real_cursor,ON
 		mov	cursor_dash_set,0203h
 		mov	cursor_block_set,0003h
@@ -618,7 +618,7 @@ setup_mcga	proc	near
 		mov	ds,ax
 		assume	ds:code
 
-		mov	di,CRT1_START_MCGA		
+		mov	di,CRT1_START_MCGA
 		mov	al,FONT_BLOCK_MCGA
 		mov	ah,FONT_PAGE_MCGA
 		cmp	machine_band,IBM_BAND
@@ -676,7 +676,7 @@ setup_tga	proc	near
 		mov	ds,ax
 		assume	ds:code
 
-		mov	di,CRT1_START_TGA		
+		mov	di,CRT1_START_TGA
 		mov	al,FONT_BLOCK_TGA
 		mov	ah,FONT_PAGE_TGA
 		call	make_video_table1
@@ -710,7 +710,7 @@ setup_tga	proc	near
 		mov	select_cursor_attr,al
 
 setup_tga_x:
-; * tga always use real cursor		
+; * tga always use real cursor
 ;		call	check_real_cursor
 ;
 		ret
@@ -728,7 +728,7 @@ setup_ega	proc	near
 		mov	ds,ax
 		assume	ds:code
 
-		mov	di,CRT1_START_EGA		
+		mov	di,CRT1_START_EGA
 		mov	al,FONT_BLOCK_EGA
 		mov	ah,FONT_PAGE_EGA
 		call	make_video_table1
@@ -818,7 +818,7 @@ setup_tgap	proc	near
 		mov	select_cursor_attr,al
 
 setup_tgap_x:
-; * tga plus always use real cursor		
+; * tga plus always use real cursor
 ;		call	check_real_cursor
 ;
 		ret
@@ -836,7 +836,7 @@ setup_lcd	proc	near
 		mov	ds,ax
 		assume	ds:code
 
-		mov	di,CRT1_START_LCD		
+		mov	di,CRT1_START_LCD
 		mov	al,FONT_BLOCK_LCD
 		mov	ah,FONT_PAGE_LCD
 		call	make_video_table1
@@ -849,7 +849,7 @@ setup_lcd	proc	near
 		mov	video_entry_table_ptr,offset video_entry_table_lcd
 		mov	video_write_table_ptr,offset video_write_table_ega
 		mov	thai_text_crt_mode,COLOR_MODE_3
-		
+
 		mov	enable_real_cursor,ON
 		mov	cursor_dash_set,0203h
 		mov	cursor_block_set,0003h
@@ -887,7 +887,7 @@ setup_irc	proc	near
 		mov	ds,ax
 		assume	ds:code
 
-		mov	di,CRT1_START_IRC		
+		mov	di,CRT1_START_IRC
 		mov	al,FONT_BLOCK_IRC
 		mov	ah,FONT_PAGE_IRC
 		call	make_video_table1
@@ -921,7 +921,7 @@ setup_irc	proc	near
 		mov	select_cursor_attr,al
 
 setup_irc_x:
-; * irc always use real cursor		
+; * irc always use real cursor
 ;		call	check_real_cursor
 ;
 		ret
@@ -941,7 +941,7 @@ find_video_type	proc	near
 		mov	ch,VGA_DEVICE
 		mov	cl,MONO_MONITOR
 		jmp	find_video_type_ok
-				
+
 find_video_type_1:
 		cmp	ah,8		;VGA + COLOR
 		jne	find_video_type_2
@@ -955,7 +955,7 @@ find_video_type_2:
 		mov	ch,MCGA_DEVICE
 		mov	cl,MONO_MONITOR
 		jmp	find_video_type_ok
-				
+
 find_video_type_3:
 		cmp	ah,0ch		;MCGA + COLOR
 		jne	find_video_type_4
@@ -969,7 +969,7 @@ find_video_type_4:
 		mov	ch,EGA_DEVICE
 		mov	cl,MONO_MONITOR
 		jmp	find_video_type_err
-				
+
 find_video_type_5:
 		cmp	ah,04h		;EGA + COLOR
 		jne	find_video_type_6
@@ -991,7 +991,7 @@ find_video_type	endp
 
 ;==============================================================================
 ;
-;	Set Video Type :- 
+;	Set Video Type :-
 ;	Input : CH = video display code
 ;		CL = monitor code
 ;
@@ -1002,7 +1002,7 @@ set_video_type	proc	near
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
-		
+
 		mov	video_type,ch
 		mov	monitor_type,cl
 		mov	al,video_enable
@@ -1012,7 +1012,7 @@ set_video_type	proc	near
 
 		test	al,VGA_ENABLE
 		jz	set_video_type_err
-		call	setup_vga	
+		call	setup_vga
 		jmp	set_video_type_x
 
 set_video_type_1:
@@ -1021,7 +1021,7 @@ set_video_type_1:
 
 		test	al,MCGA_ENABLE
 		jz	set_video_type_err
-		call	setup_mcga	
+		call	setup_mcga
 		jmp	set_video_type_x
 
 set_video_type_2:
@@ -1030,7 +1030,7 @@ set_video_type_2:
 
 		test	al,TGA_ENABLE
 		jz	set_video_type_err
-		call	setup_tga	
+		call	setup_tga
 		jmp	set_video_type_x
 
 set_video_type_3:
@@ -1150,9 +1150,9 @@ check_p3f	proc	near
 		sti
 
 		pop	es
-		test	al,80h			;Is protect bit set?		
+		test	al,80h			;Is protect bit set?
 		jz	check_p3f_err
-		
+
 		pop	ax
 		call	out_p3f
 		clc
@@ -1176,7 +1176,7 @@ check_tgap	proc	near
 
 		mov	cx,8000h		;set counter
 check_tgap_1:
-		in	al,dx			;take another reading		
+		in	al,dx			;take another reading
 		and	al,80h			;again save bit 7
 		cmp	al,ah
 		jne	check_tgap_2
@@ -1184,7 +1184,7 @@ check_tgap_1:
 		jmp	check_tgap_3		;Not TGA PLUS
 
 check_tgap_2:	;
-		;	If bit 7 changes,then 
+		;	If bit 7 changes,then
 		;	It must be Normal Hercules Card
 		;
 		in	al,dx			;test for GB112
@@ -1192,7 +1192,7 @@ check_tgap_2:	;
 
 		cmp	al,ID_CODE		;test ID bit
 		jne	check_tgap_3		;Not TGA PLUS
-		
+
 		;
 		;	If found Hercules Plus, continue chekc for TGA PLUS
 		;	Set zero flag if TGA PLUS
@@ -1201,7 +1201,7 @@ check_tgap_2:	;
 		jc	check_tgap_3
 		xor	ax,ax
 		jmp	check_tgap_x
-		
+
 check_tgap_3:	;
 		;	Clear zero flag if not TGA PLUS
 		or	ax,-1
@@ -1232,7 +1232,7 @@ check_hgc_1:
 		jmp	check_hgc_x
 
 check_hgc_2:	;
-		;	If bit 7 changes,then 
+		;	If bit 7 changes,then
 		;	It must be Normal Hercules Card
 		;
 		in	al,dx			;test for GB112
@@ -1240,7 +1240,7 @@ check_hgc_2:	;
 
 		cmp	al,ID_CODE		;test ID bit
 		je	check_hgc_3		;must be HGC PLUS
-		
+
 		mov	al,1			;HGC normal
 		jmp	check_hgc_x
 
@@ -1277,7 +1277,7 @@ check_lcd	proc	near
 		mov	al,01Fh			;Eagle VGA Identification reg
 		out	dx,al
 		jmp	short $+2		;DELAY
-		
+
 		inc	dx			;data port
 		in	al,dx			;read port
 		mov	cl,al			;save
@@ -1286,7 +1286,7 @@ check_lcd	proc	near
 		mov	al,0Ch			;Screen start high byte
 		out	dx,al
 		jmp	short $+2		;DELAY
-		
+
 		inc	dx			;data port
 		in	al,dx			;read port
 		xor	al,cl
@@ -1314,7 +1314,7 @@ check_lcd	proc	near
 		;	actual Acer LX (VGA LCD). so we continue to
 		;	check BIOS return value by call INT 10h with
 		;	AX = 1200h and BX = 0080h (we have seen from LCD.COM)
-		;	and BIOS will AX = 8003h. we hope that we can get 
+		;	and BIOS will AX = 8003h. we hope that we can get
 		;	more technical manuals.
 		;
 		mov	ax,1200h
@@ -1331,7 +1331,7 @@ check_lcd_x:
 		pop	dx
 		pop	cx
 		pop	bx
-		pop	ax		
+		pop	ax
 		ret
 check_lcd	endp
 
@@ -1354,7 +1354,7 @@ check_video_type	proc	near
 		mov	al,00h
 		int	VIDEO_INT
 		xor	cx,cx
-		cmp	al,1ah		
+		cmp	al,1ah
 		je	check_video_type_1
 		jmp	check_video_type_3
 
@@ -1373,7 +1373,7 @@ check_video_type_1a:
 		call	find_video_type
 		cmp	al,VIDEO_SUPPORT
 		jne	check_video_type_2
-		cmp	bh,0			;any alternate video? 
+		cmp	bh,0			;any alternate video?
 		jz	check_video_type_x	;no
 		jmp	check_video_type_20
 
@@ -1409,13 +1409,13 @@ check_video_type_4:
 		mov	cl,COLOR_MONITOR
 		mov	al,VIDEO_SUPPORT
 		jmp	check_video_type_20
-				
+
 check_video_type_5:
 		mov	ch,EGA_DEVICE
 		mov	cl,MONO_MONITOR
 		mov	al,VIDEO_NOT_SUPPORT
 		jmp	check_video_type_20
-		
+
 check_video_type_6:
 		;
 		;	Check TGA PLUS
@@ -1426,7 +1426,7 @@ check_video_type_6:
 		mov	cl,MONO_MONITOR
 		mov	al,VIDEO_SUPPORT
 		jmp	check_video_type_20
-		
+
 check_video_type_7:
 		cmp	video_enable,IRC_ENABLE
 		je	check_video_type_8
@@ -1477,7 +1477,7 @@ check_video_type	endp
 ;==============================================================================
 make_protection_number	proc	near
 		;
-		;	Make protection number	
+		;	Make protection number
 		;
 		push	ds
 		mov	ax,cs
@@ -1525,7 +1525,7 @@ make_protection_number	endp
 ;==============================================================================
 check_TSM_install	proc	near
 		push	ax
-		mov	ah,_TSM_MUX_NUM			;Call get install 
+		mov	ah,_TSM_MUX_NUM			;Call get install
 		mov	al,_S_GET_INSTALLED_STATE	;state of TSM.
 		mov	bh,_SYS_CHANNEL_NUM
 		int	MULTIPLEXER_INT
@@ -1600,7 +1600,7 @@ install_TKB	proc	near
 		call	get_vector_int
 		mov	word ptr [old_kb_int_vector],bx
 		mov	word ptr [old_kb_int_vector]+2,es
-		
+
 		;
 		;	Save current int 16h vector
 		;
@@ -1793,30 +1793,30 @@ install_TVM	proc	near
 		mov	ah,0fh			;read video state
 		int	VIDEO_INT
 		mov	[save_crt_mode],al
-		
+
 		;
 		;	Read & Save INT 1F
-		;		
+		;
 		mov	ax,1130h
-		mov	bh,00h			
+		mov	bh,00h
 		int	VIDEO_INT
 		mov	word ptr [save_int1f],bp
 		mov	word ptr [save_int1f]+2,es
 
 		;
 		;	Read & Save INT 43
-		;		
+		;
 		mov	ax,1130h
-		mov	bh,01h			
+		mov	bh,01h
 		int	VIDEO_INT
 		mov	word ptr [save_int43],bp
 		mov	word ptr [save_int43]+2,es
 
 		;
 		;	Read & Save ROM 8x14 Font Pointer
-		;		
+		;
 		mov	ax,1130h
-		mov	bh,02h			
+		mov	bh,02h
 		int	VIDEO_INT
 		mov	word ptr [save_font8x14],bp
 		mov	word ptr [save_font8x14]+2,es
@@ -1825,9 +1825,9 @@ install_TVM	proc	near
 
 		;
 		;	Read & Save ROM 8x8 Font Pointer
-		;		
+		;
 		mov	ax,1130h
-		mov	bh,03h			
+		mov	bh,03h
 		int	VIDEO_INT
 		mov	word ptr [save_font8x8],bp
 		mov	word ptr [save_font8x8]+2,es
@@ -1836,9 +1836,9 @@ install_TVM	proc	near
 
 		;
 		;	Read & Save ROM 8x8 extened Font Pointer
-		;		
+		;
 		mov	ax,1130h
-		mov	bh,04h			
+		mov	bh,04h
 		int	VIDEO_INT
 		mov	word ptr [save_font8x8_ext],bp
 		mov	word ptr [save_font8x8_ext]+2,es
@@ -1847,12 +1847,12 @@ install_TVM	proc	near
 
 		;
 		;	Read & Save ROM 9x14 Font Pointer
-		;		
+		;
 		cmp	video_type,MCGA_DEVICE
 		je	install_TVM_1
 
 		mov	ax,1130h
-		mov	bh,05h			
+		mov	bh,05h
 		int	VIDEO_INT
 		mov	word ptr [save_font9x14],bp
 		mov	word ptr [save_font9x14]+2,es
@@ -1861,9 +1861,9 @@ install_TVM	proc	near
 
 install_TVM_1:	;
 		;	Read & Save ROM 8x16 Font Pointer
-		;		
+		;
 		mov	ax,1130h
-		mov	bh,06h			
+		mov	bh,06h
 		int	VIDEO_INT
 		mov	word ptr [save_font8x16],bp
 		mov	word ptr [save_font8x16]+2,es
@@ -1872,12 +1872,12 @@ install_TVM_1:	;
 
 		;
 		;	Read & Save ROM 9x16 Font Pointer
-		;		
+		;
 		cmp	video_type,MCGA_DEVICE
 		je	install_TVM_2
 
 		mov	ax,1130h
-		mov	bh,07h			
+		mov	bh,07h
 		int	VIDEO_INT
 		mov	word ptr [save_font9x16],bp
 		mov	word ptr [save_font9x16]+2,es
@@ -1913,7 +1913,7 @@ install_TVM_2:	;
 		les	bx,dword ptr es:[int08_ptr]
 		mov	word ptr [save_int08],bx
 		mov	word ptr [save_int08]+2,es
-				
+
 		;
 		;	Save interrupt 10h
 		;
@@ -1923,7 +1923,7 @@ install_TVM_2:	;
 		les	bx,dword ptr es:[int10_ptr]
 		mov	word ptr [save_int10],bx
 		mov	word ptr [save_int10]+2,es
-				
+
 		;
 		;	Copy video parm
 		;
@@ -1939,7 +1939,7 @@ install_TVM_2:	;
 		pop	ds
 
 		;
-		;	Set Thai mode 
+		;	Set Thai mode
 		;
 		mov	ax,cs
 		mov	ds,ax
@@ -1958,24 +1958,24 @@ install_TVM_2:	;
 		mov	vcb3.vcb_ecrt_mode,al
 
 		;
-		;	Set Video Entry 
+		;	Set Video Entry
 		;
 		mov	ax,cs
 		mov	ds,ax
 		mov	es,ax
 		assume	ds:code
 		mov	si,video_entry_table_ptr
-		mov	di,offset video_entry_table		
+		mov	di,offset video_entry_table
 		mov	cx,video_entry_len
 		cld
 		rep	movsw
 
 		mov	si,video_write_table_ptr
-		mov	di,offset video_write_table		
+		mov	di,offset video_write_table
 		mov	cx,video_write_len
 		rep	movsw
 
-		;	
+		;
 		;	Set Virtual screen segment
 		;
 		mov	ax,cs
@@ -1986,7 +1986,7 @@ install_TVM_2:	;
 		mov	cl,4
 		mov	ax,offset vc_1st
 		shr	ax,cl
-		add	ax,bx		
+		add	ax,bx
 		mov	vcb0.vcb_vc1_seg,ax
 		mov	vcb1.vcb_vc1_seg,ax
 		mov	vcb2.vcb_vc1_seg,ax
@@ -1998,7 +1998,7 @@ install_TVM_2:	;
 
 		mov	ax,offset vc_2nd
 		shr	ax,cl
-		add	ax,bx		
+		add	ax,bx
 		mov	vcb0.vcb_vc2_seg,ax
 		mov	vcb1.vcb_vc2_seg,ax
 		mov	vcb2.vcb_vc2_seg,ax
@@ -2020,7 +2020,7 @@ install_TVM_2:	;
 
 		mov	ax,offset vc_3rd
 		shr	ax,cl
-		add	ax,bx		
+		add	ax,bx
 		mov	vc3_buffer_seg,ax
 
 		;
@@ -2041,10 +2041,10 @@ install_TVM_2:	;
 
 		cmp	video_type,EGA_DEVICE
 		je	install_TVM_3
-		   
+
 		cmp	video_type,LCD_DEVICE
 		je	install_TVM_3
-		   
+
 		cmp	video_type,VGA_DEVICE
 		je	install_TVM_4
 
@@ -2052,7 +2052,7 @@ install_TVM_2:	;
 		je	install_TVM_4
 
 		jmp	install_TVM_6
-		   
+
 install_TVM_3:	;
 		;	Load EGA and LCD font
 		;
@@ -2121,15 +2121,15 @@ install_TVM_6:	;
 		mov	ds,ax
 		mov	es,ax
 		assume	ds:code,es:code
-		   
-	       	mov	ah,_TSM_MUX_NUM  
-		mov	al,_V_VIDEO_HANDLE 
-		mov	bh,_TVM_CHANNEL_NUM 
-		mov	bl,_SET_VIDEO_HANDLE 
-		mov	dh,START_VIDEO_HANDLE  	;select handle 
+
+		mov	ah,_TSM_MUX_NUM
+		mov	al,_V_VIDEO_HANDLE
+		mov	bh,_TVM_CHANNEL_NUM
+		mov	bl,_SET_VIDEO_HANDLE
+		mov	dh,START_VIDEO_HANDLE  	;select handle
 		mov	dl,cs:thai_text_crt_mode;select mode
 		mov	cx,0500h 	     	;Unsave vcb+adjust attr
-		int	MULTIPLEXER_INT 
+		int	MULTIPLEXER_INT
 
 		mov	al,dl
 		call	set_crt_mode
@@ -2173,14 +2173,14 @@ install_TSM	proc	near
 		call	get_vector_int
 		mov	word ptr [old_mux_int_vector],bx
 		mov	word ptr [old_mux_int_vector]+2,es
-		
+
 		;
 		;	Install TSM vector
 		;
 		mov	al,MULTIPLEXER_INT
 		lea	dx,tsm_entry
 		call	set_vector_int
-		
+
 		;
 		;	Install TSM2 vector
 		;
@@ -2190,7 +2190,7 @@ install_TSM	proc	near
 		assume	ds:code
 		mov	word ptr [tsm2_mux_int_vector],offset tsm2_entry
 		mov	word ptr [tsm2_mux_int_vector]+2,es
-		
+
 		;	Install other driver
 		;
 		call	install_TKB		;must do TKM first
@@ -2285,11 +2285,11 @@ process_set_pcb	proc	near
 		push	di
 		push	es
 
-		;		
+		;
 		;	process
-		
+
 process_set_pcb_1:
-		
+
 		;	copy parameters from config area to system PCB
 		;	so that when prn drv is loaded para will be
 		;	passed on to the drv as the drv identifies itself
@@ -2299,7 +2299,7 @@ process_set_pcb_1:
 		pop	es
 		lea	di, pcb
 		call	copy_PCB_para
-		
+
 		mov	ax, cs	       	;init active PRN driver
 		mov	es, ax
 		lea	bx, pcb
@@ -2352,12 +2352,12 @@ process_set_kcb	proc	near
 		push	ax
 		push	bx
 
-		;		
+		;
 		;	process
-		
+
 		mov	ah,_TSM_MUX_NUM		;Call thai keyboard mappings
 		mov	al,_K_GET_SET_KCB	;function of installed TSM to
-		mov	bh,_TKM_CHANNEL_NUM	;reset operation of installed TKM 
+		mov	bh,_TKM_CHANNEL_NUM	;reset operation of installed TKM
 		mov	bl,_SET_KCB
 		int	MULTIPLEXER_INT
 		;
@@ -2386,7 +2386,7 @@ process_set_handle	proc	near
 
 		mov	ah,_TSM_MUX_NUM		;Call TSM
 		mov	al,_S_SYSTEM_SCB	;get start handle
-		mov	bl,_GET_SYSTEM_SCB	
+		mov	bl,_GET_SYSTEM_SCB
 		mov	bh,_SYS_CHANNEL_NUM
 		int	MULTIPLEXER_INT
 
@@ -2394,7 +2394,7 @@ process_set_handle	proc	near
 
 		mov	ah,_TSM_MUX_NUM		;Call TSM
 		mov	al,_V_VIDEO_VCB		;get real VCB
-		mov	bl,_GET_VIDEO_RVCB	
+		mov	bl,_GET_VIDEO_RVCB
 		mov	bh,_TVM_CHANNEL_NUM
 		int	MULTIPLEXER_INT
 
@@ -2419,7 +2419,7 @@ process_set_handle	proc	near
 process_set_handle_2:
 		mov	ah,1	 		;set cursor type
 		int	VIDEO_INT
-		
+
 process_set_handle_x:
 		pop	bx
 		pop	ax
@@ -2431,7 +2431,3 @@ process_set_handle	endp
 
 code		ends
 		end
-
-
-
-

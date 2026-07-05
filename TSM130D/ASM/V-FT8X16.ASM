@@ -4,7 +4,7 @@ Title	Video Thai Font 8x16
 ;
 ;	Program 	: V-FT8X16.ASM
 ;	Module		: Vido Thai 8x16 Font
-;	Purpose 	: 
+;	Purpose 	:
 ;
 ;	Written by	: Supoat Satirapiputkun
 ;	Start date	: May 10, 1988
@@ -4382,6 +4382,4 @@ font8x16_thai	label	byte
 	db	00000000b	; ........ 15
 fontseg	ends
 ;
-end		
-
-
+end

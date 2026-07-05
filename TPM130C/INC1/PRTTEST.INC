@@ -67,6 +67,3 @@ test_print	proc	near
 	pop	ax
 	ret
 test_print	endp
-		
-
-

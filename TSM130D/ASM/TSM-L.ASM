@@ -131,7 +131,7 @@ terminate_resident	proc	near
 
 		;
 		;	Reduce size of TSM
-		; 
+		;
 		mov	ax,psp_segment
 		mov	es,ax			;start resident segment
 
@@ -155,7 +155,7 @@ terminate_resident	proc	near
 		lea	sp,[temp_stack-2]	;use this area as stack
 		mov	bx,cs
 		mov	ss,bx
-		sti				
+		sti
 		mov	ds,bx
 		jnc	terminate_resident_1
 		jmp	terminate_resident_2   	;Exit with error code
@@ -175,7 +175,7 @@ terminate_resident_2:
 		mov	ax,env_segment
 		mov	child_env_seg,ax
 
-		mov	ax,cs			
+		mov	ax,cs
 		mov	[cmd_line_ptr]+2,ax
 		mov	[defa_fcb1_ptr]+2,ax
 		mov	[defa_fcb2_ptr]+2,ax
@@ -189,7 +189,7 @@ terminate_resident_2:
 		cmp	al,0			;has printer name ?
 		jnz	terminate_resident_3
 		jmp	terminate_resident_x
-		
+
 terminate_resident_3:
 		mov	ah,LOAD_EXEC
 		mov	al,0			;load + exec
@@ -199,7 +199,7 @@ terminate_resident_3:
 		lea	sp,[temp_stack-2] 	;use this area as stack
 		mov	bx,cs
 		mov	ss,bx
-		sti				
+		sti
 		mov	ds,bx
 		jc	terminate_resident_3a	;retry with tsm path
 		mov	ax,0			;No error
@@ -216,11 +216,11 @@ terminate_resident_3a:
 		mov	cx,13
 		lea	si,[prt_file_name]
 		rep	movsb
-		
+
 		mov	ax,env_segment
 		mov	child_env_seg,ax
 
-		mov	ax,cs			
+		mov	ax,cs
 		mov	[cmd_line_ptr]+2,ax
 		mov	[defa_fcb1_ptr]+2,ax
 		mov	[defa_fcb2_ptr]+2,ax
@@ -237,7 +237,7 @@ terminate_resident_3a:
 		lea	sp,[temp_stack-2] 	;use this area as stack
 		mov	bx,cs
 		mov	ss,bx
-		sti				
+		sti
 		mov	ds,bx
 		jc	terminate_resident_4
 		mov	ax,0			;No error
@@ -250,8 +250,8 @@ terminate_resident_4:
 		mov	ds,bx
 		assume	ds:code
 		cmp	ax,0
-		je	terminate_resident_x		
-		
+		je	terminate_resident_x
+
 		lea	dx,mem_err_10
 		cmp	ax,10
 		je	terminate_resident_5
@@ -303,7 +303,7 @@ terminate_resident_x:
 		;
 		mov	ah,SET_BREAK_KEY
 		mov	al,1			;set current state
-		mov	dl,break_state		;set current state 
+		mov	dl,break_state		;set current state
 		int	DOS
 
 		mov	bx,cs
@@ -318,6 +318,3 @@ terminate_resident	endp
 
 code	ends
 	end
-
-
-

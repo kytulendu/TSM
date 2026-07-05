@@ -11,7 +11,7 @@ Title	V-THAIRF.ASM --- Video Thai refresh mode driver
 ;	Start date	: Oct 16, 1987
 ;	Last update	: Nov 21, 1988
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -99,15 +99,15 @@ thairf_vector		label	word
 			dw	char_load	;11 Char load
 			dw	alt_select	;12 Alternate select
 			dw	video_ret	;13 Write string
-			dw	video_ret	;14 Reserve	
-			dw	video_ret	;15 Reserve	
-			dw	video_ret	;16 Reserve	
-			dw	video_ret	;17 Reserve	
-			dw	video_ret	;18 Reserve	
-			dw	video_ret	;19 Reserve	
+			dw	video_ret	;14 Reserve
+			dw	video_ret	;15 Reserve
+			dw	video_ret	;16 Reserve
+			dw	video_ret	;17 Reserve
+			dw	video_ret	;18 Reserve
+			dw	video_ret	;19 Reserve
 			dw	video_ret	;1A Read/Write display code
-			dw	video_ret	;1B Return func. & info.	
-			dw	video_ret	;1C Save video state 
+			dw	video_ret	;1B Return func. & info.
+			dw	video_ret	;1C Save video state
 
 subttl		check_mode_rf
 page
@@ -145,7 +145,7 @@ subttl		set_cursor_type_rf
 page
 ;==============================================================================
 ;
-;	SET CURSOR TYPE 
+;	SET CURSOR TYPE
 ;
 ;	This procedure send cursor set value to TGA card ,which make cursor type
 ;	on screen change.
@@ -354,7 +354,7 @@ set_ctype_rf	proc	near
 set_ctype_rf_0:	;
 		;	Correct bug of EGA
 		;
-		call	set_ctype_ega		
+		call	set_ctype_ega
 		jmp	video_done		;Exit
 
 set_ctype_rf_1:	;
@@ -411,7 +411,7 @@ set_cposn_rf_1:	;
 		;
 		cmp	cs:enable_real_cursor,ON
 		je	set_cposn_rf_x		;do nothing
-		
+
 set_cposn_rf_2:	;
 		mov	cursor_posn,dx		;Save cursor at page 0
 
@@ -462,7 +462,7 @@ select_page_rf_3:
 		;
 		;	Now it is in thai refresh mode but
 		;	a program wants to select another page.
-		;		
+		;
 		mov	cs:video_lock,LOCK_MODE
 		mov	dh,NORMAL_VIDEO
 		mov	cs:video_mode,dh		;Set video mode
@@ -639,7 +639,7 @@ page
 ;
 ;	PREPARE SCROLL
 ;
-;	This procedure check input of scrolling in refresh mode and current 
+;	This procedure check input of scrolling in refresh mode and current
 ;	status of refresh mode
 ;
 ;==============================================================================
@@ -657,7 +657,7 @@ prepare_scroll_rf	proc	near
 
 		;
 		;	Condition OK then set up screen
-		;	
+		;
 		call	clean_screen_rf
 		ret
 
@@ -958,7 +958,7 @@ write_tty_rf_2:	;
 		mov	cx,1			;Only one char
 		int	10h			;Write begin
 
-		inc	dl			;Next position			
+		inc	dl			;Next position
 		cmp	dl,byte ptr crt_cols
 		jnz	write_tty_rf_8
 
@@ -1021,4 +1021,3 @@ write_tty_rf	endp
 
 code		ends
 end
-

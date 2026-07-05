@@ -119,4 +119,3 @@ DH_BIT		equ	10h			;Double-height
 DW_BIT		equ	20h			;Enlarged (double-width)
 P15_BIT		equ	40h			;15 pitch
 DU_BIT		equ	80h			;Double-underscore
-

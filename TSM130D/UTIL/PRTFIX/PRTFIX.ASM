@@ -49,5 +49,3 @@ main:
 start		endp
 code		ends
 		end	start
-
-

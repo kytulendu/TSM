@@ -1,5 +1,5 @@
 PAGE	55,132
-TITLE	TERMTH - dBASE III IBM PC Terminal OS (TOS) Interface 
+TITLE	TERMTH - dBASE III IBM PC Terminal OS (TOS) Interface
 SUBTTL	TERMTH - Main Code
 ;
 ;=======================================================================;
@@ -7,50 +7,50 @@ SUBTTL	TERMTH - Main Code
 ;	$Log:	termpc.asm,v $
 ; Revision 2.12  85/11/15  08:32:17  jsg
 ; 	dev	skip unnecessary border color changes
-; 
+;
 ; Revision 2.11  85/10/24  14:58:05  jsg
 ; 	3169	change conout() to skip scroll check on output of bell char
-; 
+;
 ; Revision 2.10  85/10/07  22:19:20  jebl
 ; 	????   Fix  erabox() so that first row and last row can be equal.
-; 
+;
 ; Revision 2.9  85/10/04  09:42:54  paulca
 ; Remove definitions and variables already
 ; existing in TERMEURO.ASM
-; 
+;
 ; Revision 2.8  85/08/20  17:07:43  jsg
 ; 	dev	HIC  chg seg DATA to seg DGROUP
-; 
+;
 ; Revision 2.7  85/08/15  23:14:47  jebl
 ; 	PTR 2193  Fix B/W cursor shape.
-; 
+;
 ; Revision 2.6  85/08/12  22:48:47  jebl
 ; ;	dev	See NOTE 1 below.
-; 
+;
 ;
 ; Revision 2.5  85/07/07  23:48:27  jebl
 ; 	dev	Finally, curon value is fetched in xcinit and used to
 ; 		restore cursor after it is turned off.
-; 
+;
 ; Revision 2.4  85/07/07  22:52:03  jebl
 ; 	dev	Change "curon" back to block because B/W and color have
 ; 		different code. curon = 607 for color; = 0c0b for B/W
 ; 		and it may be different for Herc. EGA, etc.
-; 
+;
 ; Revision 2.3  85/07/07  22:21:00  jebl
 ; 	dev	Change cursor from block to underline (curon = 607h)
-; 
+;
 ; Revision 2.2  85/06/13  09:35:38  nelson
 ; 	dev	took out LSTOUT LISTER PRTCOL PRTROW and transfer them to iout.c
-; 
+;
 ; Revision 2.1  85/06/12  21:59:02  jsg
 ; 	dev	fix erabox() to erase box
 ; 		add scursor(), region(), setscrl(), swcolor(),
 ; 		schilit(), numlock()
-; 
+;
 ; Revision 2.0  85/06/03  22:21:51  dbase
 ; 		Initial version under RCS
-; 
+;
 ; NOTE 1: Changes made by mdt on 85/08/05  12:00:00
 ;
 ;		Seperated code and data into different segments.
@@ -115,7 +115,7 @@ KBDIO	equ	16H		; IBM Keyboard Input interrupt
 STDCLR	 equ	0001H		; Default standard attribute  ***
 ENHCLR	 equ	0201H		; Default enhanced attribute  ***
 GLBCLR	 equ	0000H		; Default global attribute    ***
-CLRINTEN equ	0100H		; High intensity	      ***		
+CLRINTEN equ	0100H		; High intensity	      ***
 
 ;CUROFF	 equ	0F00H		; Cursor off
 LOWR	 equ	184FH		; Lower right address;
@@ -139,7 +139,7 @@ LOWR	 equ	184FH		; Lower right address;
 	DSEG
 EXTRN	ERRNO:WORD		;Actual error code for file ops
 
-curon	 dw	0		; Cursor on mode 
+curon	 dw	0		; Cursor on mode
 color	 dw	STDCLR		; Current attribute
 colorstd dw	STDCLR		; Standard attribute
 colorenh dw	ENHCLR		; Enhanced attribute
@@ -253,7 +253,7 @@ CHR_WRAP_STR		= 0C1h
 	int	2fh			;call mux int.
 	cmp	ah,0FFh			;check error code
 	jne	tos_error
-	
+
 	mov	word ptr [tos_entry],bx
 	mov	word ptr [tos_entry]+2,es
 
@@ -321,7 +321,7 @@ tos_x:
 ;									;
 ;=======================================================================;
 	Fentry	DRVNAME
-	
+
 	push	di
 	mov	ah,SYS_GET_DRVNAME
 	call	tos_entry
@@ -345,7 +345,7 @@ tos_x:
 ;									;
 ;=======================================================================;
 	Fentry	GRCHTBL
-	
+
 	push	di
 	mov	ah,CHR_GET_GRCHAR
 	call	tos_entry
@@ -366,7 +366,7 @@ tos_x:
 ;									;
 ;=======================================================================;
 	Fentry	CHRWRAP
-	
+
 	push	di
 	leptr	si,TARG1		;String pointer
 	mov	cx,[bp+TARG3]		;length
@@ -548,14 +548,14 @@ setlvm_x:
 ;	Now read current break state and strore, then set break off
 ;
 	mov	ah,33h			;Read break state
-	mov	al,0		
+	mov	al,0
 	int 	MSDOS
 	mov	[brstate],dl		;Save current break state - restore on exit
 	mov	ah,33h
 	mov	al,1			;Set break state
 	mov	dl,0			;off
 	int	MSDOS
-; 
+;
 ;	Now save video information
 ;
 	mov	ah,VDO_GET_CPOSN	;Return DX = cursor position
@@ -579,13 +579,13 @@ setlvm_x:
 	jnz	cinit_1
 
 	mov	ax,STDCLR 		;Load standard mono colors
-	mov	cx,ENHCLR	
+	mov	cx,ENHCLR
 	mov	dx,GLBCLR
 	jmp	cinit_2
 
 cinit_1:
 	mov	ax,0007H		;Load standard color colors
-	mov	cx,0070H	
+	mov	cx,0070H
 	xor	dx,dx
 cinit_2:
 	mov	[color],ax
@@ -768,7 +768,7 @@ scur_1:
 	Fentry	SETSCRL
 
 	mov	al,[bp+TARG1]		;TOP line
-	mov	byte Ptr [upleft+1],al		 
+	mov	byte Ptr [upleft+1],al
 	mov	al,[bp+TARG2]		;BOTTOM line
 	mov	byte Ptr [lowright+1],al
 	inc	al
@@ -934,7 +934,7 @@ bakok:
 	call	convert			;Return attribute in (BH)
 
 	mov	ah,VDO_WRITE_GRCHAR	;Write graphic character
-	mov	al,[bp+TARG5]		;Character 
+	mov	al,[bp+TARG5]		;Character
 	mov	dh,[bp+TARG1]		;ROW
 	mov	dl,[bp+TARG2]		;COL
 	mov	bl,[bp+TARG4]		;Type
@@ -974,7 +974,7 @@ scgrch_x:
 	call	convert			;Return attribute in (BH)
 
 	mov	ah,VDO_FILL_CHAR	;Fill character
-	mov	al,[bp+TARG3]		;Character 
+	mov	al,[bp+TARG3]		;Character
 	mov	dh,[bp+TARG1]		;ROW
 	mov	dl,[bp+TARG2]		;COL
 	call	tos_entry
@@ -1146,7 +1146,7 @@ erabox_x:
 	call	convert			;Return attribute in (BH)
 
 	mov	ah,VDO_FILL_CHAR	;Fill character
-	mov	al,' '			;with Blank 
+	mov	al,' '			;with Blank
 	mov	dx,[curpos]
 	mov	cx,80
 	sub	cl,dl			;Compute # of spaced needed
@@ -1514,7 +1514,7 @@ scolor_x:
 csw_1:	;
 	;	Set Color mode
 	;
-	cmp	[crt_mode],al	
+	cmp	[crt_mode],al
 	jne	csw_2
 	xor	ax,ax			;Return FALSE if set if possible
 	jmp	csw_x
@@ -1657,7 +1657,7 @@ setlks_x:
 	mov	ah,KBD_GET_STOKE	;Get keystoke status
 	call	tos_entry		;Return AX = 0 if no char waiting
 
-	Fexit	CONTST	
+	Fexit	CONTST
 
 ;=======================================================================;
 ;								        ;
@@ -1773,7 +1773,7 @@ conin2:
 	xor	ah,ah
 	cmp	al,59			; < F1 key?
 	jc	conin1
-	je	coninf1				
+	je	coninf1
 	cmp	al,69			; > F10 key?
 	jnc	conin2a
 	sub	ax,59			; Return -1 to -9 for function keys
@@ -1824,7 +1824,7 @@ conin3a:
 ;=======================================================================;
 
 	Fentry	PDRVMODE
-	
+
 	mov	al,[pdrv_mode]		;return mode
 	xor	ah,ah			;clear high byte
 
@@ -1940,20 +1940,20 @@ conin3a:
 	;
 	sub	dl,1			;adjust port number
 	mov	al,1			;open parallel printer
-	mov	ah,PRT_OPEN_DRV	
+	mov	ah,PRT_OPEN_DRV
 	call	tos_entry
 	or	al,al			;is error ?
 	jnz	pdopen_2		;error
 	mov	[errno],0		;Zero out errno
 	mov	ax,4			;standard PRN handle (DOS)
 	jmp	pdopen_x
-	
+
 pdopen_1:
 	;	For serial printer
 	;
 	sub	dl,4			;adjust port number
 	mov	al,2			;open serial printer
-	mov	ah,PRT_OPEN_DRV	
+	mov	ah,PRT_OPEN_DRV
 	call	tos_entry
 	or	al,al			;is error ?
 	jnz	pdopen_2		;error
@@ -2003,20 +2003,20 @@ pdopen_x:
 	;
 	sub	dl,1			;adjust port number
 	mov	al,1			;close parallel printer
-	mov	ah,PRT_CLOSE_DRV	
+	mov	ah,PRT_CLOSE_DRV
 	call	tos_entry
 	or	al,al			;is error ?
 	jnz	pdclos_2		;error
 	mov	[errno],0		;Zero out errno
 	mov	ax,0
 	jmp	pdclos_x
-	
+
 pdclos_1:
 	;	For serial printer
 	;
 	sub	dl,4			;adjust port number
 	mov	al,2			;close serial printer
-	mov	ah,PRT_CLOSE_DRV	
+	mov	ah,PRT_CLOSE_DRV
 	call	tos_entry
 	or	al,al			;is error ?
 	jnz	pdclos_2		;error
@@ -2062,7 +2062,7 @@ pdclos_x:
 	mov	al,1			;for parallel printer
 	mov	ah,PRT_PORT_STAT
 	call	tos_entry
-	
+
 	;
 	;	Check return error code
 	;
@@ -2129,7 +2129,7 @@ gpstat_x:
 	mov	al,2			;for serial printer
 	mov	ah,PRT_PORT_STAT
 	call	tos_entry
-	
+
 	;
 	;	Check return error code
 	;
@@ -2165,5 +2165,3 @@ gcstat_x:
 	ENDTPS
 
 	END
-
-

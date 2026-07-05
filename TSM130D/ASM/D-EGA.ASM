@@ -19,35 +19,35 @@ ifdef debug
 include d-ega.pub
 endif
 
-public	video_enable			
+public	video_enable
 
 public	video_write_table_vga
 public	video_entry_table_vga
-public	video_parms_vga		
+public	video_parms_vga
 
 public	video_entry_table_mcga
-public	video_parms_mcga		
+public	video_parms_mcga
 
 public	video_entry_table_lcd
 public	video_parms_lcd
 
 public	video_write_table_tga
 public	video_entry_table_tga
-public	video_parms_tga		
+public	video_parms_tga
 
 public	video_write_table_tgap
 public	video_entry_table_tgap
-public	video_parms_tgap		
+public	video_parms_tgap
 
 public	video_write_table_irc
 public	video_entry_table_irc
 public	video_parms_irc
 
-public	font8x16_thai		
+public	font8x16_thai
 
-public	font25_thai_vga	    	
-public	font25_thai_vga_ext	
-public	total_ext_vga_cnt	
+public	font25_thai_vga
+public	font25_thai_vga_ext
+public	total_ext_vga_cnt
 
 code		segment para public 'code'
 		assume	cs:code, ds:code
@@ -89,7 +89,3 @@ total_ext_vga_cnt		label	byte
 tmp_seg		ends
 
 end
-
-
-
-

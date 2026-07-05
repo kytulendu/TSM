@@ -13,5 +13,3 @@
 
 PRODUCT = DEV
 !INCLUDE tsm.mak
-
-

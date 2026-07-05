@@ -16,4 +16,3 @@ TSMOBJ\tsm-i.obj     +TSMOBJ\tsmmain.obj  +
 TSMOBJ\v-fthi25.obj
 tsmvga.exe
 tsmvga.map/map;
-

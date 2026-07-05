@@ -38,7 +38,7 @@ TITLE	TSM-M.ASM --- MAIN MODULE OF THAI SYSTEM MANAGER.
 ;	15/10/88	update to version 1.05 (temperary version)
 ;			- correct bug when repated enchanced keyboard occured.
 ;			- correct bug when deactivate TSM
-;			
+;
 ;	 1/11/88	update to version 1.06 but not release
 ;			- refine version 1.05
 ;			- discard interrupt 9 monitor option
@@ -82,7 +82,7 @@ TITLE	TSM-M.ASM --- MAIN MODULE OF THAI SYSTEM MANAGER.
 ;			- make /C option on EGA to change high-light attribute
 ;			  to reverse attribute
 ;			- correct bug on /D option for all TSM 1.06x can't
-;			  deactivate TSM previous version 
+;			  deactivate TSM previous version
 ;			- add /PB option to set printer check blank
 ;			- correct vdo_prt_sync when activate handle
 ;
@@ -110,7 +110,7 @@ TITLE	TSM-M.ASM --- MAIN MODULE OF THAI SYSTEM MANAGER.
 ;
 ;	12/03/90	update version to 1.10c
 ;			- check /C option
-;				1. make NULL char also pad blank			
+;				1. make NULL char also pad blank
 ;			- correct bug in help messages
 ;			*note also find bug in PAD_XBS in pad_blank_table
 ;			not work because convert to blank char occured before
@@ -159,7 +159,7 @@ TITLE	TSM-M.ASM --- MAIN MODULE OF THAI SYSTEM MANAGER.
 ;			  and go back to Normal mode in BIOS module
 ;
 ;	02/10/90	make version 1.20C October for CHULA (Special Customize)
-;			- correct bugs when programs hide cursor by set 
+;			- correct bugs when programs hide cursor by set
 ;			  cursor position out of page. we add CUSRORE_INPAGE
 ;			  to control cursor_flag.
 ;			  with default timer_delay = 2, no .exe files keep
@@ -203,8 +203,8 @@ TITLE	TSM-M.ASM --- MAIN MODULE OF THAI SYSTEM MANAGER.
 ;			   although EXERTRAK manual warning that programs
 ;			   may cause unpredictable result.
 ;			2. We will contact AZ-Software to slove this problem
-;			3. On the next TSM version we may try to use PKLite   
-;	
+;			3. On the next TSM version we may try to use PKLite
+;
 ;	20/09/91	Release TSM 1.30 (Lotus version)
 ;			- Support Lotus 2.2/Thai.
 ;			- No longer support reverse engineer lotus.
@@ -228,7 +228,7 @@ TITLE	TSM-M.ASM --- MAIN MODULE OF THAI SYSTEM MANAGER.
 ;
 ;	15/10/92	Release TSM 1.30C
 ;			- Fix problem on AST Premium Exec 386SX/20 Note Book
-;			  because BIOS shadow ram is writable 
+;			  because BIOS shadow ram is writable
 ;			  So TSM clear_disp routine clear 0b800h to 0c800
 ;			  erase all int 10h code -> system hange in refresh mode
 ;
@@ -279,10 +279,10 @@ extrn	TSM_path_name_len		:WORD
 extrn	TSM_path_name			:BYTE
 extrn	prt_file_name			:BYTE
 
-extrn	check_TSM_install		:NEAR	
-extrn	check_IBM_machine		:NEAR	
-extrn	check_video_type		:NEAR	
-extrn	set_video_type			:NEAR	
+extrn	check_TSM_install		:NEAR
+extrn	check_IBM_machine		:NEAR
+extrn	check_video_type		:NEAR
+extrn	set_video_type			:NEAR
 extrn	deactivate_TSM			:NEAR
 extrn	install_TSM			:NEAR
 extrn	process_set_scb			:NEAR
@@ -310,7 +310,7 @@ CMD_PARM_BUFFER	=	081h
 
 ;==============================================================================
 ;
-;	Install Data Area 
+;	Install Data Area
 ;
 ;==============================================================================
 initstack	segment para stack 'stack'
@@ -389,7 +389,7 @@ save_previous_TSM_version	dw	0
 help_parm		db	5,'/HELP'	;Display help
 deactivate_parm		db	2,'/D'		;Deactivate TSM switch
 wait_cfg_parm		db	2,'/W'		;Wait before read cfg. file
-ignore_cfg_parm		db	2,'/I'		;Ignore cfg. file 
+ignore_cfg_parm		db	2,'/I'		;Ignore cfg. file
 vdo_normal_parm		db	2,'/E'		;Normal English mode
 vdo_thai_parm		db	2,'/T'		;Noraml Thai mode
 vdo_refresh_parm	db	2,'/R'		;Thai refresh mode
@@ -647,7 +647,7 @@ make_lower	proc	near
 		cmp	al, 'Z'
 		ja	make_lower_x
 		add	al, 20h
-make_lower_x:	
+make_lower_x:
 		ret
 make_lower	endp
 
@@ -661,7 +661,7 @@ make_lower	endp
 ;==============================================================================
 make_msg_line	proc	near
 		assume	ds:code
-		
+
 make_msg_line_1:
 		mov	al,[si]
 		or	al,al
@@ -671,7 +671,7 @@ make_msg_line_1:
 		inc	si
 		inc	di
 		jmp	make_msg_line_1
-		
+
 make_msg_line_x:
 		mov	al,'$'
 		mov	[di],al
@@ -680,7 +680,7 @@ make_msg_line	endp
 
 ;==============================================================================
 ;
-;	Mark Error Conditions:- set flags for each error conditions in 
+;	Mark Error Conditions:- set flags for each error conditions in
 ;			        error message table.
 ;	Input : AL = Error code
 ;
@@ -692,7 +692,7 @@ mark_error	proc	near
 
 		push	bx
 		xor	bx,bx			;Make table index
-		mov	bl,al			
+		mov	bl,al
 		shl	bx,1			;* 4
 		shl	bx,1
 
@@ -725,7 +725,7 @@ display_error_msg_1:
 		mov	dx,[si+2]		;get error message pointer
 		call	display_msg
 		inc	bx			;Increse error count
-	
+
 display_error_msg_2:
 		add	si,4			;skip next entry
 		loop	display_error_msg_1
@@ -738,7 +738,7 @@ display_error_msg_2:
 		;
 		lea	dx,pause_msg
 		call	display_msg
-		
+
 		mov	ah, KB_READ		;wait until a key is struck.
 		int	KB_IO
 
@@ -829,7 +829,7 @@ display_device_msg	proc	near
 
 		cmp	video_type,0		;Is unknown type
 		jne	display_device_msg_1
-		
+
 		mov	dx,offset dev_err_msg0
 		call	display_msg
 		jmp	display_device_msg_x
@@ -882,8 +882,8 @@ display_device_msg	endp
 ;ev101_drive_no		db	?		;Drive# program was loaded from
 ;			db	?		;Reserved
 ;ev101_Program		db	13 dup(?)	;Progran name ASCIIZ string
-;ev101_Serial_no		dd	?		;Program Serial#	
-;ev101_System_no		dd	?		;EVERTAK System Serial#	
+;ev101_Serial_no		dd	?		;Program Serial#
+;ev101_System_no		dd	?		;EVERTAK System Serial#
 ;			db	2 dup(?)	;Reserved
 ;ev101_EDL		dw	?		;# days till program expires
 ;ev101_Exp_Date		db	9 dup(?)	;Expire Date ASCIIZ string
@@ -902,8 +902,8 @@ display_device_msg	endp
 ;ev200_drive_no		db	?		;Drive# program was loaded from
 ;			db	?		;Reserved
 ;ev200_Program		db	13 dup(?)	;Progran name ASCIIZ string
-;ev200_Serial_no		dd	?		;Program Serial#	
-;ev200_System_no		dd	?		;EVERTAK System Serial#	
+;ev200_Serial_no		dd	?		;Program Serial#
+;ev200_System_no		dd	?		;EVERTAK System Serial#
 ;			db	2 dup(?)	;Reserved
 ;ev200_EDL		dw	?		;# days till program expires
 ;ev200_Exp_Date		db	9 dup(?)	;Expire Date ASCIIZ string
@@ -1011,7 +1011,7 @@ display_device_msg	endp
 ;		mov	dl,al
 ;		int	DOS
 ;		jmp	display_serial_2
-;		
+;
 ;display_serial_x:
 ;		pop	ds
 ;		ret
@@ -1094,7 +1094,7 @@ display_version_msg_3:
 		ret
 
 display_version_msg	endp
-	
+
 
 ;==============================================================================
 ;
@@ -1117,7 +1117,7 @@ process_deactivate	proc	near
 		jmp	process_deactivate_x
 
 process_deactivate_1:
-		call	deactivate_TSM	
+		call	deactivate_TSM
 		jnc	process_deactivate_2
 		lea	dx,unable_to_deact_msg
 		call	display_msg
@@ -1133,7 +1133,7 @@ process_deactivate_2:
 		lea	dx,deactivate_err_msg
 		call	display_msg
 		jmp	process_deactivate_x
-		
+
 process_deactivate_3:
 		lea	dx,deactivate_ok_msg
 		call	display_msg
@@ -1181,7 +1181,7 @@ process_set_video_type	proc	near
 		mov	cl,COLOR_MONITOR
 		cmp	ch,al
 		je	process_set_video_type_1
-		
+
 		mov	ch,LCD_DEVICE
 		mov	cl,COLOR_MONITOR
 		cmp	ch,al
@@ -1192,7 +1192,7 @@ process_set_video_type	proc	near
 		cmp	ch,al
 		je	process_set_video_type_1
 		jmp	process_set_video_type_x
-		
+
 process_set_video_type_1:
 		;
 		;	Overwrite detect value
@@ -1249,7 +1249,7 @@ process_kb_buffer	proc	near
 
 		;
 		;	/KB=0 switch found. Disable extended keyboard buffer.
-		;							     
+		;
 		mov	[config_buffer].c_kcb.k_ext_buffer_size,0
 		and	[config_buffer].c_kcb.k_enabled_kb_features, not EXT_BUF_ENABLE
 		jmp	process_kb_buffer_x
@@ -1369,7 +1369,7 @@ process_video_use_bw	endp
 ;==============================================================================
 process_video_set_delay	proc	near
 
-		mov	al,[vdo_set_delay_select]	
+		mov	al,[vdo_set_delay_select]
 		mov	[timer_delay],al
 		ret
 
@@ -1398,7 +1398,7 @@ check_DOS_version	proc	near
 check_DOS_version_1:				;Incorrect DOS version
 		stc
 		jmp	check_DOS_version_x
-		
+
 check_DOS_version_2:
 		clc				;Version OK.
 
@@ -1425,7 +1425,7 @@ make_upper	proc	near
 		cmp	al, 'z'
 		ja	make_upper_x
 		sub	al, 20h
-make_upper_x:	
+make_upper_x:
 		ret
 make_upper	endp
 
@@ -1451,7 +1451,7 @@ skip_blank_1:
 		cmp	al, TAB
 		je	skip_blank_2
 		jmp	skip_blank_ok
-		
+
 skip_blank_2:
 		inc	di
 		loop	skip_blank_1
@@ -1462,7 +1462,7 @@ skip_blank_err:
 skip_blank_ok:
 		clc
 		ret
-skip_blank	endp		
+skip_blank	endp
 
 ;==============================================================================
 ;
@@ -1477,7 +1477,7 @@ skip_blank	endp
 get_numeric	proc	near
 		push	bx
 		push	dx
-		
+
 		jcxz	get_numeric_err
 
 		call	skip_blank
@@ -1497,14 +1497,14 @@ get_numeric_1:
 		xchg	ax,dx
 		mov	bl,10
 		mul	bl
-		
+
 		add	dx,ax
 		jo	get_numeric_err		;jump if overflow
 
 		inc	bh			;count digit
 		inc	di			;next character
 		loop	get_numeric_1
-		
+
 get_numeric_2:	;
 		;	Check amount of digits
 		;
@@ -1517,7 +1517,7 @@ get_numeric_2:	;
 
 get_numeric_err:
 		stc
-		
+
 get_numeric_x:
 		pop	dx
 		pop	bx
@@ -1544,7 +1544,7 @@ scan_cmd_parm	proc	near
 		mov	dl,al			;Save for compare count
 
 		mov	es,cs:psp_segment	;Setup cmd line
-		mov	bx,CMD_PARM_LENGTH		
+		mov	bx,CMD_PARM_LENGTH
 		xor	cx,cx
 		mov	cl,es:[bx]
 		jcxz	scan_cmd_parm_err
@@ -1561,7 +1561,7 @@ scan_cmd_parm_2:
 		call	make_upper		;Convert target to upper case
 		cmp	al,ah
 		je	scan_cmd_parm_4		;if it's equal then compare
-						;next character					
+						;next character
 scan_cmd_parm_3:
 		inc	di
 		loop	scan_cmd_parm_2
@@ -1602,14 +1602,14 @@ scan_cmd_parm_6:
 		pop	dx			;discard old di
 		pop	dx			;discard old si
 		jmp	scan_cmd_parm_ok
-		
+
 scan_cmd_parm_7:
 		pop	ax
 		pop	cx
 		pop	dx
 		pop	di
 		pop	si
-		jmp	scan_cmd_parm_3	
+		jmp	scan_cmd_parm_3
 
 scan_cmd_parm_err:
 		stc
@@ -1623,7 +1623,7 @@ scan_cmd_parm	endp
 
 ;==============================================================================
 ;
-;	Get Environment size 
+;	Get Environment size
 ;	Return  env_size   = Environment size
 ;
 ;==============================================================================
@@ -1641,7 +1641,7 @@ get_env_size	proc	near
 		mov	es,env_segment		;set environment address
 		mov	cx,0ffffh		;give max segment size
 		xor	di,di
-		mov	al,NUL		
+		mov	al,NUL
 		cld
 
 get_env_size_1:	;
@@ -1651,7 +1651,7 @@ get_env_size_1:	;
 		scasb				;might be on odd address
 		jne	get_env_size_1
 		mov	env_size,di		;save size of environment
-		
+
 		pop	ds
 		pop	es
 		ret
@@ -1677,7 +1677,7 @@ copy_env_1:
 		je	copy_env_2
 		cmp	al,';'
 		je	copy_env_2
-		
+
 		call	make_upper
 		mov	ds:[si],al
 		inc	si
@@ -1710,8 +1710,8 @@ copy_env	endp
 ;==============================================================================
 compare_env	proc	near
 		jcxz	compare_env_4		;different !
-		
-compare_env_1:	;	
+
+compare_env_1:	;
 		mov	al,ds:[si]		;read source
 		inc	si
 		call	make_upper
@@ -1723,7 +1723,7 @@ compare_env_1:	;
 		jne	compare_env_4		;strings different
 		loop	compare_env_1		;continue
 
-compare_env_2:	;	
+compare_env_2:	;
 		mov	al,es:[di]		;read environment
 		inc	di
 		call	make_upper
@@ -1732,17 +1732,17 @@ compare_env_2:	;
 		cmp	al,'='
 		jne	compare_env_2		;continue
 
-compare_env_3:	;	
+compare_env_3:	;
 		;	Cut BLANK & TAB
 		;
 		mov	al,es:[di]
 		inc 	di
 		cmp	al,TAB
 		je	compare_env_3
-				
+
 		cmp	al,BLANK
 		je	compare_env_3
-		
+
 		;
 		;	Return ES:DI and no carry
 		;
@@ -1750,14 +1750,14 @@ compare_env_3:	;
 		clc
 		ret
 
-compare_env_4:	;	
+compare_env_4:	;
 		;	Compare error
 		;
 		stc
 		ret
 compare_env	endp
 
-			
+
 ;==============================================================================
 ;
 ;	Get TSM Environment path
@@ -1778,7 +1778,7 @@ get_env_path_1:
 		mov	bx,0			;start scan
 
 get_env_path_2:
-		mov	al,NUL		
+		mov	al,NUL
 		mov	di,bx
 		mov	cx,env_size
 		sub	cx,di
@@ -1788,7 +1788,7 @@ get_env_path_2:
 
 		lea	si,cfg_env_name
 		mov	cx,CFG_ENV_NAME_LEN
-		call	compare_env		
+		call	compare_env
 		jc	get_env_path_2		;continue if not find env.
 
 get_env_path_3:
@@ -1805,7 +1805,7 @@ get_env_path_x:
 		pop	es
 		ret
 
-get_env_path	endp		
+get_env_path	endp
 
 
 ;==============================================================================
@@ -1832,12 +1832,12 @@ get_TSM_path	proc	near
 		or	di,di
 		jz	get_TSM_path_1
 
-		add	di,2			
+		add	di,2
 		mov	si,di			;save start addr.
 		mov	cx,0ffffh
-		mov	al,NUL		
+		mov	al,NUL
 		cld
-		repne	scasb	
+		repne	scasb
 
 get_TSM_path_1:	;
 		;	Scan '\' backward
@@ -1860,10 +1860,10 @@ get_TSM_path_1:	;
 		assume	es:code
 		lea	di,TSM_path_name
 		repnz	movsb
-		
+
 		clc
 		jmp	get_TSM_path_x
-		
+
 get_TSM_path_2:
 		stc
 get_TSM_path_x:
@@ -1871,7 +1871,7 @@ get_TSM_path_x:
 		pop	es
 		ret
 
-get_TSM_path	endp		
+get_TSM_path	endp
 
 ;==============================================================================
 ;
@@ -1890,7 +1890,7 @@ read_config	proc	near
 
 		int	DOS
 		jc	read_config_x
-		
+
 		mov	bx,ax			;file handle
 		mov	dx,di
 		mov	ah,READ_FILE		;read by cx count
@@ -1903,7 +1903,7 @@ read_config	proc	near
 read_config_x:
 		ret
 
-read_config	endp		
+read_config	endp
 
 ;==============================================================================
 ;
@@ -1980,7 +1980,7 @@ decode_config_1:
 
 		lea	dx,wait_cfg_msg
 		call	display_msg
-		
+
 		mov	ah, KB_READ		;wait until a key is struck.
 		int	KB_IO
 
@@ -2000,10 +2000,10 @@ decode_config_2:;
 		;
 		;	2. Try reading at TSM Environment path
 		;
-		call	get_env_path	
+		call	get_env_path
 		jc	decode_config_2a
 
-		;	
+		;
 		;	Add file name to path
 		;
 		cld
@@ -2032,7 +2032,7 @@ decode_config_2a:;
 		mov	cfg_path_name_len,cx
 		rep	movsb
 
-		;	
+		;
 		;	Add file name to path
 		;
 		lea	di,cfg_path_name
@@ -2101,7 +2101,7 @@ decode_cmd	proc	near
 		;
 		lea	si,deactivate_parm
 		call	scan_cmd_parm
-		jc	decode_cmd_1		
+		jc	decode_cmd_1
 		or	[sys_cmd_switch],DEACT_TSM_CMD
 
 decode_cmd_1:	;
@@ -2117,7 +2117,7 @@ decode_cmd_1:	;
 		or	[kb_cmd_switch],KB_LAYOUT_CMD
 		mov	kb_layout_select,al
 		jmp	decode_cmd_2
-		
+
 decode_cmd_1a:	;	mark keyboard error message
 		mov	al,KB_LAYOUT_ERR
 		call	mark_error
@@ -2176,13 +2176,13 @@ decode_cmd_4:	;
 		cmp	ax,HANDLE_3
 		je	decode_cmd_4a		;OK
 		jmp	decode_cmd_4b		;numeric value error
-		
+
 decode_cmd_4a:	;
 		or	[vdo_cmd_switch],VDO_HANDLE_CMD
 		mov	vdo_handle_select,al
 		jmp	decode_cmd_5
 
-decode_cmd_4b:	;	
+decode_cmd_4b:	;
 		;	mark video handle error message
 		;
 		mov	al,VDO_HANDLE_ERR
@@ -2203,7 +2203,7 @@ decode_cmd_5:	;
 		;
 		cmp	ax,THAI_VIDEO
 		ja	decode_cmd_5a		;numeric value error
-		
+
 		or	[vdo_cmd_switch],VDO_MODE_CMD
 		mov	vdo_mode_select,al
 		jmp	decode_cmd_6
@@ -2227,7 +2227,7 @@ decode_cmd_6:	;
 		;
 		cmp	ax,THAI_FONT
 		ja	decode_cmd_6a		;numeric value error
-		
+
 		or	[vdo_cmd_switch],VDO_FONT_CMD
 		mov	vdo_font_select,al
 		jmp	decode_cmd_7
@@ -2251,7 +2251,7 @@ decode_cmd_7:	;
 		;
 		cmp	ax,ON
 		ja	decode_cmd_7a	       	;numeric value error
-		
+
 		or	[sys_cmd_switch],VDO_PRT_SYNC_CMD
 		mov	vdo_prt_sync_select,al
 		jmp	decode_cmd_8
@@ -2286,7 +2286,7 @@ decode_cmd_9:	;
 		;
 		cmp	ax,ON
 		ja	decode_cmd_9a		;numeric value error
-		
+
 		or	[vdo_cmd_switch],VDO_CHECK_BLANK_CMD
 		mov	vdo_check_blank_select,al
 		jmp	decode_cmd_10
@@ -2310,12 +2310,12 @@ decode_cmd_10:	;
 		;
 		cmp	ax,3
 		ja	decode_cmd_10a		;numeric value error
-		
+
 		or	[vdo_cmd_switch],VDO_CHK_BLK_CNT_CMD
 		mov	vdo_chk_blk_cnt_select,al
 		jmp	decode_cmd_11
 
-decode_cmd_10a:	;	
+decode_cmd_10a:	;
 		; 	mark video check blank count error message
 		;
 		mov	al,VDO_CHK_BLK_CNT_ERR
@@ -2348,7 +2348,7 @@ decode_cmd_12:	;
 		jz	decode_cmd_12a		;numeric value error
 		cmp	ax,TOTAL_DEVICE
 		ja	decode_cmd_12a		;numeric value error
-		
+
 		or	[vdo_cmd_switch],VDO_TYPE_CMD
 		mov	vdo_type_select,al
 		jmp	decode_cmd_13
@@ -2365,7 +2365,7 @@ decode_cmd_13:	;
 		lea	si,vdo_normal_parm
 		call	scan_cmd_parm
 		jc	decode_cmd_14		;parameter not found
-		
+
 		mov	al,HANDLE_0
 		mov	bl,NORMAL_VIDEO
 		mov	bh,ENGLISH_FONT
@@ -2377,7 +2377,7 @@ decode_cmd_14:	;
 		lea	si,vdo_thai_parm
 		call	scan_cmd_parm
 		jc	decode_cmd_15		;parameter not found
-		
+
 		mov	al,HANDLE_0
 		mov	bl,NORMAL_VIDEO
 		mov	bh,THAI_FONT
@@ -2389,7 +2389,7 @@ decode_cmd_15:	;
 		lea	si,vdo_refresh_parm
 		call	scan_cmd_parm
 		jc	decode_cmd_16		;parameter not found
-		
+
 		mov	al,HANDLE_0
 		mov	bl,THAI_VIDEO
 		mov	bh,THAI_FONT
@@ -2401,7 +2401,7 @@ decode_cmd_16:	;
 		lea	si,vdo_comm_parm
 		call	scan_cmd_parm
 		jc	decode_cmd_18		;parameter not found
-		
+
 		or	[kb_cmd_switch],KB_INT9_CHECK_CMD
 		mov	kb_int9_check_select,ON
 
@@ -2425,7 +2425,7 @@ decode_cmd_18:	;
 		;
 		lea	si,ignore_cfg_parm
 		call	scan_cmd_parm
-		jc	decode_cmd_19		
+		jc	decode_cmd_19
 		or	[sys_cmd_switch],IGNORE_CFG_CMD
 
 decode_cmd_19:	;
@@ -2433,7 +2433,7 @@ decode_cmd_19:	;
 		;
 		lea	si,wait_cfg_parm
 		call	scan_cmd_parm
-		jc	decode_cmd_20		
+		jc	decode_cmd_20
 		or	[sys_cmd_switch],WAIT_CFG_CMD
 
 decode_cmd_20:	;
@@ -2444,7 +2444,7 @@ decode_cmd_20:	;
 		jc	decode_cmd_21		;parameter not found
 
 		or	[kb_cmd_switch],KB_ZERO_SCAN_CODE_CMD
-		
+
 decode_cmd_21:	;
 		;	Check enable correct crt offset command
 		;
@@ -2453,7 +2453,7 @@ decode_cmd_21:	;
 		jc	decode_cmd_22		;parameter not found
 
 		or	[vdo_cmd_switch],VDO_CORRECT_CRT
-		
+
 decode_cmd_22:	;
 		;	Check set printer check blank mode command
 		;
@@ -2469,7 +2469,7 @@ decode_cmd_22:	;
 		;
 		cmp	ax,ON
 		ja	decode_cmd_22a		;numeric value error
-		
+
 		or	[prt_cmd_switch],PRT_CHECK_BLANK_CMD
 		mov	prt_check_blank_select,al
 		jmp	decode_cmd_23
@@ -2512,7 +2512,7 @@ decode_cmd_25:	;
 		;
 		cmp	ax,8
 		ja	decode_cmd_26		;numeric value error skip
-		
+
 		or	[vdo_cmd_switch],VDO_SET_DELAY
 		mov	vdo_set_delay_select,al
 		jmp	decode_cmd_26
@@ -2577,7 +2577,7 @@ process_option_4:
 		jz	process_option_5
 		mov	al,vdo_handle_select
 		mov	config_buffer.c_scb.s_start_handle,al
-		
+
 ;*supoat after tsm v.1.10B allow /C to read tsm.cfg
 		cmp	al,HANDLE_0
 		je	process_option_5
@@ -2716,7 +2716,7 @@ set_control_block	proc	near
 		or	cl,CONVERT_ATB
 		or	ch,SPECHAR_ADJUST
 		mov	config_buffer.c_vcb0.vcb_mode_option,cx
-		
+
 		mov	byte ptr config_buffer.c_vcb0.vcb_video_mode,THAI_VIDEO
 		mov	byte ptr config_buffer.c_vcb0.vcb_font_mode,THAI_FONT
 		mov	byte ptr config_buffer.c_vcb0.vcb_thai_attr,21h
@@ -2788,7 +2788,7 @@ process_special_option_1:
 		lea	dx,help_msg
 		call	display_msg
 		jmp	terminate_process
-		
+
 process_special_option_2:
 
 		test	[vdo_cmd_switch],VDO_TYPE_CMD
@@ -2814,14 +2814,14 @@ process_special_option	endp
 ;-------------------- I N I T I A L I Z E  ------------------------------
 ;
 ;	INSTALL TSM.
-;	OR IF TSM WAS INSTALL PREVIOUSLY, THEN 
-;		- DEINSTALL IF THE DEACTIVATION SWITCH WAS SPECIFIED THROUGH 
+;	OR IF TSM WAS INSTALL PREVIOUSLY, THEN
+;		- DEINSTALL IF THE DEACTIVATION SWITCH WAS SPECIFIED THROUGH
 ;		  THE COMMAND TAIL.
 ;		- Make a switch to desired thai KB layout if specified in
 ;		  command tail.
 ;------------------------------------------------------------------------
 initialize	proc	near
-		
+
 		mov	ax,ds
 		mov	cs:psp_segment,ax
 		mov	es,ax
@@ -2846,17 +2846,17 @@ initialize	proc	near
 		int	DOS
 
 		call	check_DOS_version
-		jnc	init_1			
+		jnc	init_1
 
 		lea	dx,DOS_ver_msg
 		call	display_msg
 		jmp	terminate_process	;Exit if DOS verison error
 
 init_1:		;
-		;	Check TSM installed state	
+		;	Check TSM installed state
 		;
 		call	check_TSM_install	;Check if TSM installed yet
-		jc	init_2			
+		jc	init_2
 		jmp	init_new_entry		;Not install,then go install
 
 init_2:		;
@@ -2951,14 +2951,3 @@ initialize	endp
 last_code_addr	label	byte			;use to find file size
 code		ends
 		end	initialize
-
-
-
-
-
-
-
-
-
-
-

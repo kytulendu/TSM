@@ -25,7 +25,7 @@ GET_VECTOR              equ            35h            ; Get interrupt vector
 OPEN_FILE               equ            3Dh            ; Open file handle
 CLOSE_FILE              equ            3Eh            ; Close file handle
 READ_FILE               equ            3Fh            ; Read file handle
-MOVE_FILE_PTR           equ            42h            ; Move file pointer       
+MOVE_FILE_PTR           equ            42h            ; Move file pointer
 MEM_ALLOC               equ            48h            ; Allocated memory
 MEM_DEALLOC             equ            49h            ; Free allocated memory
 MEM_MODIFY              equ            4Ah            ; Modify allocated memory
@@ -36,4 +36,3 @@ TERMINATE               equ            4Ch            ; Terminate process
 READ_ONLY               equ            00100000b      ; read only, deny write mode
 BEGIN_FILE              equ            0              ; move file pointer from beginning of file
 END_FILE                equ            2              ; move file pointer from end of file
-

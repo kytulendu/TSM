@@ -11,7 +11,7 @@ Title	V-T25RF.ASM --- Video Thai 25 line refresh support routine
 ;	Start date	: Jan 15, 1988
 ;	Last update	:
 ;
-;				
+;
 ;	Tools		: MASM Version 4.0
 ;			: LINK Version 3.51
 ;
@@ -67,7 +67,7 @@ extrn	cursor_bias		:WORD
 extrn	vc3_buffer_seg		:WORD
 extrn	vc_3rd			:WORD
 
-extrn	row_update_table	:BYTE	
+extrn	row_update_table	:BYTE
 extrn	message_status		:BYTE
 extrn	mode_option_1		:BYTE
 extrn	mode_option_2		:BYTE
@@ -136,7 +136,7 @@ thai25_support	proc	near
 		push	cx
 		push	dx
 		push	bp
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
@@ -187,7 +187,7 @@ refresh_cursor_t25	proc	near
 		call	mark_cursor_clear
 
 refresh_cursor_t25_1:
-		call	write_cursor_t25		
+		call	write_cursor_t25
 
 		xor	bx,bx
 		mov	bl,old_cursor_row
@@ -209,7 +209,7 @@ page
 ;
 ;	CLEAN SCREEN
 ;
-;	This procedure will make screen temperary no cursor & status 
+;	This procedure will make screen temperary no cursor & status
 ;
 ;==============================================================================
 clean_screen_t25	proc	near
@@ -229,7 +229,7 @@ clean_screen_t25	endp
 
 ;==============================================================================
 ;
-;	SHOW CURSOR 
+;	SHOW CURSOR
 ;
 ;	Recall cursor after cursor has been hide
 ;
@@ -240,7 +240,7 @@ show_cursor_t25	endp
 
 ;==============================================================================
 ;
-;	HIDE CURSOR 
+;	HIDE CURSOR
 ;
 ;	Temperary hide cursor on screen for rapid update screen
 ;
@@ -264,7 +264,7 @@ hide_cursor_t25	endp
 
 ;==============================================================================
 ;
-;	HIDE STATUS 
+;	HIDE STATUS
 ;
 ;	Temperary hide status on screen for rapid update screen
 ;
@@ -352,14 +352,14 @@ hide_status_t25	endp
 ;
 ;==============================================================================
 exam_msg_t25	proc	near
-		
+
 		push	bx
 		lodsb
 		xor	cx,cx
 		mov	cl,al
 		mov	es,video_seg
 
-		mov	bx,PAGE_SIZE		;Point to middle 
+		mov	bx,PAGE_SIZE		;Point to middle
 		cmp	cs:video_type,TGAP_DEVICE
 		je	exam_msg_t25_1
 		cmp	cs:video_type,IRC_DEVICE
@@ -378,7 +378,7 @@ exam_msg_t25_1:
 		cmp	al,es:[di+bx]
 		jne	exam_msg_t25_x
 		add	di,2
-		loop	exam_msg_t25_1		
+		loop	exam_msg_t25_1
 
 		clc
 		pop	bx
@@ -400,7 +400,7 @@ exam_msg_t25	endp
 ;
 ;==============================================================================
 recall_vc_t25	proc	near
-		
+
 		call	get_vc_offset
 		lodsb
 		xor	cx,cx
@@ -448,7 +448,7 @@ show_msg_t25_1:
 		pop	dx
 		pop	cx
 		pop	ax
-		loop	show_msg_t25_1		
+		loop	show_msg_t25_1
 
 		ret
 show_msg_t25	endp
@@ -483,8 +483,8 @@ show_thaik_t25	proc	near
 		;	Check for necessary to clear status
 		;
 		cmp	previous_thai_mode,FALSE	;Thai off ?
-		je	show_thaik_t25_1		
-		
+		je	show_thaik_t25_1
+
 		;
 		;	Now has been status on screen
 		;
@@ -535,7 +535,7 @@ refresh_status_t25	proc	near
 		assume	ds:bios_data
 		mov	al,kb_flag
 		mov	cs:current_kb_flag,al
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
@@ -586,7 +586,7 @@ subttl		set_cursor_type_t25
 page
 ;==============================================================================
 ;
-;	SET CURSOR TYPE 
+;	SET CURSOR TYPE
 ;
 ;	This procedure send cursor set value to TGA card ,which make cursor type
 ;	on screen change.
@@ -773,7 +773,7 @@ page
 ;
 ;	PREPARE SCROLL
 ;
-;	This procedure check input of scrolling in refresh mode and current 
+;	This procedure check input of scrolling in refresh mode and current
 ;	status of refresh mode
 ;
 ;==============================================================================
@@ -782,7 +782,7 @@ prepare_scroll_t25	proc	near
 		assume	ds:bios_data
 		;
 		;	Condition OK then set up screen
-		;	
+		;
 		call	clean_screen_t25
 		ret
 
@@ -790,4 +790,3 @@ prepare_scroll_t25	endp
 
 code		ends
 end
-

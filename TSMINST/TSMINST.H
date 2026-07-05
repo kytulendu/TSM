@@ -180,4 +180,3 @@ extern int     CheckMonitor( void );
 extern int     CheckTSM( void );
 extern void    SetModeTSM( int mode );
 extern void    SetFontTSM( int font );
-

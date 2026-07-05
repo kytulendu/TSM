@@ -4,7 +4,7 @@ Title	Video English Font 8x16
 ;
 ;	Program 	: V-FE8X16.ASM
 ;	Module		: Vido English 8x16 Font
-;	Purpose 	: 
+;	Purpose 	:
 ;
 ;	Written by	: Supoat Satirapiputkun
 ;	Start date	: OCTOBER 31,1989
@@ -4382,5 +4382,4 @@ font8x16_eng	label	byte
 	db	00000000b	; ........ 15
 fontseg	ends
 ;
-end		
-
+end

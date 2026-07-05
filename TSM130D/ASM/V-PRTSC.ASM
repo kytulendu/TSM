@@ -20,7 +20,7 @@ Title	V-PRTSC.ASM --- Video Print Screen
 ;
 ;==============================================================================
 
-include	tsm.inc	
+include	tsm.inc
 ifdef debug
 include	v-prtsc.pub
 endif
@@ -354,7 +354,7 @@ page
 read_status_flag	proc	near
 
 		push	ds
-		
+
 		mov	ax,bios_data
 		mov	ds,ax
 		assume	ds:bios_data
@@ -399,7 +399,7 @@ subttl		<----	Hard Copy - TEXT MODE  ---->
 page
 ;==============================================================================
 ;
-;	HARD COPY - TEXT MODE 
+;	HARD COPY - TEXT MODE
 ;
 ;	This procedure dump screen of thai text mode to printer
 ;

@@ -1,5 +1,5 @@
 page	60,132
-Title	V-VIDEO.ASM --- Video Control BIOS 
+Title	V-VIDEO.ASM --- Video Control BIOS
 ;============================================================================
 ;
 ;
@@ -20,7 +20,7 @@ Title	V-VIDEO.ASM --- Video Control BIOS
 ;
 ;============================================================================
 
-include	tsm.inc	
+include	tsm.inc
 ifdef debug
 include	v-video.pub
 endif
@@ -69,7 +69,7 @@ public	write_bottom
 public	read_screen
 
 public	set_crt_mode
-public	deactivate_video		
+public	deactivate_video
 public	video_io
 public	video_done
 public	video_ret
@@ -223,62 +223,62 @@ extrn	mode_flag		:BYTE
 code		segment public para 'code'
 		assume	cs:code,ds:code
 
-set_mode:		jmp	cs:[set_mode_ptr]				
-char_load:		jmp	cs:[char_load_ptr]		
-alt_select:		jmp	cs:[alt_select_ptr]		
-turnoff_cursor:		jmp	cs:[turnoff_cursor_ptr]		
-turnoff_screen:		jmp	cs:[turnoff_screen_ptr]		
-turnon_screen:		jmp	cs:[turnon_screen_ptr]		
-get_real_cursor_posn:	jmp	cs:[get_real_cursor_posn_ptr]	
-set_real_cursor_Posn:	jmp	cs:[set_real_cursor_posn_ptr]	
-set_cursor_posn:	jmp	cs:[set_cursor_posn_ptr]	
-set_cursor_type:	jmp	cs:[set_cursor_type_ptr]	
-set_crt_start:		jmp	cs:[set_crt_start_ptr]		
-select_video_parms:	jmp	cs:[select_video_parms_ptr]	
-select_font:		jmp	cs:[select_font_ptr]		
-change_font:		jmp	cs:[change_font_ptr]		
-change_video:		jmp	cs:[change_video_ptr]		
-change_page:		jmp	cs:[change_page_ptr]		
-check_text_mode:	jmp	cs:[check_text_mode_ptr]	
+set_mode:		jmp	cs:[set_mode_ptr]
+char_load:		jmp	cs:[char_load_ptr]
+alt_select:		jmp	cs:[alt_select_ptr]
+turnoff_cursor:		jmp	cs:[turnoff_cursor_ptr]
+turnoff_screen:		jmp	cs:[turnoff_screen_ptr]
+turnon_screen:		jmp	cs:[turnon_screen_ptr]
+get_real_cursor_posn:	jmp	cs:[get_real_cursor_posn_ptr]
+set_real_cursor_Posn:	jmp	cs:[set_real_cursor_posn_ptr]
+set_cursor_posn:	jmp	cs:[set_cursor_posn_ptr]
+set_cursor_type:	jmp	cs:[set_cursor_type_ptr]
+set_crt_start:		jmp	cs:[set_crt_start_ptr]
+select_video_parms:	jmp	cs:[select_video_parms_ptr]
+select_font:		jmp	cs:[select_font_ptr]
+change_font:		jmp	cs:[change_font_ptr]
+change_video:		jmp	cs:[change_video_ptr]
+change_page:		jmp	cs:[change_page_ptr]
+check_text_mode:	jmp	cs:[check_text_mode_ptr]
 init_norm_screen:	jmp	cs:[init_norm_screen_ptr]
 init_thai_screen:	jmp	cs:[init_thai_screen_ptr]
 correct_crt_start:	jmp	cs:[correct_crt_start_ptr]
 change_screen:		jmp	cs:[change_screen_ptr]
 
 convert_attr:		jmp	cs:[convert_attr_ptr]
-update_attr:		jmp	cs:[update_attr_ptr]	
+update_attr:		jmp	cs:[update_attr_ptr]
 recall_cursor_rf:	jmp	cs:[recall_cursor_rf_ptr]
 recall_cursor_t25:	jmp	cs:[recall_cursor_t25_ptr]
 write_cursor_rf:	jmp	cs:[write_cursor_rf_ptr]
 write_cursor_t25:	jmp	cs:[write_cursor_t25_ptr]
-write_thai:		jmp	cs:[write_thai_ptr]	
-write_blank:		jmp	cs:[write_blank_ptr]	
-write_vowel:		jmp	cs:[write_vowel_ptr]	
+write_thai:		jmp	cs:[write_thai_ptr]
+write_blank:		jmp	cs:[write_blank_ptr]
+write_vowel:		jmp	cs:[write_vowel_ptr]
 write_middle:		jmp	cs:[write_middle_ptr]
 write_bottom:		jmp	cs:[write_bottom_ptr]
-read_screen:		jmp	cs:[read_screen_ptr]	
+read_screen:		jmp	cs:[read_screen_ptr]
 
 video_entry_table_ptr	dw	video_entry_table
 video_entry_table	label	word
-set_mode_ptr		dw	00h		
-char_load_ptr		dw	00h		
-alt_select_ptr		dw	00h		
-turnoff_cursor_ptr  	dw	00h		
-turnoff_screen_ptr  	dw	00h		
-turnon_screen_ptr   	dw	00h		
-get_real_cursor_posn_ptr 	dw	00h		
-set_real_cursor_posn_ptr 	dw	00h		
-set_cursor_posn_ptr 	dw	00h		
-set_cursor_type_ptr 	dw	00h		
-set_crt_start_ptr   	dw	00h		
+set_mode_ptr		dw	00h
+char_load_ptr		dw	00h
+alt_select_ptr		dw	00h
+turnoff_cursor_ptr  	dw	00h
+turnoff_screen_ptr  	dw	00h
+turnon_screen_ptr   	dw	00h
+get_real_cursor_posn_ptr 	dw	00h
+set_real_cursor_posn_ptr 	dw	00h
+set_cursor_posn_ptr 	dw	00h
+set_cursor_type_ptr 	dw	00h
+set_crt_start_ptr   	dw	00h
 select_video_parms_ptr	dw	00h
 select_font_ptr		dw	00h
 change_font_ptr		dw	00h
 change_video_ptr	dw	00h
 change_page_ptr		dw	00h
-check_text_mode_ptr 	dw	00h		
-init_norm_screen_ptr	dw	00h		
-init_thai_screen_ptr	dw	00h		
+check_text_mode_ptr 	dw	00h
+init_norm_screen_ptr	dw	00h
+init_thai_screen_ptr	dw	00h
 correct_crt_start_ptr	dw	00h
 change_screen_ptr	dw	00h
 video_entry_len		dw	($-offset video_entry_table)/2
@@ -306,7 +306,7 @@ page
 ;
 ;	THAI VIDEO INTERRUPT
 ;
-;	This interrupt service routine handles interrupt video (10h) 
+;	This interrupt service routine handles interrupt video (10h)
 ;	requests from application programs. Types of interrupt functions
 ;	serviced are listed below :-
 ;
@@ -378,14 +378,14 @@ normal_vector		label	word
 			dw	char_load	;11 Char load
 			dw	alt_select	;12 Alternate select
 			dw	video_ret	;13 Write string
-			dw	video_ret	;14 Reserve	
-			dw	video_ret	;15 Reserve	
-			dw	video_ret	;16 Reserve	
-			dw	video_ret	;17 Reserve	
-			dw	video_ret	;18 Reserve	
-			dw	video_ret	;19 Reserve	
+			dw	video_ret	;14 Reserve
+			dw	video_ret	;15 Reserve
+			dw	video_ret	;16 Reserve
+			dw	video_ret	;17 Reserve
+			dw	video_ret	;18 Reserve
+			dw	video_ret	;19 Reserve
 			dw	video_ret	;1A Read/Write display code
-			dw	video_ret	;1B Return func. & info.	
+			dw	video_ret	;1B Return func. & info.
 			dw	video_ret	;1C Save video state
 VIDEO_END	=	($ - offset normal_vector)/2 -1
 
@@ -398,8 +398,8 @@ extended_vector		label	word
 			dw	move_screen	;81 MOVE DATA IN/OUT SCREEN
 			dw	read_sequence	;82 READ SEQUENCE
 			dw	check_group2	;83 CHECK GROUP THAI CHAR 2.
-			dw	video_ret	;84 Reserve	
-			dw	video_ret	;85 Reserve	
+			dw	video_ret	;84 Reserve
+			dw	video_ret	;85 Reserve
 			dw	scroll_left_t25	;86 Scroll left
 			dw	scroll_right_t25;87 Scroll right
 			dw	video_ret	;88 Reserve
@@ -411,8 +411,8 @@ extended_vector_rf	label	word
 			dw	move_screen_rf	;81 MOVE DATA IN/OUT SCREEN
 			dw	video_ret	;82 READ SEQUENCE
 			dw	video_ret	;83 CHECK GROUP THAI CHAR 2.
-			dw	video_ret	;84 Reserve	
-			dw	video_ret	;85 Reserve	
+			dw	video_ret	;84 Reserve
+			dw	video_ret	;85 Reserve
 			dw	video_ret	;86 Scroll left
 			dw	video_ret	;87 Scroll right
 			dw	video_ret	;88 Reserve
@@ -455,7 +455,7 @@ save_tbl_end		dw	$-offset save_tbl
 alpha_font_tbl		label	byte
 alpha_font_size		db	10h		;byte per char
 			db	00h		;block to load
-			dw	100h		;count to store 
+			dw	100h		;count to store
 			dw	00h		;char offset
 alpha_font_ptr		dd	00h		;font address
 			db	19h		;row
@@ -480,7 +480,7 @@ save_font9x16		dd	00h
 
 font_load_table		label	dword
 active_font8x14		dd	00h	 	;BH = 2,6
-active_font8x8		dd	00h		;BH = 3 
+active_font8x8		dd	00h		;BH = 3
 active_font8x8_ext	dd	00h		;BH = 4
 active_font9x14		dd	00h		;BH = 5
 active_font8x16		dd	00h	 	;BH = 6
@@ -557,7 +557,7 @@ video_io_2:	;
 		mov	ax,[bp].p_ax	       	;recall ax
 		call	word ptr cs:[si]	;go.
 
-video_done:	;	
+video_done:	;
 		;	exit to caller
 		;
 		mov	sp,bp
@@ -577,7 +577,7 @@ video_io_ext:	;
 		;
 		cmp	ah,0a0h			;check emualtion function
 		jae	video_io_ext_2
-		
+
 		sub	ah,80h
 		cmp	ah,VIDEO_EXT_END	;Check for excess function no.
 		ja	video_ret		;goto old int 10h
@@ -615,7 +615,7 @@ video_ret:	;
 		push	es
 		push	bx
 		les	bx,dword ptr cs:[save_alt_tbl_ptr]
-		les	bx,dword ptr es:[bx]	
+		les	bx,dword ptr es:[bx]
 		mov	word ptr cs:[video_parms_ptr],bx
 		mov	word ptr cs:[video_parms_ptr]+2,es
 		pop	bx
@@ -654,7 +654,7 @@ set_crt_mode	proc	near
 		mov	al,2			;select 400 scan line
 		int	VIDEO_INT
 		pop	ax
-		
+
 		call	dds_bios
 		assume	ds:bios_data
 		mov	bx,equip_flag
@@ -666,11 +666,11 @@ set_crt_mode	proc	near
 		;
 		;	Set Monochrome mode
 		;
-		or	bx,MONO_CRT		
+		or	bx,MONO_CRT
 		jmp	set_crt_mode_2
 
 set_crt_mode_1:
-		or	bx,COLOR_CRT		
+		or	bx,COLOR_CRT
 
 set_crt_mode_2:
 		mov	equip_flag,bx
@@ -693,7 +693,7 @@ page
 ;
 ;============================================================================
 deactivate_video	proc	near
-		
+
 		mov	cs:[mode_flag],1	;indicate mode changed
 						;for TOS
 		call	init_norm_screen
@@ -729,7 +729,7 @@ deactivate_video	proc	near
 		mov	word ptr [int08_ptr],bx
 		mov	word ptr [int08_ptr]+2,es
 		sti
-				
+
 		;
 		;	Recall interrupt 10h
 		;
@@ -738,7 +738,7 @@ deactivate_video	proc	near
 		les	bx,dword ptr cs:[save_int10]
 		mov	word ptr [int10_ptr],bx
 		mov	word ptr [int10_ptr]+2,es
-				
+
 		;
 		;	Recall current CRT mode
 		;
@@ -749,7 +749,7 @@ deactivate_video	proc	near
 		mov	ah,00h			;set video mode
 		mov	al,[save_crt_mode]
 		call	set_crt_mode
-		ret		
+		ret
 
 deactivate_video	endp
 
@@ -764,7 +764,7 @@ page
 ;
 ;============================================================================
 no_cursor	proc	near
-		
+
 		push	ax
 		mov	al,cs:video_handle
 		cmp	al,HANDLE_1
@@ -819,7 +819,7 @@ activate_handle	proc	near
 		mov	al,THAI_MODE_8+80h	;set not clear bit
 		push	ax
 		jmp	activate_handle_0b
-		
+
 activate_handle_0a:
 		;
 		;	Patch code for tgaxface mode
@@ -849,7 +849,7 @@ activate_handle_0b:
 		push	ax			;save
 
 activate_handle_0x:
-		mov	init_thai_flag,NORMAL_VIDEO	;clear flag	
+		mov	init_thai_flag,NORMAL_VIDEO	;clear flag
 		cmp	activate_flag,ON	;Change handle request ?
 		jne	activate_handle_1	;no
 
@@ -858,7 +858,7 @@ activate_handle_0x:
 		and	al,7fh			;cut high bit
 		cmp	al,select_mode		;mode is correct ?
 		jne	activate_handle_1	;no
-		mov	init_thai_flag,THAI_VIDEO;set flag	
+		mov	init_thai_flag,THAI_VIDEO;set flag
 		jmp	activate_handle_2
 
 activate_handle_1:
@@ -879,7 +879,7 @@ activate_handle_1:
 		and	al,7fh			;cut high bit
 		cmp	al,select_mode		;mode is same as prevoius ?
 		jne	activate_handle_1x	;no
-		mov	init_thai_flag,THAI_VIDEO;set flag	
+		mov	init_thai_flag,THAI_VIDEO;set flag
 		jmp	activate_handle_2
 
 activate_handle_1x:
@@ -900,7 +900,7 @@ activate_handle_2:
 		jne	activate_handle_3
 
 		mov	ax,select_option
-		test	al,UNSAVE_VCB	
+		test	al,UNSAVE_VCB
 		jnz	activate_handle_3
 
 		;
@@ -915,8 +915,8 @@ activate_handle_3:
 		;
 		;	Load selected VCB
 		;
-		mov	si,select_vcb		
-		mov	di,offset system_vcb	
+		mov	si,select_vcb
+		mov	di,offset system_vcb
 		mov	cx,VCB_LEN
 		rep	movsb
 
@@ -942,7 +942,7 @@ activate_handle_4a:
 		shl	bx,1
 		mov	bx,video_table[bx]
 		mov	[video_vector],bx
-		
+
 		mov	[video_vector_ext],offset extended_vector_rf
 		cmp	video_handle,HANDLE_1	;is it refresh mode ?
 		jbe	activate_handle_4b
@@ -954,7 +954,7 @@ activate_handle_4b:
 		;
 		mov	dh,font_mode
 		call	select_font
-   
+
 		;
 		;	Select video parms
 		;
@@ -964,7 +964,7 @@ activate_handle_4b:
 		;
 		;	Cut UNSAVE VCB bit
 		;
-		and	mode_option,NOT UNSAVE_VCB		
+		and	mode_option,NOT UNSAVE_VCB
 
 		cmp	video_handle,HANDLE_1	;is it refresh mode ?
 		jbe	activate_handle_5
@@ -973,14 +973,14 @@ activate_handle_4b:
 		;	Make mask byte for non-refresh mode
 		;
 		mov	al,0			;disable position adjust
-		mov	mask_spe_byte,al		
-		mov	mask_atb_byte,al		
-		mov	mask_dbc_byte,al		
+		mov	mask_spe_byte,al
+		mov	mask_atb_byte,al
+		mov	mask_dbc_byte,al
 
 		mov	al,0			;disable sec. position adjust
 		call	control_sec_pos_adj	;but still allow A0 expand
 
-		mov	bl,0			;Mask special char 
+		mov	bl,0			;Mask special char
 		mov	dh,0			;Set check blank mode
 		mov	dl,0			;Set check blank count
 		call	control_pos_adj_parm	;Set to printer
@@ -1009,7 +1009,7 @@ activate_handle_5:
 
 		mov	al,video_mode		;Thai or english
 		mov	init_thai_flag,al
-		
+
 		mov	al,1			;enable position adjust
 		call	control_pos_adj		;allow A0 expand mode
 
@@ -1019,7 +1019,7 @@ activate_handle_5:
 		mov	al,1			;enable sec_pos_adj of prt
 		call	control_sec_pos_adj	;enable check blank & char
 
-		mov	bl,mask_spe		;Mask special char 
+		mov	bl,mask_spe		;Mask special char
 		mov	dh,check_blank		;Set check blank mode
 		mov	dl,chk_blk_cnt		;Set check blank count
 		call	control_pos_adj_parm	;Set to printer
@@ -1047,7 +1047,7 @@ activate_handle_7:
 		mov	bl,handle_map_table[bx]
 		cmp	bl,-1			;not change mode
 		je	activate_handle_x
-		
+
 		pop	ax
 		pop	bp
 		pop	ds
@@ -1075,7 +1075,7 @@ page
 ;	On entey  :-
 ;		DS:SI = pointer to download font table
 ;			structure of download font table is
-;			offset 	size	item	
+;			offset 	size	item
 ;			0000   	DWORD	Font 25 pointer
 ;			0004   	WORD	Font 25 count
 ;			0006   	DWORD	Extend font 25 pointer
@@ -1092,17 +1092,17 @@ load_font25	proc	near
 
 load_font25_ok:
 		cld
-		les	bx,dword ptr ds:[si]	;font pointer 
+		les	bx,dword ptr ds:[si]	;font pointer
 		mov	cx,word  ptr ds:[si+4]	;font count
 		jcxz	load_font25_2
 
 		push	ds
 		push	si
-		
+
 		mov	ax,es
 		mov	ds,ax
 		mov	si,bx
-		
+
 		mov	ax,SEG font25_thai_buf1
 		mov	es,ax
 		mov	bx,0
@@ -1137,7 +1137,7 @@ load_font25_2:	;
 		mov	ax,es
 		mov	ds,ax
 		mov	si,bx
-		
+
 		mov	ax,SEG font25_thai_buf1
 		mov	es,ax
 
@@ -1160,7 +1160,7 @@ load_font25_4:
 load_font25_x:
 		pop	es
 		pop	ds
-		ret		
+		ret
 
 move_font	proc	near
 		push	cx
@@ -1179,9 +1179,9 @@ page
 ;
 ;	Load Font 8
 ;
-;	Down load external to system font 8 buffer 
+;	Down load external to system font 8 buffer
 ;	On entey  :-
-;		DS:SI = pointer to download font table 
+;		DS:SI = pointer to download font table
 ;
 ;============================================================================
 load_font8	proc	near
@@ -1194,7 +1194,7 @@ load_font8	proc	near
 		jmp	load_font8_x
 
 load_font8_ok:
-		xor	ah,ah 
+		xor	ah,ah
 		mov	al,byte ptr ds:[si]		;font hight
 		mov	bh,al
 		mov	cx,word ptr ds:[si+5]		;font count
@@ -1223,7 +1223,7 @@ load_font8_1:
 load_font8_x:
 		pop	es
 		pop	ds
-		ret		
+		ret
 
 load_font8	endp
 
@@ -1447,8 +1447,7 @@ compute_status_addr	endp
 ;
 ;sc_ok:		jmp	video_ret	;go to old interrupt
 ;scroll_up	endp
-		
+
 code		ends
 ;
-end	
-
+end

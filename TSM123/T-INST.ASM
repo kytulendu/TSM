@@ -22,7 +22,7 @@ extrn  tsm_already_inst     :NEAR
 extrn  continue_msg	    :NEAR
 extrn  invalid_parm	    :NEAR
 
-BiosData  segment  at  40h     
+BiosData  segment  at  40h
 BiosData	 ends
 
 Codesg  segment  para  public  'code'
@@ -49,14 +49,14 @@ cmd_line  db 79h dup(0)
 
 ;****************************************************************************
 ; Restore all interrupt vectors changed by TSM and free memory.
-; Input 
+; Input
 ;   None
-; Return 
-;   none	     
+; Return
+;   none
 ;****************************************************************************
 
 ExitDriver  proc  near
-    push  ax	
+    push  ax
     push  bx
     push  ds
     push  es
@@ -71,12 +71,12 @@ ExitDriver  proc  near
 
     mov   ax, word ptr ds:[pOldKbIntVector]
 
-    cli                                
+    cli
     mov   word ptr es:[bx], ax
     mov   ax, word ptr ds:pOldKbIntVector[2]
     mov   word ptr es:[bx + 2], ax
     sti
-    
+
     mov   bx, KB_IO * 4
     mov   ax, word ptr ds:[pOldKbIOVector]
 
@@ -84,7 +84,7 @@ ExitDriver  proc  near
     mov   word ptr es:[bx], ax
     mov   ax, word ptr ds:pOldKbIOVector[2]
     mov   word ptr es:[bx + 2], ax
-    sti                                
+    sti
 
     mov   bx, MULTIPLEXER_INT * 4
     mov   ax, word ptr ds:[_pOldMuxIntVector]
@@ -93,7 +93,7 @@ ExitDriver  proc  near
     mov   word ptr es:[bx], ax
     mov   ax, word ptr ds:_pOldMuxIntVector[2]
     mov   word ptr es:[bx + 2], ax
-    sti                                
+    sti
 
     pop   es
     pop   ds
@@ -112,7 +112,7 @@ ccLoadPrg  proc
           call  GetPtrEnvPath
           call  GetCommandLine
           call  StartDriver
-          
+
 ;* Not use   mov   ax, cs:[ENVIRONMENT_SEG]
 ;*********   mov   cs:[par_blk], ax
 
@@ -129,7 +129,7 @@ ccLoadPrg  proc
           shr   bx, cl
           int   DOS
 
-LoadNextPath:          
+LoadNextPath:
           mov   al, 0
           mov   dx, offset prg_name
           mov   bx, offset par_blk
@@ -209,10 +209,10 @@ StartDriver  proc  near
     call  ccGetVectorInt
     mov   word ptr [pOldKbIntVector],bx
     mov   word ptr [pOldKbIntVector]+2,es
-		
+
 ; Install interrupt 9 vector
-    
-    cli  
+
+    cli
     mov   al,KB_INT
     lea   dx,keyboard_interrupt
     call  ccSetVectorInt
@@ -223,7 +223,7 @@ StartDriver  proc  near
     call  ccGetVectorInt
     mov   word ptr [pOldKbIOVector],bx
     mov   word ptr [pOldKbIOVector]+2,es
-		
+
 ; Install interrupt 16 vector
 
     cli
@@ -290,13 +290,13 @@ ccMakeUpper  proc  near
     ja    ExitccMakeUpper
     sub   al, 20h
 
-ExitccMakeUpper:	
+ExitccMakeUpper:
     ret
 ccMakeUpper  endp
 
 ;****************************************************************************
 ; Scan Command Line Parameters :- Check input paramters on cmd-line
-; Input 
+; Input
 ;   DS:SI Pointer to sacned string with string length at the first byte
 ; Return
 ;   ES:DI Pointer to command parameter
@@ -310,10 +310,10 @@ ccScanCmdParm  proc  near
     cld
     lodsb                              ; Get string length
     mov   dl, al                       ; Save for compare count
-    
+
     push  cs
     pop   es                           ; Setup cmd line
-    mov   bx,CMD_PARM_LENGTH		
+    mov   bx,CMD_PARM_LENGTH
     xor   cx,cx
     mov   cl,es:[bx]
     jcxz  ScanCmdParmOk
@@ -338,7 +338,7 @@ ScanCmdParm_2:
     call  ccMakeUpper                  ; Convert target to upper case
     cmp   al,ah
     je    ScanCmdParm_4                ; if it's equal then compare
-                                       ; next character					
+                                       ; next character
 ScanCmdParm_3:
     inc   di
     loop  ScanCmdParm_2
@@ -394,14 +394,14 @@ ScanCmdParm_8:
     pop   dx                           ; discard si
 
     jmp   ScanCmdParmOk
-		
+
 ScanCmdParm_7:
     pop   ax
     pop   cx
     pop   dx
     pop   di
     pop   si
-    jmp   ScanCmdParm_3	
+    jmp   ScanCmdParm_3
 
 ScanCmdParmErr:
     mov  ax, FAIL
@@ -416,7 +416,7 @@ ExitccScanCmdParm:
 ccScanCmdParm  endp
 
 DispStart  proc near
-                 
+
     mov  ah, 6
     mov  al, 0
     mov  bh, 07h
@@ -433,7 +433,7 @@ DispStart  proc near
     mov  dx, offset start_msg
     int  DOS
 
-    ret 
+    ret
 DispStart  endp
 
 ;****************************************************************************
@@ -442,7 +442,7 @@ DispStart  endp
 ;   AL   0    not display message.
 ;        1    display message.
 ; Return
-;   AL   0    TSM not installed.  
+;   AL   0    TSM not installed.
 ;   AL   1    TSM previous version already installed.
 ;   AL   2    TSM already installed.
 ;****************************************************************************
@@ -479,7 +479,7 @@ free_prog  proc  near
     xor   ax, ax
     mov   ds, ax
     mov   bx, MULTIPLEXER_INT*4
-    mov   es, word ptr ds:[bx][2]  
+    mov   es, word ptr ds:[bx][2]
     mov   ah, MEM_DEALLOC
     int   DOS
 
@@ -535,7 +535,7 @@ ccLoadExe  endp
 ; Input
 ;   DS:[SI]   pointer to program name
 ; Return
-;   none       
+;   none
 ;****************************************************************************
 
 GetEnvPath  proc  near
@@ -686,7 +686,7 @@ GetPtrEnvPath  proc  near
          mov   ax, cs:[ENVIRONMENT_SEG]
          mov   es, ax
          xor   di, di
-         
+
 GetPtrEnvPath_1:
          cmp   byte ptr es:[di], 0
          jne   IncPtr
@@ -711,7 +711,7 @@ GetPtrEnvPath_1:
          jne   IncPtr
          inc   di
 
-         cmp   byte ptr es:[di], '='  
+         cmp   byte ptr es:[di], '='
          je    FoundPATH
 IncPtr:
          inc   di
@@ -819,7 +819,7 @@ exit_prog:
     mov   ah, TERMINATE
     mov   al, 0
     int   DOS
-             
+
 
 continue:
     call  ccLoadExe
@@ -827,4 +827,3 @@ continue:
 
 Codesg	ends
     	end
-

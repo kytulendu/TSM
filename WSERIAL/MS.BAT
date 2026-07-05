@@ -8,5 +8,3 @@ masm shield4;
 link shield4;
 exe2bin shield4 shield4.com
 del shield4.exe
-
-

@@ -1,5 +1,5 @@
 PAGE	55,132
-TITLE	TERMTH - dBASE III IBM PC Terminal OS (TOS) Interface 
+TITLE	TERMTH - dBASE III IBM PC Terminal OS (TOS) Interface
 SUBTTL	TERMTH - Main Code
 ;
 ;=======================================================================;
@@ -7,50 +7,50 @@ SUBTTL	TERMTH - Main Code
 ;	$Log:	termpc.asm,v $
 ; Revision 2.12  85/11/15  08:32:17  jsg
 ; 	dev	skip unnecessary border color changes
-; 
+;
 ; Revision 2.11  85/10/24  14:58:05  jsg
 ; 	3169	change conout() to skip scroll check on output of bell char
-; 
+;
 ; Revision 2.10  85/10/07  22:19:20  jebl
 ; 	????   Fix  erabox() so that first row and last row can be equal.
-; 
+;
 ; Revision 2.9  85/10/04  09:42:54  paulca
 ; Remove definitions and variables already
 ; existing in TERMEURO.ASM
-; 
+;
 ; Revision 2.8  85/08/20  17:07:43  jsg
 ; 	dev	HIC  chg seg DATA to seg DGROUP
-; 
+;
 ; Revision 2.7  85/08/15  23:14:47  jebl
 ; 	PTR 2193  Fix B/W cursor shape.
-; 
+;
 ; Revision 2.6  85/08/12  22:48:47  jebl
 ; ;	dev	See NOTE 1 below.
-; 
+;
 ;
 ; Revision 2.5  85/07/07  23:48:27  jebl
 ; 	dev	Finally, curon value is fetched in xcinit and used to
 ; 		restore cursor after it is turned off.
-; 
+;
 ; Revision 2.4  85/07/07  22:52:03  jebl
 ; 	dev	Change "curon" back to block because B/W and color have
 ; 		different code. curon = 607 for color; = 0c0b for B/W
 ; 		and it may be different for Herc. EGA, etc.
-; 
+;
 ; Revision 2.3  85/07/07  22:21:00  jebl
 ; 	dev	Change cursor from block to underline (curon = 607h)
-; 
+;
 ; Revision 2.2  85/06/13  09:35:38  nelson
 ; 	dev	took out LSTOUT LISTER PRTCOL PRTROW and transfer them to iout.c
-; 
+;
 ; Revision 2.1  85/06/12  21:59:02  jsg
 ; 	dev	fix erabox() to erase box
 ; 		add scursor(), region(), setscrl(), swcolor(),
 ; 		schilit(), numlock()
-; 
+;
 ; Revision 2.0  85/06/03  22:21:51  dbase
 ; 		Initial version under RCS
-; 
+;
 ; NOTE 1: Changes made by mdt on 85/08/05  12:00:00
 ;
 ;		Seperated code and data into different segments.
@@ -115,7 +115,7 @@ KBDIO	equ	16H		; IBM Keyboard Input interrupt
 STDCLR	 equ	0001H		; Default standard attribute  ***
 ENHCLR	 equ	0201H		; Default enhanced attribute  ***
 GLBCLR	 equ	0000H		; Default global attribute    ***
-CLRINTEN equ	0100H		; High intensity	      ***		
+CLRINTEN equ	0100H		; High intensity	      ***
 
 CUROFF	 equ	0F00H		; Cursor off
 LOWR	 equ	184FH		; Lower right address;
@@ -138,7 +138,7 @@ LOWR	 equ	184FH		; Lower right address;
 
 	DSEG
 
-curon	 dw	0		; Cursor on mode 
+curon	 dw	0		; Cursor on mode
 color	 dw	STDCLR		; Current attribute
 colorstd dw	STDCLR		; Standard attribute
 colorenh dw	ENHCLR		; Enhanced attribute
@@ -238,18 +238,18 @@ HANDLE_3		=	3	;3 - Thai 25 lines mode
 ;
 ;==============================================================================
 
-SEQ_G01			=	00001111b	; 1. ¡..Î       
-SEQ_G02			=	SEQ_G01		; 2. ® ¯ °      
+SEQ_G01			=	00001111b	; 1. ¡..Î
+SEQ_G02			=	SEQ_G01		; 2. ® ¯ °
 SEQ_G03			=	00000000b	; 3. à á ã â ä Ó Ð Ï
 SEQ_G04			=	00000000b	; 4. ENGLISH Ä Æ
-SEQ_G05			=	10000111b	; 5. Ø          
-SEQ_G06			=	10000100b	; 6. Ù          
-SEQ_G07			=	10000000b	; 7. Ú ç        
-SEQ_G08			=	10000101b	; 8. Ô          
-SEQ_G09			=	10000100b	; 9. Ñ Õ Ö ×    
-SEQ_G10			=	01000000b	;10. è é ê ë    
-SEQ_G11			=	00100000b	;11. í          
-SEQ_G12			=	00010000b	;12. ì          
+SEQ_G05			=	10000111b	; 5. Ø
+SEQ_G06			=	10000100b	; 6. Ù
+SEQ_G07			=	10000000b	; 7. Ú ç
+SEQ_G08			=	10000101b	; 8. Ô
+SEQ_G09			=	10000100b	; 9. Ñ Õ Ö ×
+SEQ_G10			=	01000000b	;10. è é ê ë
+SEQ_G11			=	00100000b	;11. í
+SEQ_G12			=	00010000b	;12. ì
 
 CHAR_T01		=	10000000b
 CHAR_T02		=	01000000b
@@ -281,7 +281,7 @@ boffset_table	label	byte
 	db	SEQ_G04		;0F SI
 	db	SEQ_G04		;10 DLE
 	db	SEQ_G04		;11 DC1
-	db	SEQ_G04		;12 DC2 
+	db	SEQ_G04		;12 DC2
 	db	SEQ_G04		;13 DC3
 	db	SEQ_G04		;14 DC4
 	db	SEQ_G04		;15 NAK
@@ -556,8 +556,8 @@ ccombine	proc	near
 	mov	al,es:[si]		;Get char no.1
 	inc	si
 	xlat
-	
-	cmp	al,SEQ_G01		
+
+	cmp	al,SEQ_G01
 	je	cc_1			;Go to next check
 	jmp	cc_x			;   else exit
 
@@ -574,7 +574,7 @@ cc_1:	;
 	and	ah,al
 	jnz	cc_2			;Combine OK, save it
 	jmp	cc_x			;Invalid sequence
-		
+
 cc_2:	;
 	;	Sequence checking between char no.2 and char no.3
 	;
@@ -663,7 +663,7 @@ cl_1:
 	call	ccombine
 	add	si,ax			;next column offset
 	jmp	cl_4
-	
+
 cl_1a:
 	call	ccombine		;test next address
 	mov	bx,si
@@ -691,7 +691,7 @@ cl_2:	;
 	call	ccombine
 	add	si,ax			;next column offset
 	jmp	cl_4
-	
+
 cl_3:	;
 	;	If above  then BX is next address
 	;
@@ -741,7 +741,7 @@ cl_4:	;
 ud_1:
 	pop	bx
 	Fexit	ISUDV
-	
+
 ;=======================================================================;
 ;									;
 ;	Identification: SETLKS						;
@@ -792,7 +792,7 @@ setlks_x:
 ;==============================================================================
 check_TSM_install	proc	near
 		push	ax
-		mov	ah,_TSM_MUX_NUM			;Call get install 
+		mov	ah,_TSM_MUX_NUM			;Call get install
 		mov	al,_S_GET_INSTALLED_STATE	;state of TSM.
 		mov	bh,_SYS_CHANNEL_NUM
 		int	MULTIPLEXER_INT
@@ -824,7 +824,7 @@ init_video	proc	near
 		call	check_TSM_install
 		jc	inv_1
 		;
-		;	No Thai System Driver. Put error message here 
+		;	No Thai System Driver. Put error message here
 		;
 		ret
 
@@ -835,14 +835,14 @@ inv_1:		;
 		cmp	[crt_mode],7
 		je	inv_2
 		mov	dl,3			;color mode
-		   
-inv_2:	       	mov	ah,_TSM_MUX_NUM  
-		mov	al,_V_VIDEO_HANDLE 
-		mov	bh,_TVM_CHANNEL_NUM 
-		mov	bl,_SET_VIDEO_HANDLE 
-		mov	dh,HANDLE_3		;select handle 
+
+inv_2:	       	mov	ah,_TSM_MUX_NUM
+		mov	al,_V_VIDEO_HANDLE
+		mov	bh,_TVM_CHANNEL_NUM
+		mov	bl,_SET_VIDEO_HANDLE
+		mov	dh,HANDLE_3		;select handle
 		mov	cx,0218h 	     	;Unsave vcb+adjust attr
-		int	MULTIPLEXER_INT 
+		int	MULTIPLEXER_INT
 
 		mov	al,dl
 		mov	ah,0
@@ -878,14 +878,14 @@ init_video	endp
 ;	Now read current break state and strore, then set break off
 
 	mov	ah,33h		;Read break state
-	mov	al,0		
+	mov	al,0
 	int 	MSDOS
 	mov	[brstate],dl	;Save current break state - restore on exit
 	mov	ah,33h
 	mov	al,1		;Set break state
 	mov	dl,0		;off
 	int	MSDOS
- 
+
 	mov	ah,3
 	mov	bh,[active]
 	int	VIDEO
@@ -924,7 +924,7 @@ cinit3:
 cinit4:	;
 	;	Set Thai Video Mode
 	;
-	call	init_video	
+	call	init_video
 
 	xor	ax,ax		; assume B/W
 	cmp	bh,0B8h		; Color?
@@ -992,7 +992,7 @@ IROUT	Endp
 	mov	ah,GET_KBD_STOKE	;Get keystoke status
 	call	tos_entry		;Return AX = 0 if no char waiting
 
-	Fexit	CONTST	
+	Fexit	CONTST
 
 ;=======================================================================;
 ;									;
@@ -1073,7 +1073,7 @@ conin2:
 	xor	ah,ah
 	cmp	al,59			; < F1 key?
 	jc	conin1
-	je	coninf1				
+	je	coninf1
 	cmp	al,69			; > F10 key?
 	jnc	conin2a
 	sub	ax,59			; Return -1 to -9 for function keys
@@ -1364,7 +1364,7 @@ fastms2_x:
 	mov	bh,ah
 
 	mov	ah,FILL_VDO_CHAR	;Fill character
-	mov	al,[bp+TARG3]		;Character 
+	mov	al,[bp+TARG3]		;Character
 	mov	dh,[bp+TARG1]		;ROW
 	mov	dl,[bp+TARG2]		;COL
 	call	tos_entry
@@ -1508,7 +1508,7 @@ erabox_x:
 	mov	bh,ah
 
 	mov	ah,FILL_VDO_CHAR	;Fill character
-	mov	al,' '			;with Blank 
+	mov	al,' '			;with Blank
 	mov	dx,[curpos]
 	mov	cx,80
 	sub	cl,dl			;Compute # of spaced needed
@@ -1613,7 +1613,7 @@ erabox_x:
 	Fentry	SETSCRL
 
 	mov	al,[bp+TARG1]		;TOP line
-	mov	byte Ptr [upleft+1],al		 
+	mov	byte Ptr [upleft+1],al
 	mov	al,[bp+TARG2]		;BOTTOM line
 	mov	byte Ptr [lowright+1],al
 	inc	al
@@ -2120,7 +2120,7 @@ fast1_3:
 	mov	ah,2			; set cursor position in DX
 	mov	bh,0			; page 0
 	int	VIDEO
-	jmp	fast1_2			; loop write 
+	jmp	fast1_2			; loop write
 
 fast1_4:
 	mov	[curpos],dx		;save cursor
@@ -2144,7 +2144,7 @@ fast2_2:;
 	;
 	mov	al,es:[si]		;CHAR TO WRITE
 	inc	si			;SKIP
-	
+
 	push	cx			;save count
 	;
 	;	WRITE CHARACTER
@@ -2182,7 +2182,7 @@ fast2_3:
 	int	VIDEO
 fast2_3a:
 	pop	cx
-	loop	fast2_2			; loop write 
+	loop	fast2_2			; loop write
 
 fast2_4:
 	mov	[curpos],dx		;save cursor
@@ -2194,6 +2194,3 @@ FAST2	Endp
 	ENDTPS
 
 	END
-
-
-

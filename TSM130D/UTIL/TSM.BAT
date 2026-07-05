@@ -1,7 +1,7 @@
 @echo off
 : FILE		tsm.bat
 : FUNCTION      multi-video selecting
-: CREATE	july.31/91 
+: CREATE	july.31/91
 : SYSTEM	Dos 3.xx or Netware 2.xx or later
 : REQUIRE	c: == sys\tsm directory
 :               z: == netwaork drive
@@ -14,7 +14,7 @@
 :        goto chkv
 
 :chkv
-	chkvdo  
+	chkvdo
 
         IF errorlevel 7 goto LCD
         IF errorlevel 6 goto TGAP
@@ -74,4 +74,3 @@ for %%d in (%PATH%) do if exist %%d\tsmt.exe goto chkv
 
 :end
 
-

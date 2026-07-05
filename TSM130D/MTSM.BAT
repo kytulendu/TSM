@@ -4,5 +4,3 @@ nmake %1 %2 /n /f ts.mak >x.bat
 call x
 copy x.bat xtsm.bat
 @echo ===== Finish Make TSM for ThaiSoft =====
-
-

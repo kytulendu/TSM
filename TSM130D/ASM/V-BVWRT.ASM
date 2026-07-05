@@ -11,7 +11,7 @@ Title	V-VWRITE.ASM --- Video Write thai driver for VGA
 ;	Start date	: Nov 16, 1987
 ;	Last update	:
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -38,7 +38,7 @@ extrn	print_screen_table_vga	:BYTE
 extrn	video_disp_table	:BYTE
 extrn	thai_disp_seq_table	:BYTE
 extrn	video_offset_table	:WORD
-extrn	row_update_table	:BYTE	
+extrn	row_update_table	:BYTE
 extrn	pad_blank_table		:BYTE
 extrn	mask_spe_byte		:BYTE
 extrn	mask_atb_byte		:BYTE
@@ -113,17 +113,17 @@ code		segment	para public 'code'
 
 video_write_table_vga	label	word
 		dw	convert_attr_vga
-		dw	update_attr_vga	
+		dw	update_attr_vga
 		dw	recall_cursor_rf_vga
 		dw	recall_cursor_t25_vga
 		dw	write_cursor_rf_vga
 		dw	write_cursor_t25_vga
-		dw	write_thai_vga	
-		dw	write_blank_vga	
-		dw	write_vowel_vga	
-		dw	write_middle_vga		
+		dw	write_thai_vga
+		dw	write_blank_vga
+		dw	write_vowel_vga
+		dw	write_middle_vga
 		dw	write_bottom_vga
-		dw	read_screen_vga	
+		dw	read_screen_vga
 
 TOP_BLOCK_VGA_1		=	0*ROW_SIZE
 TOP_BLOCK_VGA_2		=	1*ROW_SIZE
@@ -137,7 +137,7 @@ page
 ;
 ;	CONVERT DISPLAY ATTRIBUTE
 ;
-;	This procedure change display attribute 
+;	This procedure change display attribute
 ;	On entry  :-
 ;
 ;		AH = Input attribute
@@ -177,7 +177,7 @@ page
 ;	MAKE CURSOR ATTRIBUTE
 ;	input	: AL = current attribute
 ;		  DL = select attribute
-;	Return    AH = output attribute 	
+;	Return    AH = output attribute
 ;
 ;==============================================================================
 make_cursor_attr_vga	proc	near
@@ -186,7 +186,7 @@ make_cursor_attr_vga	proc	near
 		mov	dh,dl
 		and	ah,77h			;Check back ground color
 		and	dh,77h			;
-		cmp	ah,dh			;with select background 
+		cmp	ah,dh			;with select background
 		je	make_cursor_attr_vga_1
 		;
 		;	Use select background attribute
@@ -201,7 +201,7 @@ make_cursor_attr_vga_1:
 		not	ah
 		and	ah,77h
 		ret
-		
+
 make_cursor_attr_vga	endp
 
 
@@ -211,7 +211,7 @@ page
 ;
 ;	MAP CURSOR POSITION
 ;
-;	This procedure map cursor position 
+;	This procedure map cursor position
 ;	On entry  :-
 ;
 ;		CL = Attribute
@@ -236,10 +236,10 @@ map_cursor_vga	proc	near
 
 		mov	bx,MIDDLE_BLOCK_VGA_2
 
-map_cursor_vga_x:		
+map_cursor_vga_x:
 		ret
 
-map_cursor_vga	endp	
+map_cursor_vga	endp
 
 
 subttl		write_cursor_rf_vga
@@ -257,12 +257,12 @@ write_cursor_rf_vga	proc	near
 		push	dx
 		push	cx
 		push	bx
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
 		mov	es,video_seg
-	
+
 		call	map_cursor_vga
 
 write_cursor_rf_vga_1:
@@ -323,7 +323,7 @@ write_cursor_rf_vga_2:
 
 write_cursor_rf_vga_3:
 		;
-		;	Use Block cursor for vowel with attribute middle 
+		;	Use Block cursor for vowel with attribute middle
 		;
 		mov	cl,font_block
 		xor	ch,ch
@@ -357,13 +357,13 @@ subttl		recall_cursor_rf_vga
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
 ;==============================================================================
 recall_cursor_rf_vga	proc	near
-		
+
 		push	ds
 		push	es
 		push	si
@@ -456,11 +456,11 @@ write_cursor_t25_vga_0:
 		or	al,ah			;put attribute
 		mov	es:[di+1],al
 		jmp	write_cursor_t25_vga_x
-		
+
 write_cursor_t25_vga_1:
 		;
 		;	Write Block cursor
-		;		
+		;
 		mov	al,es:[di+1]		;Get attribute
 		mov	old_cursor_attr,al	;Save old attribute
 
@@ -478,7 +478,7 @@ write_cursor_t25_vga_2:
 
 		or	al,ah			;put attribute
 
-		mov	es:[di],al	
+		mov	es:[di],al
 		add	di,ROW_SIZE
 		loop	write_cursor_t25_vga_2
 
@@ -498,13 +498,13 @@ subttl		recall_cursor_t25
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
 ;==============================================================================
 recall_cursor_t25_vga	proc	near
-		
+
 		push	ds
 		push	es
 		push	di
@@ -528,9 +528,9 @@ recall_cursor_t25_vga_0:
 		jnz	recall_cursor_t25_vga_1
 
 		add	di,cursor_dash_position
-		mov	es:[di+1],al	
-		jmp	recall_cursor_t25_vga_x		
-		
+		mov	es:[di+1],al
+		jmp	recall_cursor_t25_vga_x
+
 recall_cursor_t25_vga_1:
 		;
 		;	BLOCK CURSOR
@@ -545,7 +545,7 @@ recall_cursor_t25_vga_2:
 		mov	al,es:[di]		;Get attribute
 		and	al,FONT2_ATTR		;Keep font select bit
 		or	al,ah
-		mov	es:[di],al	
+		mov	es:[di],al
 		add	di,ROW_SIZE
 		loop	recall_cursor_t25_vga_2
 
@@ -637,14 +637,14 @@ write_video_vga	proc	near
 		push	ds
 		push	es
 		push	di
-		
+
 		mov	es,video_seg
 		push	dx			;Save vc2 char
 		call	get_video_offset	;Convert offset in DI
 						;and return in DI
-		
+
 		xor	bh,bh			;Get char control attribute
-		mov	bl,al			
+		mov	bl,al
 		mov	dl,video_disp_table[bx]	;Get display attribute
 		push	ax			;keep attribute
 		call	write_middle_vga    	;Write vc 1 char
@@ -663,7 +663,7 @@ write_video_vga	proc	near
 		mov	ah,ch			;AH =attribute,AL=bottom char
 		call	write_bottom_vga
 		pop	ax
-		
+
 write_video_vga_1:
 		or	ah,ah			;Check top char
 		jz	write_video_vga_x   	;Exit
@@ -698,7 +698,7 @@ check_um	proc	near
 		xor	bx,bx
 		mov	bl,al			;Char 1
 		mov	bl,thai_disp_seq_table[bx]
-		cmp	bl,SEQ_G01		
+		cmp	bl,SEQ_G01
 		jne	check_um_x		;Can't combine
 
 		or	dl,dl
@@ -726,7 +726,7 @@ subttl		write_thai_vga
 page
 ;==============================================================================
 ;
-;	WRITE THAI CHARACTER 
+;	WRITE THAI CHARACTER
 ;
 ;	This procedure write ASCII character and its attribute on screen
 ;	On entry :-
@@ -749,7 +749,7 @@ write_thai_vga	proc	near
 		je	write_um_vga		;Yes,Go write UM
 
 		cmp	byte ptr es:[di+2],0d3h	;Has it a UM after?
-		je	write_um_vga_3		;Yes,Go write UM 
+		je	write_um_vga_3		;Yes,Go write UM
 
 write_nor_vga:	;
 		;	Write as normal char and exit
@@ -790,7 +790,7 @@ write_um_vga_4:
 		je	write_um_vga_5
 		ret
 write_um_vga_5:
-	      	jmp	write_nor_vga	
+		jmp	write_nor_vga
 
 ;	Write Sub UM char:- write current at [DI] and [DI+2]
 ;	Assume [DI] is not UM char
@@ -808,12 +808,12 @@ write_sub_um_vga_1:
 		mov	dx,es:[di]
 		mov	es,vc1_seg		;Get current vc 1 char
 		mov	ax,es:[di]
-		call	check_um       		
+		call	check_um
 		jnc	write_sub_um_vga_2  	;Can combine UM
 ;*
 ;* Supoat correct bug for TSM 1.3 1 July 1991
 ;*		jmp	write_video_vga		;Can't combine UM
-;* 
+;*
 		call	write_video_vga		;Write it normal
 		push	di
 		add	di,2			;Write next column with UA
@@ -892,7 +892,7 @@ write_vowel_vga	proc	near
 		and	ch,FONT1_ATTR		;Select font 1
 		and	dh,FONT1_ATTR		;Select font 1
 
-		xor	bh,bh	
+		xor	bh,bh
 		mov	bl,al			;get top character
 		mov	si,bx			;make base
 		shl	si,1			;word
@@ -917,7 +917,7 @@ write_vowel_vga	endp
 ;==============================================================================
 ;
 ;	WRITE MIDDLE
-;	Input 
+;	Input
 ;		AH = attribute
 ;		AL = character middle
 ;		DL = display attribute
@@ -947,16 +947,16 @@ write_middle_vga	proc	near
 		or	ah,ch			;Make attribute
 		mov	es:[di+TOP_BLOCK_VGA_1],ax	;write to video screen
 		lodsw
-		or	ah,ch			
-		mov	es:[di+TOP_BLOCK_VGA_2],ax	
+		or	ah,ch
+		mov	es:[di+TOP_BLOCK_VGA_2],ax
 		lodsw
-		or	ah,ch			
+		or	ah,ch
 		mov	es:[di+MIDDLE_BLOCK_VGA_1],ax
 		lodsw
-		or	ah,ch			
+		or	ah,ch
 		mov	es:[di+MIDDLE_BLOCK_VGA_2],ax
 		lodsw
-		or	ah,ch			
+		or	ah,ch
 		mov	es:[di+BOTTOM_BLOCK_VGA],ax
 		ret
 
@@ -1007,17 +1007,17 @@ page
 ;==============================================================================
 
 thai_down_char_vga	label	byte
-		;	Ø    Ù	  Ú   
+		;	Ø    Ù	  Ú
 		db	0d8h,0d9h,0dah
 thai_down_char_vga_end	= $-thai_down_char_vga
 
 thai_up_char_vga	label	byte
-		;	Ñ    Ô	  Õ    ×    Ö	 ç    í	   
+		;	Ñ    Ô	  Õ    ×    Ö	 ç    í
 		db	0d1h,0d4h,0d5h,0d6h,0d7h,0e7h,0edh
 thai_up_char_vga_end	= $-thai_up_char_vga
 
 thai_top_char_vga	label	byte
-		;	è    é	  ê    ë    ì	 
+		;	è    é	  ê    ë    ì
 		db	0e8h,0e9h,0eah,0ebh,0ech
 thai_top_char_vga_end	= $-thai_top_char_vga
 
@@ -1045,7 +1045,7 @@ read_screen_vga	proc	near
 		push	dx
 		push	cx
 
-		cld 
+		cld
 		mov	es,video_seg
 		call	get_position_offset	;CONVERT DX TO OFFSET IN DI
 		xor	dx,dx			;Clear vc 2 char
@@ -1064,7 +1064,7 @@ read_screen_vga	proc	near
 		mov	dl,cs:thai_com_char_vga_1[bx]
 		mov	dh,cs:thai_com_char_vga_2[bx]
 		jmp	read_screen_vga_mid
-		
+
 read_screen_vga_1:
 		;	SCAN TOP LINE - Top char
 		;
@@ -1104,7 +1104,7 @@ read_screen_vga_bot:
 		;
 		mov	ax,es:[di+BOTTOM_BLOCK_VGA]	;bottom char
 		cmp	al,0d8h			;start of bottom
-		jb	read_screen_vga_mid 	;not bottom 
+		jb	read_screen_vga_mid 	;not bottom
 		cmp	al,0dah			;end of bottom
 		ja	read_screen_vga_mid 	;not bottom
 		mov	dl,al
@@ -1115,7 +1115,7 @@ read_screen_vga_mid:;
 		;
 		mov	ax,es:[di+MIDDLE_BLOCK_VGA_1];middle char
 		and	ah,FONT2_ATTR		;keep font bot
-		jz	read_screen_vga_mid_1			
+		jz	read_screen_vga_mid_1
 		jmp	read_screen_vga_spc
 
 read_screen_vga_mid_1:
@@ -1123,20 +1123,20 @@ read_screen_vga_mid_1:
 		mov	bl,al
 		mov	al,cs:print_screen_table_vga[bx]
 		cmp	al,PSC_CASE_1		;Case Ò	(0D2h)
-		jne	read_screen_vga_mid_2		
-		jmp	read_screen_vga_mid_case_1		
+		jne	read_screen_vga_mid_2
+		jmp	read_screen_vga_mid_case_1
 
 read_screen_vga_mid_2:
 		cmp	al,PSC_CASE_2		;Case Þ	(0DEh)
-		jne	read_screen_vga_mid_3		
-		jmp	read_screen_vga_mid_case_2		
+		jne	read_screen_vga_mid_3
+		jmp	read_screen_vga_mid_case_2
 
 read_screen_vga_mid_3:
 		jmp	read_screen_vga_x
-		
+
 read_screen_vga_mid_case_1:
 		;
-		;	CASE Ò Ó å	
+		;	CASE Ò Ó å
 		;
 		cmp	byte ptr es:[di+BOTTOM_BLOCK_VGA],94h	;tail
 		jne	read_screen_vga_mid_case_1_1
@@ -1154,20 +1154,20 @@ read_screen_vga_mid_case_1_2:
 		jne	read_screen_vga_mid_case_1_3
 		mov	al,0d3h
 		jmp	read_screen_vga_x
-		
+
 read_screen_vga_mid_case_1_3:
 		cmp	byte ptr es:[di+TOP_BLOCK_VGA_2]-2,087h
 		jne	read_screen_vga_mid_case_1_4
 		mov	al,0d3h
 		jmp	read_screen_vga_x
-		
+
 read_screen_vga_mid_case_1_4:
 		mov	al,0d2h
 		jmp	read_screen_vga_x
 
 read_screen_vga_mid_case_2:
 		;
-		;	CASE Þ â ã ä	
+		;	CASE Þ â ã ä
 		;
 		mov	al,es:[di+TOP_BLOCK_VGA_2]
 		cmp	al,0dbh
@@ -1206,7 +1206,7 @@ read_screen_vga_spc_1:
 		cmp	cs:[si+6],ah
 		jne	read_screen_vga_spc_2
 		mov	al,bl
-		jmp	read_screen_vga_x		
+		jmp	read_screen_vga_x
 
 read_screen_vga_spc_2:
 		add	si,10
@@ -1214,7 +1214,7 @@ read_screen_vga_spc_2:
 		loop	read_screen_vga_spc_1
 
 		mov	al,0efh
-		jmp	read_screen_vga_x		
+		jmp	read_screen_vga_x
 
 read_screen_vga_x:
 		;	EXIT
@@ -1233,5 +1233,3 @@ read_screen_vga	endp
 code		ends
 ;
 end
-
-

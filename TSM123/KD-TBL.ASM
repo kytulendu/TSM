@@ -184,5 +184,5 @@ _bThaiGraphicTable      db  098H, 09DH, 099H
                         db  095H
 
 Codesg  ends
-        end  
-
+        end
+

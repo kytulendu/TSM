@@ -4,4 +4,3 @@ VERSION_NAME	equ	'Version 1.30B  Copyright (c) 1989, 1992 ThaiSoft Co., Ltd.'
 VERSION_ID	equ	132h	  ;TSM version number 1.30B
 
 ;** Also Don't forget to change VERSION_ID in TSM.INC
-

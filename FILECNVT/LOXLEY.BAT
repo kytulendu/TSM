@@ -6,5 +6,3 @@ tdstrip wk1_ly.exe
 tdstrip txt_ly.exe
 tdstrip dbf_ly.exe
 tdstrip wps_ly.exe
-
-

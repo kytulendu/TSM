@@ -261,7 +261,7 @@ requested_master_style		label	byte
 requested_print_style		dw	0
 old_requested_master_style	label	byte
 old_requested_print_style 	dw	0
-				
+
 select_master_style_seq		db	3,_ESC,'!'
 master_style			db	0
 
@@ -369,7 +369,7 @@ disable_paper_end_detect_seq	db	2,_ESC,'8'
 enable_paper_end_detect_seq	db	2,_ESC,'9'
 
 select_old_color_seq		db	3,_ESC,'r'
-start_color			db	0			
+start_color			db	0
 select_color_seq		db	3,_ESC,'r'
 effective_color			db	0		;black color
 
@@ -750,7 +750,7 @@ SO_prep	proc	near
 		call	store_3_lines_ctrl_code
 		mov	[enlarged_mode_for_1_line], TRUE
 		call	adjust_for_new_mode
-		
+
 SO_return:
 		ret
 SO_prep	endp
@@ -814,7 +814,7 @@ DC4_prep	proc	near
 		call	store_3_lines_ctrl_code
 		mov	[enlarged_mode_for_1_line], FALSE
 		call	adjust_for_new_mode
-DC4_return:	
+DC4_return:
 		ret
 DC4_prep	endp
 
@@ -1094,7 +1094,7 @@ select_nlq_prep	proc	near
 	cmp	al, TURN_ON
 	je	sn_nlq_on
 
-sn_nlq_off:	
+sn_nlq_off:
 	and	[effective_print_style], not NLQ_BIT
 	test	[effective_master_style], ITALIC_BIT
 	jz	sn_return1
@@ -1105,7 +1105,7 @@ sn_return1:
 	call	store_ctrl_seq_for_all_3_lines
 	ret
 
-sn_nlq_on:	
+sn_nlq_on:
 	or	[effective_print_style], NLQ_BIT
 	test	[requested_master_style], ITALIC_BIT
 	jz	sn_return1
@@ -1253,7 +1253,7 @@ set_7_72_line_spacing_prep	proc	near
 		mov	[line_spacing_data], al
 		call	compute_and_store_line_spacing
 		mov	bx, offset set_7_72_line_spacing_seq
-		call	store_ctrl_code_seq_for_line_0		
+		call	store_ctrl_code_seq_for_line_0
 		ret
 set_7_72_line_spacing_prep	endp
 
@@ -1725,7 +1725,7 @@ ENDIF
 	call	compute_and_store_line_spacing
 	lea	si, set_n_216_line_spacing_seq
 	call	add_to_xmit_buff
-	
+
 	lea	si, [di].p_paper_len
 	call	set_page_length_prep
 	lea	si, set_page_length_inches_seq
@@ -1979,7 +1979,7 @@ set_perf_skip_prep	proc	near
 		mov	[bottom_margin_space], ax
 		sub	[remaining_page_space], ax
 		sub	[total_page_space], ax
-		
+
 sps_return:	ret
 set_perf_skip_prep	endp
 
@@ -2078,7 +2078,7 @@ sp_check_UL:
 		mov	[master_style], al
 		and	[master_style], not UNDERLINE_BIT
 		mov	bx, offset select_master_style_seq
-		call	store_ctrl_code_seq_for_line_0		
+		call	store_ctrl_code_seq_for_line_0
 		call	store_ctrl_code_seq_for_line_2
 		mov	[master_style], al
 		call	store_ctrl_code_seq_for_line_1
@@ -2178,7 +2178,7 @@ spl_record_page_space2:
 
 		mov	bx, offset set_page_length_inches_seq
 		call	store_ctrl_code_seq_for_line_0
-		
+
 spl_return:
 		ret
 set_page_length_prep	endp
@@ -2240,7 +2240,7 @@ calc_line_dot_space	proc	near
 		pop	ax
 		ret
 calc_line_dot_space	endp
-		
+
 ;===========================================================================
 ;
 ;	set_right_margin_prep					ESC 'Q' n
@@ -2360,7 +2360,7 @@ select_left_margin_prep	endp
 
 		;=========== select_print_direction_prep ====== ESC 'U' n
 		;
-		; Purpose: Setup so printing direction is uni or 
+		; Purpose: Setup so printing direction is uni or
 		;	bi-directional.
 		; INPUT: DS:SI <-- PTR TO BYTE CONTAINING DIRECTION DATA.
 		; OUTPUT: SI <-- INCREMENTED.
@@ -2750,7 +2750,7 @@ dl_try_UNDER:	cmp	[last_print_char_group], UNDER
 		ret
 
 dl_SPC_or_GND:	dec	[curr_print_col]	;discard last stored byte
-						
+
 		mov	al, line_0_flag_array[di + 1]	;fix flag buffers.
 		mov	line_0_flag_array[di], al
 		mov	al, line_1_flag_array[di + 1]
@@ -2772,7 +2772,7 @@ dl_SPC_or_GND:	dec	[curr_print_col]	;discard last stored byte
 		cmp	line_2_buff[di], ' '
 		jne	dl_return
 dl_was_GND:	mov	[last_print_char_group], GND
-		
+
 dl_return:	ret
 delete_last_char_prep	endp
 
@@ -2873,7 +2873,7 @@ cancel_adjustment_for_italic	proc	near
 		mov	[adjustment_delayed], FALSE
 		cmp	[adjusted_line_0_for_italic], TRUE
 		jne	ca_return
-		
+
 		call	prepare_for_adj_tbl_access
 		mov	al, forward_adjust_table[bx]
 		neg	al
@@ -3076,7 +3076,7 @@ make_final_print_mode_prep	proc	near
 		test	bx, PITCH_15_BIT
 		jz	mf_restore_nlq
 		test	ax, PITCH_15_BIT
-		jnz	mf_restore_15_pitch1		
+		jnz	mf_restore_15_pitch1
 mf_restore_master_style:
 		mov	[master_style], al
 		lea	bx, select_master_style_seq
@@ -3115,7 +3115,7 @@ mf_restore_end_mode:
 		jnz	mf_restore_UL
 		test	[effective_print_style], DOUBLE_UNDERSCORE_BIT
 		jz	mf_restore_color
-		
+
 mf_restore_UL:
 		lea	bx, turn_off_underline_seq
 		call	store_ctrl_code_seq_for_line_1
@@ -3146,7 +3146,7 @@ mf_restore_DH_1:
 		lea	bx, select_double_height_seq
 		call	store_ctrl_code_seq_for_line_0
 		call	store_ctrl_code_seq_for_line_1
-mf_ret:		
+mf_ret:
 		mov	bx, [curr_print_col]
 		mov	al, line_1_flag_array[bx]
 		sub	al, [end_cc_cnt]
@@ -3163,7 +3163,7 @@ make_final_print_mode_prep	endp
 		;	indicate by the control code. (Do nothing
 		;	if code is not one of the expected)
 		; INPUT:	AL <-- CONTROL CODE DATA
-		
+
 process_ctrl_code_routine	proc	near
 		mov	cx, CTRL_CODE_TABLE_COUNT
 		mov	di, offset ctrl_code_table
@@ -3356,7 +3356,7 @@ ENDIF
 ; 4 Nov 91 Supoat: check for honeywell control code DC4 DC4 ESC xx
 ;
 IFDEF	HONEYWELL		;;if define honeywell 73 i
-		cmp	al,DC4		       
+		cmp	al,DC4
 		jne	cc_ctrl_next_dc4_x
 		cmp	byte ptr [si],DC4
 		jne	cc_ctrl_next_dc4_x
@@ -3410,7 +3410,4 @@ cc_return2:	mov	di, [curr_print_col]
 		ret
 control_code_process	endp
 code		ends
-		end	
-
-
-
+		end

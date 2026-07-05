@@ -1,2 +1,1 @@
-	link6 @TSMvga.lnk
-
+link6 @TSMvga.lnk

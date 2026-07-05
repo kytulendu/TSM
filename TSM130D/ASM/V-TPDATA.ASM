@@ -321,7 +321,7 @@ print_screen_table_tgap	label	byte
 		db	20h		;0F SI
 		db	20h		;10 DLE
 		db	20h		;11 DC1
-		db	20h		;12 DC2 
+		db	20h		;12 DC2
 		db	20h		;13 DC3
 		db	20h		;14 DC4
 		db	20h		;15 NAK
@@ -876,7 +876,7 @@ tfnt_93 label	byte
 	db	093h,RMF_4
 	db	020h,RMF_4
 	db	020h,RMF_4
-     
+
 tfnt_94 label	byte
 	db	094h,RMF_4
 	db	020h,RMF_4
@@ -1245,7 +1245,4 @@ tfnt_ff label	byte
 
 code		ends
 ;
-end	
-
-
-
+end

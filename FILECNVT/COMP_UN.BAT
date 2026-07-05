@@ -6,5 +6,3 @@ tdstrip wk1_cu.exe
 tdstrip txt_cu.exe
 tdstrip dbf_cu.exe
 tdstrip wps_cu.exe
-
-

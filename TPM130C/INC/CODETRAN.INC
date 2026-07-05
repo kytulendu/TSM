@@ -215,5 +215,3 @@ SIC_TO_SANYO	label	byte
 	    	db	0DEh,0DFh,0E0h,0E1h,0E3h,UNDF,UNDF,UNDF		;E8-EF
 	    	db	090h,091h,092h,093h,094h,095h,096h,097h		;F0-F7
 	    	db	098h,099h,UNDF,UNDF,UNDF,UNDF,UNDF,UNDF    	;F8-FF
-
-

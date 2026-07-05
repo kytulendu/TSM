@@ -11,7 +11,7 @@ Title	V-TRFEX.ASM --- Video Thai Refresh Mode extended function
 ;	Start date	: Nov 21, 1988
 ;	Last update	: Feb 27, 1989
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -222,7 +222,7 @@ set_busy_status	proc	near
 		and	al,1
 		mov	cs:[program_busy],al
 		cmp	al,0			;set not busy ?
-		jne	set_busy_status_x	;yes 
+		jne	set_busy_status_x	;yes
 		mov	cs:[delay_update_count],1	;else also delay update time
 set_busy_status_x:
 		ret
@@ -250,7 +250,7 @@ get_busy_flag_addr	proc	near
 		push	cs
 		pop	ds
 		assume	ds:code
-		
+
 		cmp	al,0		;get timer address ?
 		jne	get_busy_flag_addr_1
 		mov	di,offset refresh_flag
@@ -359,4 +359,3 @@ select_update_mode	endp
 
 code		ends
 		end
-

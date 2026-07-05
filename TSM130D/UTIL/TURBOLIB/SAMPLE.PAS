@@ -45,4 +45,3 @@ while(length(ss) >0) do begin
     writeln(^P, ss, ^Q) end;
 __textmode
 end.
-

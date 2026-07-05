@@ -27,7 +27,7 @@ TITLE   TSM THAI PRINTER DRIVER : BUFFER PROCESS MODULE
 ;
 ;	    1)	ESC '∑' n --- select thai mode where
 ;			n = 0 : Select temporary bypass mode. All data are sent to
-;				printer directly  until reswitch to thai mode 
+;				printer directly  until reswitch to thai mode
 ;				(by resetting (ESC '@') or selecting thai mode
 ;				(ESC '∑' 1, 2 or 3).
 ;			n = 1 : switch to thai mode 1
@@ -45,8 +45,8 @@ TITLE   TSM THAI PRINTER DRIVER : BUFFER PROCESS MODULE
 ;		 	n = 3 : A0-expansion mode 2
 ;				Same as n = 2 except that the # of spaces is
 ;				n + 1 instead.
-;		 		This is the default operating mode, when 
-;				resetting (with ESC '@') or at the start of 
+;		 		This is the default operating mode, when
+;				resetting (with ESC '@') or at the start of
 ;				operation.
 ;		 		The addition of this extra command Is done for
 ;				the benefits of thai dbase and thai basic
@@ -62,12 +62,12 @@ TITLE   TSM THAI PRINTER DRIVER : BUFFER PROCESS MODULE
 ;				It is cancelled also by ESC '!' n command.
 ;
 ;	    3)	ESC 'ø' n	Select table printing mode
-;				Select a special operating mode in which 
+;				Select a special operating mode in which
 ;				graphic chars use in drawing table borders
-;				are extended so gap between them in the 
+;				are extended so gap between them in the
 ;				vertical direction is reduced.
 ;			where
-;			n = 0	Return to normal mode 
+;			n = 0	Return to normal mode
 ;				(cancel table printing mode)
 ;				This is the default mode.
 ;		    	    1	Enter table printing mode in which special
@@ -75,7 +75,7 @@ TITLE   TSM THAI PRINTER DRIVER : BUFFER PROCESS MODULE
 ;				gap between the graphic chars are reduced.
 ;			    2	Enter table printing mode 2, special graphic
 ;				chars are extended upward and downward.
-;	
+;
 ;	Limitations:
 ;		1) 1k byte main buffer (so line switching command must be
 ;			received before buffer is overrun.
@@ -443,7 +443,7 @@ thai_disp_seq_table	label	byte
 		db	SEQ_G04		;0F SI
 		db	SEQ_G04		;10 DLE
 		db	SEQ_G04		;11 DC1
-		db	SEQ_G04		;12 DC2 
+		db	SEQ_G04		;12 DC2
 		db	SEQ_G04		;13 DC3
 		db	SEQ_G04		;14 DC4
 		db	SEQ_G04		;15 NAK
@@ -706,7 +706,7 @@ thai_disp_seq_table	label	byte
 		db	SEQ_G04		;0F SI
 		db	SEQ_G04		;10 DLE
 		db	SEQ_G04		;11 DC1
-		db	SEQ_G04		;12 DC2 
+		db	SEQ_G04		;12 DC2
 		db	SEQ_G04		;13 DC3
 		db	SEQ_G04		;14 DC4
 		db	SEQ_G04		;15 NAK
@@ -827,7 +827,7 @@ thai_disp_seq_table	label	byte
 		db	SEQ_G04		;88 ü
 		db	SEQ_G04		;89 ù
 		db	SEQ_G04		;8A ó
-		db	SEQ_G04		;8B 
+		db	SEQ_G04		;8B
 		db	SEQ_G04		;8C ¸
 		db	SEQ_G04		;8D ˝
 		db	SEQ_G04		;8E ˛
@@ -1297,7 +1297,7 @@ line2	proc	near
 	inc	[vowels_count]		;count # lower or upper vowels seen.
 l2_ret:
 	ret
-line2	endp	
+line2	endp
 
 ;===========================================================================
 ;
@@ -1659,7 +1659,7 @@ ml_mark_loop:
 	jne	ml_return
 	mov	byte ptr [si], TRAILING_SPACE
 	loop	ml_mark_loop
-	
+
 ml_return:
 	ret
 mark_1_line_trailing_spaces	endp
@@ -2010,13 +2010,13 @@ ml_check_master_style:
 ml_check_master_style1:
 	and	byte ptr [si + 2], not UNDERLINE_BIT
 	jmp	ml_update_ptr
-	
+
 ml_check_UL:
 	mov	byte ptr [si + 2], TURN_OFF
 	cmp	dx, 0
 	je	ml_update_ptr
 	mov	byte ptr [si + 2], TURN_ON
-	
+
 ml_update_ptr:				;find length of esc seq then
 					;update si to start of next seq.
 	lea	di, esc_seq_table1
@@ -2050,7 +2050,7 @@ ml_ret:
 	pop	ax
 	ret
 modify_line_1_ctrl_code_buff	endp
-	
+
 ;===========================================================================
 ;
 ;	Print_out
@@ -2467,7 +2467,7 @@ state_ESC_6_1:
 IFDEF	NOT_BAY
 	stc			;put this byte to buffer (beyond 1.20P april)
 ELSE
-	clc			;discard this byte 
+	clc			;discard this byte
 ENDIF
 	ret
 
@@ -2673,4 +2673,3 @@ feed	endp
 
 code		ends
 		end	begin
-

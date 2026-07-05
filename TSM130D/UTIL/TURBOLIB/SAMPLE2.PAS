@@ -13,4 +13,3 @@ begin {main}
        readln;
     end;
 end.
-

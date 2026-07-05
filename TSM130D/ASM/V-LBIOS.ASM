@@ -85,25 +85,25 @@ code		segment public para 'code'
 		assume	cs:code,ds:code
 
 video_entry_table_lcd	label	word
-		dw	set_mode_vga		
-		dw	char_load_vga		
-		dw	alt_select_vga		
-		dw	turnoff_cursor_vga	
-		dw	turnoff_screen_vga	
-		dw	turnon_screen_vga	
-		dw	get_real_cursor_posn_vga	
-		dw	set_real_cursor_posn_vga	
-		dw	set_cursor_posn_vga	
-		dw	set_cursor_type_vga	
-		dw	set_crt_start_vga	
+		dw	set_mode_vga
+		dw	char_load_vga
+		dw	alt_select_vga
+		dw	turnoff_cursor_vga
+		dw	turnoff_screen_vga
+		dw	turnon_screen_vga
+		dw	get_real_cursor_posn_vga
+		dw	set_real_cursor_posn_vga
+		dw	set_cursor_posn_vga
+		dw	set_cursor_type_vga
+		dw	set_crt_start_vga
 		dw	select_video_parms_vga
 		dw	select_font_vga
 		dw	change_font_vga
 		dw	change_video_vga
 		dw	change_page_vga
-		dw	check_text_mode_vga	
-		dw	init_norm_screen_vga	
-		dw	init_thai_screen_vga	
+		dw	check_text_mode_vga
+		dw	init_norm_screen_vga
+		dw	init_thai_screen_vga
 		dw	correct_crt_start_vga
 		dw	change_screen_vga
 
@@ -995,8 +995,8 @@ reset_bios_data proc	near
 		mov	_points,ax
 
 		;
-		;	Set Underline 
-		;		
+		;	Set Underline
+		;
 		dec	al
 		mov	dx,_addr_6845
 		mov	ah,al
@@ -2482,7 +2482,7 @@ init_thai_vga_2b:;
 		mov	al,PNLCTL2	;Panel Control Register 2
 		out	dx,al
 		jmp	short $+2
-		
+
 		inc	dx
 		in	al,dx		;Also read current state
 
@@ -2493,7 +2493,7 @@ init_thai_vga_2b:;
 		mov	al,PNLCTL2	;Panel Control Register 2
 		out	dx,al
 		jmp	short $+2
-		
+
 		inc	dx
 		mov	al,ah
 		out	dx,al		;Set it
@@ -2515,18 +2515,18 @@ init_thai_vga_2b:;
 ;USE_FONT_8X16		=	00010000b	;Select 8 x 16 font text mode
 ;DISABLE_LOAD_PAL	=	00001000b	;Default Palette Loading
 ;MONO_ANALOG_ATTACHED	=	00000100b	;Monochrome attached
-;SUMMING_ENABLE		=	00000010b	;Video Summing Enable	
-;ALL_MODE_ACTIVE	=	00000001b	;ALL video mode active	
-; 
-;if IBM VGA + COLOR MONITOR		ext_info = 11h 
-;if IBM VGA + MONO  MONITOR		ext_info = 17h 
+;SUMMING_ENABLE		=	00000010b	;Video Summing Enable
+;ALL_MODE_ACTIVE	=	00000001b	;ALL video mode active
+;
+;if IBM VGA + COLOR MONITOR		ext_info = 11h
+;if IBM VGA + MONO  MONITOR		ext_info = 17h
 ;if IBM VGA + PC Viewer 480GS		ext_info = 11h = color
 ;if ACER 1100LX + LCD MONITOR		ext_info = 11h = color
-;if ACER 1100LX + COLOR MONITOR		ext_info = 11h 
-;if ACER 1100LX + MONO MONITOR		ext_info = 17h 
-;if ACER VGA 915V + COLOR MONITOR	ext_info = 10h 
-;if ACER VGA 915V + MONO MONITOR	ext_info = 16h 
-;if ACER VGA 8211 + COLOR MONITOR	ext_info = 10h 
+;if ACER 1100LX + COLOR MONITOR		ext_info = 11h
+;if ACER 1100LX + MONO MONITOR		ext_info = 17h
+;if ACER VGA 915V + COLOR MONITOR	ext_info = 10h
+;if ACER VGA 915V + MONO MONITOR	ext_info = 16h
+;if ACER VGA 8211 + COLOR MONITOR	ext_info = 10h
 ;if ACER VGA 8211 + MONO MONITOR	ext_info = 11h = can't detect mono monitor
 ;
 		;
@@ -2563,7 +2563,7 @@ init_thai_vga_3a:
 		call	write_pal_vga_mono
 		mov	cs:conv_attr_flag,ON	;turn on convert attr flag
 		jmp	init_thai_vga_4
-		
+
 init_thai_vga_3b:
 		mov	ax,cs
 		mov	es,ax
@@ -2603,11 +2603,11 @@ init_thai_text_vga	proc	near
 		mov	ax,word ptr es:[bx].vga_crtp_crt_ctrl.vga_cur_start
 		xchg	al,ah
 		and	ah,NOT (20h)	;cut hide cursor bit
-;		
+;
 ; * correct bug when program read cursor size and save it
 ; so we use emulate cursor size
-;		
-		mov	ax,0607h	;standard color cursor size	
+;
+		mov	ax,0607h	;standard color cursor size
 		mov	_cursor_mode,ax
 
 		test	_info,NOT_CLEAR_CRT
@@ -2628,7 +2628,7 @@ page
 ;============================================================================
 ;
 ;	CHAR_LOAD :- Character Generator load
-;	
+;
 row_table	label	byte
 		db	00h
 		db	0Eh
@@ -2641,7 +2641,7 @@ char_load_vga	proc	near
 		push	ds
 		call	dds_abs0
 		assume	ds:abs0
-		
+
 		;
 		;	AL = 0 User Alpha load
 		;
@@ -2905,7 +2905,7 @@ char_load_vga	endp
 ;============================================================================
 ;
 ;	FONT_LOAD :- Load text font to video ram
-;	
+;
 ;	input:	AH = 0 - 4
 ;		AL = 0 - 14  (01x = reset bios data)
 ;		BL = Block to load
@@ -3917,7 +3917,7 @@ set_mode_vga_17:;
 		;
 		;	This patch code area is not in BIOS
 		;	we didn't reset bios data becase this routine
-		;	compute new crt_len which its value is in question		
+		;	compute new crt_len which its value is in question
 		;
 
 		cmp	bx,1000h	;font hight 16 and block 0
@@ -4144,7 +4144,7 @@ set_mode_vga	endp
 
 ;============================================================================
 ;
-;	Set cursor type 
+;	Set cursor type
 ;	Input : CX = cursor type
 ;
 set_ctype_vga	proc	near
@@ -4472,21 +4472,21 @@ select_video_parms_vga	proc	near
 		mov	es,ax
 		assume	ds:code
 
-		;	
+		;
 		;	select Thai parms.
 		;
 		les	bx,[active_video_parms_ptr]
 		cmp	dh,1			;select Thai parms. ?
 		je	select_video_parms_vga_1	;yes
 
-		;	
+		;
 		;	select English parms.
 		;
 ;		les	bx,dword ptr [save_alt_tbl_ptr]
-;		les	bx,dword ptr es:[bx]	
+;		les	bx,dword ptr es:[bx]
 
 		;
-		;	Some VGA Compatible Adapter may not has the same 
+		;	Some VGA Compatible Adapter may not has the same
 		;	CRT paramters as IBM's
 		;
 		mov	bx,offset original_video_parms_vga
@@ -4529,7 +4529,7 @@ select_font_vga	proc	near
 		;
 		mov	word ptr [alpha_font_tbl_ptr],0
 		mov	word ptr [alpha_font_tbl_ptr]+2,0
-	
+
 		mov	ax,word ptr [save_font8x16]
 		mov	word ptr [active_font8x16],ax
 		mov	ax,word ptr [save_font8x16]+2
@@ -4542,7 +4542,7 @@ select_font_vga_1:
 		;
 		mov	word ptr [alpha_font_tbl_ptr],offset alpha_font_tbl
 		mov	word ptr [alpha_font_tbl_ptr]+2,cs
-	
+
 		mov	word ptr [active_font8x16],offset font8x16_thai
 		mov	word ptr [active_font8x16]+2,SEG font8x16_thai
 
@@ -4640,7 +4640,7 @@ change_page_vga	proc	near
 
 		call	dds_abs0
 		assume	ds:abs0
-		
+
 		push	ax		;save page
 		cmp	dh,THAI_VIDEO
 		je	change_page_vga_1
@@ -4650,34 +4650,34 @@ change_page_vga	proc	near
 		;
 		call	init_norm_screen_vga
 		pop	ax
-		mov	_active_page,al			
-		mov	cx,_crt_len			
+		mov	_active_page,al
+		mov	cx,_crt_len
 
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	_crt_start,ax			
-		mov	cx,ax				
-		sar	cx,1				
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	_crt_start,ax
+		mov	cx,ax
+		sar	cx,1
 		call	set_crt_start_vga
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,_cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,_cursor_posn[bx]
 		call	set_real_cursor_posn_vga
 		jmp	change_page_vga_x
 
 change_page_vga_1:
 		call	init_thai_screen_vga
 		pop	ax
-		mov	_active_page,al			
-		mov	cx,_crt_len			
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	_crt_start,ax			
+		mov	_active_page,al
+		mov	cx,_crt_len
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	_crt_start,ax
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,_cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,_cursor_posn[bx]
 		call	set_real_cursor_posn_vga
 
 change_page_vga_x:
@@ -4722,7 +4722,7 @@ init_norm_screen_vga	proc	near
 		call	init_norm_vga
 
 		mov	cx,_crt_start
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_vga
 
 		xor	bh,bh
@@ -4825,7 +4825,7 @@ correct_crt_start_vga	proc	near
 ccr_vga_x:
 		pop	dx
 		pop	ax
-		ret		
+		ret
 
 correct_crt_start_vga	endp
 
@@ -5297,4 +5297,3 @@ page
 
 code	ends
 end
-

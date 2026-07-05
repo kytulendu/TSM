@@ -37,7 +37,7 @@ ALIAS     EQU     16
 
 ; get number of parms passed--returned in AX
 
-GET_PCOUNT MACRO              
+GET_PCOUNT MACRO
          XOR      AX,AX
          PUSH     AX
          CALL     __PARINFO
@@ -47,7 +47,7 @@ GET_PCOUNT MACRO
 
 ; get type of requested parm--returned in AX
 
-GET_PTYPE MACRO   N 
+GET_PTYPE MACRO   N
          MOV      AX,N
          PUSH     AX
          CALL     __PARINFO
@@ -57,7 +57,7 @@ GET_PTYPE MACRO   N
 
 ; get requested parm as string--returns segment and offset in AX:BX
 
-GET_CHAR MACRO    N           
+GET_CHAR MACRO    N
          MOV      AX,N
          PUSH     AX
          CALL     __PARC
@@ -77,7 +77,7 @@ GET_INT  MACRO    N
 
 ; get requested parm as long integer--returned in AX:BX
 
-GET_LONG MACRO    N            
+GET_LONG MACRO    N
          MOV      AX,N
          PUSH     AX
          CALL     __PARNL
@@ -87,7 +87,7 @@ GET_LONG MACRO    N
 
 ; get requested parm as double--returned in AX:BX:CX:DX
 
-GET_DBL  MACRO    N   
+GET_DBL  MACRO    N
          MOV      AX,N
          PUSH     AX
          CALL     __PARND
@@ -96,13 +96,13 @@ GET_DBL  MACRO    N
          MOV      SI,AX
          MOV      AX,ES:[SI]
          MOV      BX,ES:[SI + 2]
-         MOV      CX,ES:[SI + 4]        
-         MOV      DX,ES:[SI + 6]        
+         MOV      CX,ES:[SI + 4]
+         MOV      DX,ES:[SI + 6]
          ENDM
 
 ; get requested parm as date string--returns segment and offset as AX:BX
 
-GET_DATESTR MACRO N           
+GET_DATESTR MACRO N
          MOV      AX,N
          PUSH     AX
          CALL     __PARDS
@@ -122,7 +122,7 @@ GET_LOGICAL MACRO N
 
 ; return char pointer in REG1:REG2
 
-RET_CHAR MACRO    REG1,REG2   
+RET_CHAR MACRO    REG1,REG2
          IRP      X,<REG1,REG2>
          PUSH     X
          ENDM
@@ -133,7 +133,7 @@ RET_CHAR MACRO    REG1,REG2
 
 ; return integer in REG1
 
-RET_INT  MACRO    REG1        
+RET_INT  MACRO    REG1
          PUSH     REG1
          CALL     __RETNI
          ADD      SP,2
@@ -142,7 +142,7 @@ RET_INT  MACRO    REG1
 
 ; return long integer in REG1:REG2
 
-RET_LONG MACRO    REG1,REG2   
+RET_LONG MACRO    REG1,REG2
          IRP      X,<REG1,REG2>
          PUSH     X
          ENDM
@@ -153,7 +153,7 @@ RET_LONG MACRO    REG1,REG2
 
 ; return 8-byte floating-point number in REG1:REG2:REG3:REG4
 
-RET_DBL  MACRO    REG1,REG2,REG3,REG4 
+RET_DBL  MACRO    REG1,REG2,REG3,REG4
          IRP      X,<REG1,REG2,REG3,REG4>
          PUSH     X
          ENDM
@@ -183,5 +183,3 @@ RET_LOGICAL MACRO REG1                ; return 1 or 0 in REG1
          ENDM
 
 ; EOF:  EXTENDA.MAC
-
-

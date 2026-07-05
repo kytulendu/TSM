@@ -15,4 +15,3 @@ TSMOBJ\v-prtsc.obj   +TSMOBJ\v-data.obj   +
 TSMOBJ\tsm-i.obj     +TSMOBJ\sicmain.obj
 SICEXE\tsmtgap.exe
 SICEXE\tsmtgap.map/map;
-

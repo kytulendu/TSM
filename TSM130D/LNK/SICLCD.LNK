@@ -15,4 +15,3 @@ TSMOBJ\tsm-i.obj     +TSMOBJ\sicmain.obj  +
 TSMOBJ\v-ft25e.obj
 SICEXE\tsmlcd.exe
 SICEXE\tsmlcd.map/map;
-

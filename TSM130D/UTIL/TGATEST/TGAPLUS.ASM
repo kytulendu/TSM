@@ -14,7 +14,7 @@ SCRN_OFF	EQU	20h
 ROM_GENERATOR	EQU	0		;xModeReg bit 0
 RAM_FONT	EQU	1
 NINE_WIDE	EQU	0		;xModeReg bit 1
-EIGHT_WIDE	EQU	2	
+EIGHT_WIDE	EQU	2
 FNT_4K		EQU	0		;xModeReg bit 2
 FNT_48K		EQU	4
 xModeReg	EQU	14h
@@ -102,28 +102,28 @@ set_4k_mode	macro
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,xModeReg		;  al = 14h, select Ramfont modes
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,5			; Use RamFont,9 bit wide,48k RamFont
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,ThaiModeReg		;  al = 3Fh, select Thai modes
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,3			; Select Thai , clear P0 status
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,ScoreReg		;  al = 15h, define underscore position
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,27			; Set underscore at 22th scan line
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,StrikeReg		;  al = 16h, define overstrike position
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,22			; Set overstrike at 13th scan line
 	out	dx,al			; port 3B5h, TGA+ indxd data
@@ -136,28 +136,28 @@ set_48k_mode	macro
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,xModeReg		;  al = 14h, select Ramfont modes
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,5			; Use RamFont,9 bit wide,48k RamFont
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,ThaiModeReg		;  al = 3Fh, select Thai modes
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,0			; Select Thai , clear P0 status
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,ScoreReg		;  al = 15h, define underscore position
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,13			; Set underscore at 22th scan line
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,StrikeReg		;  al = 16h, define overstrike position
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,7			; Set overstrike at 13th scan line
 	out	dx,al			; port 3B5h, TGA+ indxd data
@@ -175,28 +175,28 @@ set_Thai_48k_mode	macro
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,xModeReg		;  al = 14h, select Ramfont modes
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,5			; Use RamFont,9 bit wide,48k RamFont
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,ThaiModeReg		;  al = 3Fh, select Thai modes
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,3			; Select Thai , clear P0 status
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,ScoreReg		;  al = 15h, define underscore position
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,27			; Set underscore at 22th scan line
 	out	dx,al			; port 3B5h, TGA+ indxd data
 
 	mov	dx,INDEX_REG		; port 3B4h, TGA+ reg index
 	mov	al,StrikeReg		;  al = 16h, define overstrike position
-	out	dx,al			
+	out	dx,al
 	mov	dx,DATA_REG
 	mov	al,22			; Set overstrike at 13th scan line
 	out	dx,al			; port 3B5h, TGA+ indxd data
@@ -232,7 +232,7 @@ dd22:
 	add	ax,160*DispLine+2*Dispcol
 	mov	di,ax
 
-	or	bl,bl 
+	or	bl,bl
 	jnz	dd11
 
 	endm
@@ -244,7 +244,7 @@ show_Block_Thai_48k	macro	DispLine,Dispcol,offpat,NumLine,Attrb,Character,Round
 	mov	si,offpat
 	mov 	bl,NumLine
 l11:
-	
+
 	mov	cx,Round
 l22:
 	mov	ah,Attrb			;0 = attr , a = table 10th
@@ -275,7 +275,7 @@ l22:
 	add	ax,160*DispLine+2*Dispcol
 	mov	di,ax
 
-	or	bl,bl 
+	or	bl,bl
 	jnz	l11
 	endm
 
@@ -369,10 +369,10 @@ RamFont_ok:
 	mov	dx,3BFh
 	mov	al,3
 	out	dx,al			; port 3BFh
-	
+
 	mov	data_0045,offset text_4k_data
 	call	load_font
-	
+
 	cld
 	mov	ax,MONO_SEG
 	mov	es,ax
@@ -443,7 +443,7 @@ cursor_off
 prog_6845	proc	near
 ;save blanking value
 	push	bx
-	
+
 ;select the appropriate data table
 	or	al,al
 	jnz	test_4k_mode
@@ -523,9 +523,9 @@ test_board	proc	near
 	mov	dx,offset fail_message1 ;no - quit
 	jmp	test_failed
 
-mono_ok:		       	
-	mov	dx,status_port		; record state 
-	in	al,dx			
+mono_ok:
+	mov	dx,status_port		; record state
+	in	al,dx
 	and	al,80h			; save bit 7 for test
 	mov	ah,al
 
@@ -537,11 +537,11 @@ examine:
 	cmp	al,ah
 	jne	hgc  			; if bit 7 changes, then it
 	loop	examine			; is a Hercules Graphics Card
-    
+
 	mov	dx,offset fail_message1
 	jmp	test_failed		; after this long it must be
 					; something else - quit.
-        
+
 hgc:	in	al,dx			; test for GB112
 	and	al,id_mask		; clear all but bits 4 and 5
 
@@ -561,13 +561,13 @@ test_failed:
 
 	ret				; error return
 
-test_board	endp			
+test_board	endp
 
 show_string_Thai_48k	proc	near
 	mov    offsetpat,offset pattern_3
         show_Block_Thai_48k    	0,0,offsetpat,7,8ah,80h,80
 
-	mov    offsetpat,offset pattern_7 
+	mov    offsetpat,offset pattern_7
         show_Block_Thai_48k    	7,0,offsetpat,6,0bh,0bh,80
 
 	mov    offsetpat,offset pattern_6
@@ -654,7 +654,7 @@ read_key	endp
 ;฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿
 ;			       SUBROUTINE
 ;ÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜ
-  
+
 load_font	proc	near
 		push	ds
 		push	di
@@ -692,7 +692,7 @@ db	'      ณ    ณ    ณ        บ    บ    บ        ณ    ณ    ณ        บ    บ    บ  
 db	'      รฤฤฤฤลฤฤฤฤด        วฤฤฤฤืฤฤฤฤถ        ฦออออุออออต        ฬออออฮออออน      '
 db	'      ณ    ณ    ณ        บ    บ    บ        ณ    ณ    ณ        บ    บ    บ      '
 db	'      ภฤฤฤฤมฤฤฤฤู        ำฤฤฤฤะฤฤฤฤฝ        ิออออฯออออพ        ศออออสออออผ      '
-pattern_1	label 	byte     
+pattern_1	label 	byte
 db	'อออออออออออออออออออออออออหออออออออออออออออออออออออออออหอออออออออออออออออออออออออ'
 db	'                         บ  OBJECTED-ORIENTED DESIGN  บ                         '
 db	'                         ศออออออออออออออออออออออออออออผ                         '
@@ -702,7 +702,7 @@ db	'     and maps it into a solution domain that is software .Unlike other metho
 db	'     OOD results in a design that interconnects data objects (data items) and   '
 db	'     processing operations in a way that modularizes information and processing '
 db	'     rather than procssing alone.                                               '
-db	'          The unique nature of object-oriented design lies in its ability to    ' 
+db	'          The unique nature of object-oriented design lies in its ability to    '
 db	'     build upon three important software design concept|abstraction,information '
 db	'     and modularity.All design methods strive for software that exhibits these  '
 db	'     fundamental  characteristics,but only OOD provudes a mechanism that enable '
@@ -716,9 +716,9 @@ pattern_11	label	byte
 db	'  "\/?.,!@#$`~{}[]\|?=-!@#$%^&*()_+!@#$%^&*()_+=-!@#$%^&*()_+=-!@#$%^`~\|'
 db      27h,3ah,3bh,20h
 db	'                < QUICK  BROWN  FOX  JUMPS  OVER  THE  LAZY  DOG >            '
-pattern_4	label 	byte     
+pattern_4	label 	byte
 db	'                  "quick  brown fox  jumps  over  the lazy  dog"              '
-pattern_2	label 	byte     
+pattern_2	label 	byte
 db	'ีออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออธ'
 db	'ณ               ็    ์       ิ  ิ   ่          ่        ั ์  ั                 ณ'
 db	'ณ         "    เปนมนษยสดประเสรฐเลศคณคา        กวาบรรดาฝงสตวเดรจฉาน             ณ'
@@ -738,7 +738,7 @@ db	'ณ                                                                           
 db	'ณ                                                                              ณ'
 db	'ณ                                                                              ณ'
 db	'ภฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤู'
-pattern_3	label 	byte     
+pattern_3	label 	byte
 db      '                                                                                '
 db	'01234567890123456789012345678901234567890123456789012345678901234567890123456789'
 db      '                                                                                '
@@ -760,7 +760,7 @@ db      '                                                                       
 db      '                                                                                '
 db	'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ'
 db      '                                                                                '
-pattern_7      label 	byte     
+pattern_7      label 	byte
 db	'                þ    ์  ý    ิ  ิ   ่          ่      ý ั ์  ั                  '
 db	'          "    เนมนษยสดระเสรเลศคณคา        กวาบรรดางสตวเดรจฉาน              '
 db	'                   ุ  ุ       “   ุ                   ู                         '
@@ -776,14 +776,14 @@ db	'           ’      ”  ‘                        ู          ”                  
 db	'                                                                                '
 db	'          ๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙          '
 db	'                                                                                '
-pattern_10      label 	byte     		    
+pattern_10      label 	byte
 db	'01234567890123456789012345678901234567890123456789012345678901234567890123456789'
 db	'      ––––––––        ––––––––        ––––––––        ––––––––      '
 db	'      •    •    •        •    •    •        •    •    •        •    •    •      '
 db	'      ––––—––––        ––––—––––        ––––—––––        ––––—––––      '
 db	'      •    •    •        •    •    •        •    •    •        •    •    •      '
 db	'      ––––––––        ––––––––        ––––––––        ––––––––      '
-pattern_9      label 	byte     		    
+pattern_9      label 	byte
 db	'                ็    ์       ิ  ิ   ่          ่        ั ์  ั                  '
 db	'          "    เปนมนษยสดประเสรฐเลศคณคา        กวาบรรดาฝงสตวเดรจฉาน              '
 db	'                   ุ  ุ           ุ                   ู                         '
@@ -799,13 +799,13 @@ db	'                                              ู                             
 db	'                                                                                '
 db	'          ๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙๐๑๒๓๔๕๖๗๘๙          '
 db	'                                                                                '
-pattern_8      label 	byte     		    
+pattern_8      label 	byte
 db	'––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––'
 db	'•                                                                              •'
 db	'•                                                                              •'
 db	'•                                                                              •'
 db	'––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––'
-pattern_6	label 	byte     
+pattern_6	label 	byte
 db	'                                                                                '
 db	'ีออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออธ'
 db	'ณ                                                                              ณ'
@@ -891,5 +891,3 @@ stack	segment	para stack
 	dw	128 dup (0)
 stack	ends
 	end	start
-
-

@@ -11,7 +11,7 @@ Title	V-TOS123.ASM --- Lotus 1-2-3 Thai OS (TOS) interface module
 ;	Start date	: June 27, 1991
 ;	Last update	:
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -59,7 +59,7 @@ code		segment	para public 'code'
 ;
 ;	Video data area
 ;
-vdo_mode	db	1		;current video mode 
+vdo_mode	db	1		;current video mode
 
 ;==============================================================================
 ;
@@ -274,7 +274,7 @@ TOS123_entry	Endp
 
 attr_L_to_I	proc	near
 		;
-		;	Input  : AH = Lotus attribute	
+		;	Input  : AH = Lotus attribute
 		;	Output : AH = Standard attribute
 		;
 		push	bx
@@ -288,7 +288,7 @@ attr_L_to_I	endp
 attr_I_to_L	proc	near
 		;
 		;	Input  : AH = Standard attribute
-		;	Output : AH = Lotus attribute	
+		;	Output : AH = Lotus attribute
 		;
 		push	di
 		push	cx
@@ -311,7 +311,7 @@ attr_I_to_L_x:	mov	ah,bl
 		ret
 
 attr_I_to_L	endp
-		
+
 
 char_L_to_I	proc	near
 		;
@@ -336,7 +336,7 @@ char_L_to_I	endp
 char_I_to_L	proc	near
 		;
 		;	Input  : AL = Standard attribute
-		;	Output : AL = Lotus attribute	
+		;	Output : AL = Lotus attribute
 		;
 		push	di
 		push	cx
@@ -358,7 +358,7 @@ char_I_to_L_x:
 		ret
 
 char_I_to_L	endp
-		
+
 
 ;==============================================================================
 ;
@@ -420,7 +420,7 @@ svm_1:
 		;	Else IBM mode
 		;
 		mov	cs:[vdo_mode],00h
-		mov	dh,HANDLE_0		;select handle 
+		mov	dh,HANDLE_0		;select handle
 		mov	dl,cs:[thai_text_crt_mode]
 		mov	cx,0h			;mode option
 		jmp	svm_4
@@ -429,7 +429,7 @@ svm_2:		;
 		;	Thai Text mode
 		;
 		mov	cs:[vdo_mode],01h
-		mov	dh,HANDLE_3		;select handle 
+		mov	dh,HANDLE_3		;select handle
 		mov	dl,cs:[thai_text_crt_mode]
 		mov	cx,0218h 	     	;save vcb+real cur+no thai status
 		jmp	svm_4
@@ -712,9 +712,9 @@ vdo_sync_tos	endp
 vdo_write_char_tos	proc	near
 		assume	ds:bios_data
 		call	char_L_to_I	;Convert character
-		mov	ah,bh		;Convert attribute				
+		mov	ah,bh		;Convert attribute
 		call	attr_L_to_I
-		mov	bl,ah		
+		mov	bl,ah
 		xor	si,si		;use write ac
 		mov	ds,cs:vdo_seg
 		mov	ds:[di],ax
@@ -741,8 +741,8 @@ vdo_write_str_tos	proc	near
 
 		mov	ds,[bp].p_ds
 		mov	si,[bp].p_si
-		
-		mov	ah,bh		;Convert attribute				
+
+		mov	ah,bh		;Convert attribute
 		call	attr_L_to_I
 		xor	bx,bx		;Set index reg.
 
@@ -759,7 +759,7 @@ write_str_1:
 
 write_str_4:	;
 write_str_x:
-		ret		
+		ret
 vdo_write_str_tos	endp
 
 
@@ -821,7 +821,7 @@ vdo_fill_char_tos	proc	near
 		jcxz	fill_char_x
 
 		call	char_L_to_I	;Convert character
-		mov	ah,bh		;Convert attribute				
+		mov	ah,bh		;Convert attribute
 		call	attr_L_to_I
 
 		mov	es,cs:[vdo_seg]
@@ -834,7 +834,7 @@ fill_char_1:
 
 fill_char_2:	;
 fill_char_x:
-		ret		
+		ret
 
 vdo_fill_char_tos	endp
 
@@ -856,7 +856,7 @@ vdo_set_attr_tos	proc	near
 		assume	ds:bios_data
 		jcxz	set_attr_x
 
-		mov	ah,bh				
+		mov	ah,bh
 		call	attr_L_to_I		;Convert attribute
 
 		mov	ds,cs:[vdo_seg]
@@ -1226,11 +1226,11 @@ kbd_read_char_tos	endp
 kbd_lock_mode_tos	proc	near
 		assume	ds:bios_data
 		mov	dl, [bp].p_al		;get mode
-	       	mov	ah,_TSM_MUX_NUM  
-		mov	al, 2 
-		mov	bh,_TKM_CHANNEL_NUM 
+		mov	ah,_TSM_MUX_NUM
+		mov	al, 2
+		mov	bh,_TKM_CHANNEL_NUM
 		mov	bl, 1
-		int	MULTIPLEXER_INT 
+		int	MULTIPLEXER_INT
 		ret
 kbd_lock_mode_tos	endp
 
@@ -1243,7 +1243,7 @@ kbd_lock_mode_tos	endp
 ;	input	: (DX) = printing port number
 ;
 ;	output	: none
-;			
+;
 ;==============================================================================
 prt_open_par_tos	proc	near
 		assume	ds:bios_data
@@ -1260,7 +1260,7 @@ prt_open_par_tos	endp
 ;	input	: (DX) = printing port number
 ;
 ;	output	: none
-;			
+;
 ;==============================================================================
 prt_close_par_tos	proc	near
 		assume	ds:bios_data
@@ -1277,7 +1277,7 @@ prt_close_par_tos	endp
 ;	input	: (DX) = printing port number
 ;
 ;	output	: (AX) = printer status
-;			
+;
 ;==============================================================================
 prt_reset_par_tos	proc	near
 		assume	ds:bios_data
@@ -1300,7 +1300,7 @@ prt_reset_par_tos	endp
 ;	input	: (DX) = printing port number
 ;
 ;	output	: (AX) = return status
-;			
+;
 ;==============================================================================
 prt_port_stat_tos	proc	near
 		assume	ds:bios_data
@@ -1346,7 +1346,7 @@ prt_write_char_tos	endp
 ;	input	: none
 ;
 ;	output	: none
-;			
+;
 ;==============================================================================
 prt_open_graph_tos	proc	near
 		assume	ds:bios_data
@@ -1392,7 +1392,7 @@ prt_open_graph_tos	endp
 ;	input	: none
 ;
 ;	output	: none
-;			
+;
 ;==============================================================================
 prt_close_graph_tos	proc	near
 		assume	ds:bios_data
@@ -1410,4 +1410,3 @@ prt_close_graph_tos	endp
 
 code		ends
 		end
-

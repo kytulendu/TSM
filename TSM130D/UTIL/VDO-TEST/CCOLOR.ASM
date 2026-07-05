@@ -1,5 +1,5 @@
 page	60,132
-TITLE	CCOLOR.ASM --- Set color cursor 
+TITLE	CCOLOR.ASM --- Set color cursor
 ;============================================================================
 ;
 ;
@@ -35,7 +35,7 @@ invalid_address	db	BEL,'Internal address error',CR,LF,'$'
 ;==============================================================================
 check_TSM_install	proc	near
 		push	ax
-		mov	ah,_TSM_MUX_NUM			;Call get install 
+		mov	ah,_TSM_MUX_NUM			;Call get install
 		mov	al,_S_GET_INSTALLED_STATE	;state of TSM.
 		mov	bh,_SYS_CHANNEL_NUM
 		int	MULTIPLEXER_INT
@@ -77,7 +77,7 @@ begin_1:	;
 		je	begin_2
 		mov	dx,offset invalid_version
 		jmp	error_exit
-		
+
 begin_2:	;
 		;	Get color
 		;
@@ -90,7 +90,7 @@ begin_2:	;
 
 		mov	dx,offset invalid_command
 		jmp	error_exit
-		
+
 begin_3:	;
 		;	Scan color
 		;
@@ -107,7 +107,7 @@ begin_next:
 		loop	begin_3
 		mov	dx,offset invalid_command
 		jmp	error_exit
-		
+
 begin_4:	;
 		;	Set color
 		;
@@ -122,11 +122,11 @@ begin_4:	;
 		;	Get color address
 		;
 		xor	di,di			;clear address
-		mov	es,di	
-		mov	ah,0a1h			;get video gate	
+		mov	es,di
+		mov	ah,0a1h			;get video gate
 		mov	al,2			;for video gete
 		int	10h
-		
+
 		cmp	di,0
 		je	begin_err
 		mov	ax,es
@@ -139,7 +139,7 @@ begin_4:	;
 
 		mov	ax,4c00h
 		int	21h
-			
+
 begin_err:	mov	dx,offset invalid_address
 error_exit:	mov	ah,9
 		int	21h
@@ -147,14 +147,3 @@ error_exit:	mov	ah,9
 		int	21h
 code		ends
 		end	start
-
-
-
-
-
-
-
-
-
-
-

@@ -166,14 +166,14 @@ check_tgap	proc	near
 		mov	ax,0b000h
 		mov	es,ax
 		mov	di,80*25*2 + 1
-		xchg	al,es:[di]		
-		xchg	al,es:[di]		
+		xchg	al,es:[di]
+		xchg	al,es:[di]
 		pop	es
 		call	in_p3f
-		test	al,80h		
+		test	al,80h
 		mov	dx,2
 		jz	check_tgap_err
-		
+
 		pop	ax
 		call	out_p3f
 		mov	ax,-1
@@ -188,5 +188,3 @@ check_tgap_err:
 check_tgap	endp
 code	ends
 end	start
-
-

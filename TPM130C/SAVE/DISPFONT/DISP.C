@@ -18,7 +18,7 @@ fn2(USHORT pat_addr,UCHAR width,UCHAR height)
     buff[1000]=' ';
 	char_count=(width*height);
 	if ((height==1) || (height==0))
-		return;   
+		return;
 	l=(-1);
    	fseek(fnme,(long)pat_addr,SEEK_SET);
 	for (i=1; i<=width; i++)
@@ -28,10 +28,10 @@ fn2(USHORT pat_addr,UCHAR width,UCHAR height)
         fread((char *)&char_count,sizeof(char_count),1,fnme);
 	    for (k=0; k<8; k++)
 	       	{
-    		l+=1;     
+    		l+=1;
 	        if (testbit(char_count,k))
 	   	        buff[l]='*';
-	        else				 
+	        else
 	   	        buff[l]='.';
 	         }
 			}
@@ -50,20 +50,20 @@ fn2(USHORT pat_addr,UCHAR width,UCHAR height)
 	printf("\n");
 }
 
-static UCHAR bitarray[] = { 0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01 }; 
+static UCHAR bitarray[] = { 0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01 };
 testbit( ptr, bitnum )
 UCHAR	ptr;
 USHORT	bitnum;
 {
 	USHORT	bitpos, bytepos;
-	
+
 	bytepos = bitnum >> 3;
 	bitpos	= bitnum & 0x07;
 	if ((ptr+bytepos) & bitarray[bitpos])
 		return( 1 );
 	else
 		return( 0 );
-} 
+}
 
 fn1(UCHAR strt,UCHAR end,USHORT addr,int i)
 {
@@ -224,8 +224,6 @@ main()
    	printf("character set name  =  %xh\n",hd_charset.chset_nme);
 	fn1(hd_charset.cdrng_strt,hd_charset.cdrng_end,hd_charset.ndx_addrno,i);
 	printf("\n");
-    }  
+    }
 	fclose(fnme);
 }
-
-

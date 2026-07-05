@@ -52,13 +52,13 @@ FILE	*shield3_stream;		  				/* pointer to encript shield file	*/
 FILE	*shield4_stream;		  				/* pointer to encript shield file	*/
 FILE	*output_stream;						/* pointer to output file */
 
-WORD	exehead_size;				  			/* size of shield file				*/	
+WORD	exehead_size;				  			/* size of shield file				*/
 WORD	input_size;								/* keep file size of input file		*/
-WORD	loader_size;				  			/* size of loader file				*/	
-WORD	shield1_size;				  			/* size of shield file				*/	
-WORD	shield2_size;				  			/* size of shield file				*/	
-WORD	shield3_size;				  			/* size of shield file				*/	
-WORD	shield4_size;				  			/* size of shield file				*/	
+WORD	loader_size;				  			/* size of loader file				*/
+WORD	shield1_size;				  			/* size of shield file				*/
+WORD	shield2_size;				  			/* size of shield file				*/
+WORD	shield3_size;				  			/* size of shield file				*/
+WORD	shield4_size;				  			/* size of shield file				*/
 WORD	buf_size;
 char	*buf_ptr;
 char id_str[] = "**MSG**";
@@ -142,7 +142,7 @@ void read_file(void)
 	fread(cur_offset, 1, input_size, input_stream);
 	*(minp_offset) = *(cur_offset+10);		//use min para need from input
 	*(minp_offset+1) = *(cur_offset+11);
-	
+
    cur_offset+= input_size;
 	fread(cur_offset, 1, loader_size, loader_stream);
    cur_offset+= loader_size;
@@ -176,7 +176,7 @@ void read_file(void)
 		else
 		{
 		 	p++;
-			i++;	
+			i++;
 		}
 	}
 
@@ -269,4 +269,3 @@ main(int argc, char *argv[])
 	}
 	save_file();
 }
-

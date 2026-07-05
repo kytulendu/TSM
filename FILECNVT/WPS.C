@@ -29,7 +29,7 @@ long	sum_dup_error=0;	/* error in dup */
 unsigned int convert(unsigned char *ip,unsigned char *op,unsigned int len)
 {
 	unsigned int newlen;
-	
+
 	trans(ip,len);
    /* newlen = expand(ip,op,len);*/
    newlen = len;
@@ -80,7 +80,7 @@ char *argv[];
 			read_size = stream_size - foffset;
 		else
 			read_size = BUFSIZE;
-			
+
 		write_status("Converting bytes = %ld ",foffset);
 		xfread(input_stream,inbufptr,read_size);
 		if (read_size > 0)
@@ -97,4 +97,3 @@ char *argv[];
 	printf("Wrong duplicate vowel found = %ld\n",sum_dup_error);
 
 }
-

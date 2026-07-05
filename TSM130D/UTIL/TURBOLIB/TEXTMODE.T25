@@ -5,7 +5,7 @@
 ; Created By         : Supoat Satirapaputkun
 ; Modified By        :
 ; Date Create        : 01/09/87  Time  12:03:00
-; Date Last Modified : 14/04/88  Time  11:00:00 
+; Date Last Modified : 14/04/88  Time  11:00:00
 ; Hardware           : IBM PC,XT,AT or compatible + PS/2
 ; Operating System   : MsDos,PcDos 2.xx or higher
 ; Developing Tools   : Turbo Pascal (BCD) 3.01 A
@@ -36,11 +36,10 @@ procedure __TextMode;
 	_Dh := $00;			{ Set Normal mode		}
 	_Cx := $0500;			{ Mode option			}
         Intr(_MUX,_DosReg);             { Call TSM			}
-		
+
 	_Ah := $00;			{ Set Video mode 		}
 	_Al := _Dl;			{ CRT Mode 			}
         Intr(_VIDEO,_DosReg);           { Call Video interrupt          }
       end;
 
   end;  {__TextMode}
-

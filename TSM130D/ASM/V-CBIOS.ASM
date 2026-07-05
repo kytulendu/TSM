@@ -231,7 +231,7 @@ clear_screen_thai	endp
 clear_disp_page	proc	near
 		push	es
 		push	ax
-		push	di	
+		push	di
 		push	cx
 ;;
 ;; fix bug on 15 Oct 1992 for TSM 1.30C
@@ -251,7 +251,7 @@ clear_disp_page	proc	near
 		mov	cx,-1		;else full segment size
 clear_disp_page_1:
 		sub	cx,di		;adjust size
-		shr	cx,1		;use word store	
+		shr	cx,1		;use word store
 		mov 	ax,0		;clear value
 
 		cld
@@ -280,21 +280,21 @@ move_dword	endp
 ;
 ;	POSITION :- Convert cursor position in AX to offset in AX
 ;
-position	proc	near	
+position	proc	near
 		push	ds
-		push	bx		
+		push	bx
 
 		call	dds_bios
 		assume	ds:bios_data
 
-		mov	bx,ax		
-		mov	al,ah			;Set Row in AL		
+		mov	bx,ax
+		mov	al,ah			;Set Row in AL
 		mul	byte ptr crt_cols	;Multiply with column on row
-		xor	bh,bh		
+		xor	bh,bh
 		add	ax,bx			;Add with column
 		shl	ax,1			;Multiply 2 for attribute
 
-		pop	bx		
+		pop	bx
 		pop	ds
 		ret
 
@@ -424,7 +424,7 @@ out_cx@ah	endp
 
 ;==============================================================================
 ;
-;	CHECK EGA HIDE CURSOR 
+;	CHECK EGA HIDE CURSOR
 ;
 ;	This procedure return EGA hide cursor value if current video is EGA
 ;	On entry  :-
@@ -450,4 +450,3 @@ check_hide_cursor_ega	endp
 
 code	ends
 end
-

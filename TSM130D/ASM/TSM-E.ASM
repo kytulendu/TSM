@@ -253,7 +253,7 @@ tsm_entry	proc	far
 		jne	tsm_entry_0x		;No,go next mux.
 		or	al,al			;Install function
 		jnz	tsm_entry_0		;exit
-		mov	al,0ffh			;move install fumction		
+		mov	al,0ffh			;move install fumction
 tsm_entry_0:
 		iret
 
@@ -353,6 +353,3 @@ tsm_entry	endp
 
 code	ends
 	end
-
-
-

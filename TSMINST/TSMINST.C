@@ -58,7 +58,7 @@ static char *DRVCFG[] = {"TSM.CFG",
 						 "TSMDJ.CFG"
 						 };
 
-static DRV Printer[] =	{ 
+static DRV Printer[] =	{
 						  {2,"LQ-500","lq500t.com","lq500t.com",CFG_PS24,FALSE},
 						  {2,"LQ-850","lq850t.com","lq850t.com",CFG_PS24,FALSE},
 						  {2,"LQ-1000","lq1000t.com","lq1000t.com",CFG_PL24,FALSE},
@@ -449,7 +449,7 @@ void initvideo(void)
 {
 char activepage;
 char videomode;
-    
+
     _AH = 0x0F;
     geninterrupt (0x10);            /* get video mode */
     videomode = _AL;

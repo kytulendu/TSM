@@ -11,7 +11,7 @@ Title	V-TOSX.ASM --- dBASE III PLUS Thai OS (TOS) interface module
 ;	Start date	: Jan 3, 1990
 ;	Last update	:
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -76,7 +76,7 @@ prt_name_ptr	dd	prt_name
 ;
 ;	Video data area
 ;
-vdo_mode	db	1		;current video mode 
+vdo_mode	db	1		;current video mode
 mode_flag	db	1		;mode has beeen changed
 					;this flag will modify by tsm mode control
 font_no		db	0		;current font no
@@ -114,12 +114,12 @@ pdrv_col	dw	0		;current column (0 = begin line)
 ;for test char
 ;		     sp    t    b   tb    l   tl   bl   tbl   r   tr   br  tbr   lr  tlr  blr tblr null
 ;slblock	db 020h, '|', '|', '|', '-', '+', '+', '|', '-', '+', '+', '|', '-', '|', '+', '+',0
-;dbblock	db 020h,095h,095h,095h,096h,09bh,099h,09eh,096h,09ah,098h,09ch,096h,09fh,09dh,097h,0 
+;dbblock	db 020h,095h,095h,095h,096h,09bh,099h,09eh,096h,09ah,098h,09ch,096h,09fh,09dh,097h,0
 ;
 ;for code-page SIC AT8708 character-set
 ;		     sp    t    b   tb    l   tl   bl   tbl   r   tr   br  tbr   lr  tlr  blr tblr null
 slblock		db 020h,095h,095h,095h,096h,09bh,099h,09eh,096h,09ah,098h,09ch,096h,09fh,09dh,097h,0
-dbblock		db 020h,095h,095h,095h,096h,09bh,099h,09eh,096h,09ah,098h,09ch,096h,09fh,09dh,097h,0 
+dbblock		db 020h,095h,095h,095h,096h,09bh,099h,09eh,096h,09ah,098h,09ch,096h,09fh,09dh,097h,0
 
 graph_char_table	label	byte
 slblock_ptr	dd	slblock
@@ -151,7 +151,7 @@ TOS_KBD_START	=	60h
 TOS_PRT_START	=	90h
 TOS_CHR_START	=	0C0h
 
-TOS_SYS_table	label	word	
+TOS_SYS_table	label	word
 		dw	sys_get_drvname_tos	;00h
 TOS_SYS_END	= ($ - offset TOS_SYS_table)/2 + TOS_SYS_START
 
@@ -334,7 +334,7 @@ gdn_1:
 		or	ax,ax
 		jz	gdn_1
 
-		;	
+		;
 		;	Set printer name
 		;
 		mov	word ptr cs:[prt_name_ptr],offset prt_install_msg
@@ -400,7 +400,7 @@ vdo_set_mode_tos	proc	near
 		assume	ds:bios_data
 svm_1:
 		mov	cs:[vdo_mode],01h
-		mov	dh,HANDLE_3		;select handle 
+		mov	dh,HANDLE_3		;select handle
 		mov	cx,0218h 	     	;save vcb+real cur+no thai status
 		cmp	al,01h			;Is Thai mode?
 		je	svm_2
@@ -409,16 +409,16 @@ svm_1:
 		;	Else IBM mode
 		;
 		mov	cs:[vdo_mode],00h
-		mov	dh,HANDLE_0		;select handle 
+		mov	dh,HANDLE_0		;select handle
 		mov	cx,0h
 
 svm_2:
-	       	mov	ah,_TSM_MUX_NUM  
-		mov	al,_V_VIDEO_HANDLE 
-		mov	bh,_TVM_CHANNEL_NUM 
-		mov	bl,_SET_VIDEO_HANDLE 
+		mov	ah,_TSM_MUX_NUM
+		mov	al,_V_VIDEO_HANDLE
+		mov	bh,_TVM_CHANNEL_NUM
+		mov	bl,_SET_VIDEO_HANDLE
 		mov	dl,cs:[thai_text_crt_mode]
-		int	MULTIPLEXER_INT 
+		int	MULTIPLEXER_INT
 
 		mov	al,dl
 		mov	ah,0
@@ -473,21 +473,21 @@ vdo_set_font_tos	proc	near
 		cmp	al,0		;font system font?
 		je	svf_1
 
-;		
+;
 ;		;** for test only ***
 ;		mov	cs:[font_no],al
 ;		mov	cs:[font_type],al
 ;		jmp	svf_1
 ;		;********************
-;		
-		;		
+;
+		;
 		;	No match Font
 		;
 		mov	al,00h		;font is not availble
 		mov	bh,cs:[font_type];current font type
 		mov	bl,cs:[font_no]	;current font number
 		jmp	svf_x
-		
+
 svf_1:		;
 		;	Font OK.
 		;
@@ -715,7 +715,7 @@ write_tos	proc	near
 		;
 		mov	bx,offset thai_disp_seq_table
 		xlat	cs:[bx]
-			
+
 		;
 		;	Now character's sequence control value is in AL.
 		;	if result of TEST is zero,then input character must
@@ -793,7 +793,7 @@ write_tos_2:	;=========================================================
 		;	Now (CL) must be ( è é ê ë ì í )
 		;	Remember! (CL) must be in ( Ñ Ô Õ Ö × Ø Ù Ú ç )
 		;                 (CH) must be in ( è é ê ë ì í )
-		;	
+		;
 		mov	ch,cl			;Save input char to its byte
 		xor	cl,cl
 		or	di,di			;Check offset
@@ -938,7 +938,7 @@ wvch_4:		;
 		;	HANDLE BELL
 		;
 		call	beep			;SOUND THE BELL
-		mov	al,0			;no cursor move		
+		mov	al,0			;no cursor move
 		jmp	wvch_x
 
 wvch_5:		;
@@ -1055,7 +1055,7 @@ wvst_3:		;
 		pop	si			;recall start write position
 		cmp	si,di			;compare to last write positon
 		jne	wvst_x
-		xor	al,al			;if not skip		
+		xor	al,al			;if not skip
 
 wvst_x:		;
 		;	Return cursor position
@@ -1146,7 +1146,7 @@ wvcs_2:		;
 		pop	si			;recall start write position
 		cmp	si,di			;compare to last write positon
 		jne	wvcs_x
-		xor	al,al			;if not skip		
+		xor	al,al			;if not skip
 wvcs_x:		;
 		;	Return cursor position
 		;
@@ -1187,12 +1187,12 @@ vdo_write_grchar_tos	proc	near
 ;		mov	bh,70h
 ;wvxx_x:
 ;		;********************
-;		
+;
 		or	cx,cx
 		jnz	wvgc_0
 		xor	al,al			;no cursor move
 		jmp	wvgc_x
-		
+
 wvgc_0:		;
 		;	Setup fill register
 		;
@@ -1289,7 +1289,7 @@ vdo_fill_char_tos	proc	near
 		jnz	fvch_0
 		xor	al,al			;no cursor move
 		jmp	fvch_x
-		
+
 fvch_0:		;
 		;	Setup fill register
 		;
@@ -1426,7 +1426,7 @@ vdo_scroll_down_tos	proc	near
 		ret
 vdo_scroll_down_tos	endp
 
-		
+
 ;==============================================================================
 ;
 ;	CONVERT VIDEO COLOR
@@ -1444,7 +1444,7 @@ STDCLR		equ	0001H		; Default standard attribute  ***
 ENHCLR		equ	0201H		; Default enhanced attribute  ***
 GLBCLR		equ	0000H		; Default global attribute    ***
 
-CLRINTEN	equ	0100H		; High intensity	      ***		
+CLRINTEN	equ	0100H		; High intensity	      ***
 CLRREV		equ	0200H		; Reverse video	(mono only)   ***
 CLRUL		equ	0400H		; Underline (mono only)	      ***
 CLRBLINK	equ	0800H		; Blink			      ***
@@ -1452,7 +1452,7 @@ CLRBLANK	equ	1000H		; Blank			      ***
 CLRRESET	equ	2000H		; Reset			      ***
 CLRBINTEN	equ	1000H		; Border intensity	      ***
 
-SETINTEN	equ	08H		; Set High intensity	      ***		
+SETINTEN	equ	08H		; Set High intensity	      ***
 SETUL		equ	01H		; Set Underline		      ***
 SETBLINK	equ	80H		; Set Blink		      ***
 
@@ -1714,7 +1714,7 @@ prt_set_mode_tos	endp
 ;	output	: (AL) = return code
 ;			   00h = open OK
 ;			   01h = open error
-;			
+;
 ;==============================================================================
 prt_open_drv_tos	proc	near
 		assume	ds:bios_data
@@ -1781,7 +1781,7 @@ prt_open_drv_tos	endp
 ;	output	: (AL) = return code
 ;			   00h = close OK
 ;			   01h = close error
-;			
+;
 ;==============================================================================
 prt_close_drv_tos	proc	near
 		assume	ds:bios_data
@@ -1850,7 +1850,7 @@ prt_set_pposn_tos	endp
 ;		: (DX) = printing port number
 ;
 ;	output	: (AX) = return code
-;			
+;
 ;	*note*  dBASE III PLUS single user expecting return value
 ;
 ;		for parallel printer
@@ -1898,8 +1898,8 @@ prt_port_stat_tos	endp
 ;	output	: (AX) = return code status
 ;			   bit 0 = 0  mean driver OK
 ;			         = 1  driver busy
-;			(may be use for other information also) 
-;			
+;			(may be use for other information also)
+;
 ;==============================================================================
 prt_drv_stat_tos	proc	near
 		assume	ds:bios_data
@@ -2013,4 +2013,3 @@ chr_wrap_str_tos	endp
 
 code		ends
 		end
-

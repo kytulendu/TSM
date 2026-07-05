@@ -15,4 +15,3 @@ TSMOBJ\tsm-i.obj     +TSMOBJ\sicmain.obj  +
 TSMOBJ\v-ft25e.obj
 SICEXE\tsmega.exe
 SICEXE\tsmega.map/map;
-

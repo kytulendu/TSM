@@ -3,7 +3,7 @@
 title SIBM3 - SYMPHONY Printer Interface Driver
 .sall
 
-DEBUG	EQU	0	; 1 = DEBUG STATEMENTS ASSEMBLED		
+DEBUG	EQU	0	; 1 = DEBUG STATEMENTS ASSEMBLED
 NO_LINEFEED EQU	0	; 0 = LET CORE DO LINEFEEDS AFTER CARRIAGE RETURN
 			; 1 = DRIVER PUTS OUT LINEFEEDS AT END OF LINE AND
 			;     FILTERS OUT CORE LINEFEEDS!
@@ -28,7 +28,7 @@ strt_code       equ $
                 dw  4                   ;revision number
                 dw  init                ;offset of initialization routine
 		db  'Port Intrface',0	;driver class(14 bytes)
-;		     12345678901234	
+;		     12345678901234
                 db  1                   ;number of drivers allowed
                 db  0                   ;0->not required, 1->required
                 db  'Thai Port Interface v1.00',0 ;driver name
@@ -81,7 +81,7 @@ toscall		dd ?
 t_chlevel	dd ?
 
 init	proc far
-    	   
+
 IF	DEBUG
 	INT	3
 ENDIF
@@ -92,7 +92,7 @@ ENDIF
         mov ax, cs                      ;address of code_seg.
         add ax, data_par                ;add relative address of data_seg
         mov cs:data_loc, ax             ;to get absolute address of data_seg.
-	    
+
 	mov	si,cx			; si = product code to save
 
 ;save segment address of async driver and modem driver
@@ -109,7 +109,7 @@ ENDIF
 
 ;	save the product code which was passed in cx
 	mov	product,si		; save the product code
-	
+
 ;	save keyboard driver segment address
 	mov	kb_seg,ax		; save segment address
 	mov	kb_seg2,ax		; save it for second call to driver
@@ -148,7 +148,7 @@ init3:  cmp di,0                        ;are we at the end of the list?
 
 
 ; Check for existence of serial and parallel ports
-init00: 
+init00:
 	mov par_1, 0
         mov par_2, 0
         mov ser_1, 0
@@ -175,7 +175,7 @@ init4c: cmp word ptr es:[bx],02F8h      ;is the first one com2?
 init4d: cmp word ptr es:[bx+2],02F8h    ;is the second one com2?
         jne init4x
           mov ser_2,-1
-init4x: 
+init4x:
 
 init_x:
 	pop es                          ; restore ES
@@ -260,7 +260,7 @@ page
 ;-
 
 ser_open	proc near
-	    
+
 ;First, see if port exists and set up port pointers
 so10:	mov dl,ser_1            ; assume com1
 	mov serial_port,03f8h           ;base port for serial 1
@@ -449,7 +449,7 @@ kb_seg2	dw	0		; address of keyboard driver
 product	dw	0		; product hadeling flags
 pgraph	equ	02h		; code passed for printgraph
 pgraph_break	equ	12h	; allows break handeling in pgraph
-pgraph_ver	db	'VER6.'	; string to look for in class 4 driver 
+pgraph_ver	db	'VER6.'	; string to look for in class 4 driver
 class4_seg	dw	0	; address of class 4 driver segment
 gp_off		equ	4*2	; location of class 4 segment pointer in table
 pflag		db	0	; flag to stop/allow printing
@@ -457,7 +457,7 @@ char_stop	equ	01h	; bit to stop printing for class 4
 prflag		db	0	; flags for class 11 printing
 clearprt	equ	01h	; break detected flag for class 11
 
-       
+
 ;	Baud Rate divisor table for serial controller chip
 brd             dw 1047         ;110
 	        dw 768          ;150
@@ -539,7 +539,7 @@ open_123: mov prt_used, 1                 ;set flag, printer used
         je open_0                       ;jump if not
         mov tx_flag, 1                  ;there is one. flag it
         mov tx_segadr, cx               ;Save segment address of TX.DRV.
-    
+
 ;Setup code path
 	push	ax
         jms set_path
@@ -547,12 +547,12 @@ open_123: mov prt_used, 1                 ;set flag, printer used
 	pop ax		; BCB *******
 open_0:	push ax		; BCB *******
 
-; setup port table index	
+; setup port table index
 	mov bh, 0                       ;make bx a pointer into OPEN_TABLE
         mov bl, al
         shl bx,1
         mov dev_pointer, bx             ;save it for later use
-        
+
 ;       set up critical error handler for error interception
         jms     criten                  ; enable critical error handling
 	pop	ax
@@ -571,7 +571,7 @@ open_0:	push ax		; BCB *******
 
         jms modem_preset
         call dword ptr asclose          ;close the serial port
-	
+
         lea di,oldasvals                ;table for async driver to fill in
         call dword ptr asgetport
         lea di,newasvals
@@ -598,9 +598,9 @@ open0a: mov newasvals[5],al
 setup0: cmp	product,pgraph	; longer wait for pgraph
 	jne	setup0_1	; jump if not pgraph
 	mov	open_wait,pgraph_wait	; set longer timeout for pgraph
-setup0_1:	
+setup0_1:
 	mov	bx,dev_pointer
-        call open_table[bx] 	;initialize port or open device	
+        call open_table[bx] 	;initialize port or open device
         jz 	setup1		; jump on error return
         jump 	suerr		; jump on error return
 
@@ -668,7 +668,7 @@ check_break	proc
 ;	This procedure tests for break and hands back the appropriate error code
 ;	Note: In 123 and Sym the break is eaten by this routine.
 ;	      In Printgraph the break is only noticed, but left in the buffer.
-	  
+
 ;	123/Sym or Pgraph?
 	cmp	product,pgraph
 	je	check2		; jump if we should only LOOK for break here
@@ -680,8 +680,8 @@ check_break	proc
 	jz	no_break	; jump if break not pressed
 ;	Break pressed!!  set flag to clear printer in a forcible way at close time
 	jms 	clear_prt	; clear the parallel printers
-;;	mov	prflag,clearprt	
-	jmp	break_out	; exit on break!!	   
+;;	mov	prflag,clearprt
+	jmp	break_out	; exit on break!!
 
 ;	printgraph control break checking
 check2: ; check for a control break but do not eat it
@@ -710,9 +710,9 @@ subttl  SET_TIME - Get minutes and seconds from system clock
 page
 ;+
 ;       SET_TIME - Get seconds from system clock and
-;		   set the delay. 
+;		   set the delay.
 ;
-;Input -  al contains time in seconds 
+;Input -  al contains time in seconds
 ;Output - none
 ;Side Effects - none
 ;-
@@ -750,7 +750,7 @@ page
 ;		  ax =  0 time is not up
 ;		  ax =  2 break key pressed (pgraph only)
 ;		  NZ/Z = error/no error
-;		
+;
 ;	Side Effects  - none
 CHECK_TIME	proc
 
@@ -767,7 +767,7 @@ check3: ;get time from system clock
         cmp temp_sec,dh		;Second to timeout on is now??
         jne time_nout		;no, so time has not been reached
 
-time_out: ; reset par printers, clear asynch buffer, and pass back an error code 
+time_out: ; reset par printers, clear asynch buffer, and pass back an error code
 	jms 	clear_prt	; clear the parallel printers and asynch buffer
 	or ax,-1		; Pass back error code
 	stc
@@ -929,7 +929,7 @@ parlp0: mov ah,PRT_PORT_STAT    ;
 	jz parlp0		;no, so try again
 
         pop bx                  ;busy too long - time-out error - clean up stack
-        jmp perr2		; pass back error 
+        jmp perr2		; pass back error
 
 par2:   pop ax
         mov ah,PRT_WRITE_CHAR   ;send character to printer
@@ -953,7 +953,7 @@ subttl  CLEAR PORT - Clear out the output buffers and printer buffer
 page
 
 clear_ser proc
-;	Clear out bytes in the printer connected to the serial printer      
+;	Clear out bytes in the printer connected to the serial printer
 ;	get the string to output
 
 ;	NOTE: We would like to clean up the printer here but the code is
@@ -964,13 +964,13 @@ clear_ser proc
 ;	clear the asynch buffer if was used
 	test	as_use,0ffh		; asynch used flag set?
 	jz	clear_ser_e		; jump if not
-	call dword ptr asclear		; clear the asynch buffers and flags	
+	call dword ptr asclear		; clear the asynch buffers and flags
 clear_ser_e:
 	ret			; exit
 clear_ser endp
 
 clear_par proc
-;	Clear out bytes in the printer connected to the parallel printer      
+;	Clear out bytes in the printer connected to the parallel printer
         mov dx,0                ;assume parallel interface 0
         test printer_int,2      ;interface 0 or 1 ?
         jz clear_par1		;0
@@ -1141,7 +1141,7 @@ out_table       dw parallel
                 dw dos_out
 
 ;CLEAR_PRT_TAB is a table of routines to clear out the extra garbage bytes in
-;the printer and buffers when control break has been pressed. 
+;the printer and buffers when control break has been pressed.
 clear_prt_tab	dw clear_par		; clear out the parallel port
 		dw clear_ser		; clear out the serial port
 		dw clear_par		; clear out the parallel port
@@ -1235,16 +1235,16 @@ close	proc far
 ;Access data_seg
         push ds
         mov ds, cs:data_loc
-     
+
 ;	clean up buffers before exiting - dump anything in the buffers
 	mov	si,pathnum	; get the printers buffer path
 	call	init_buf[si]	; clear the buffers
-	call	sim_setup[si]	; clear all simulation flags 	     
+	call	sim_setup[si]	; clear all simulation flags
 
 ;	clear print inhibit flag
 	mov	pflag,0
 close0:
-;	disable crit error hadeling if enabled	
+;	disable crit error hadeling if enabled
 	call	critdis		; disable critical error interception
 
 ;	Close the Asynch driver if it is being used
@@ -1261,7 +1261,7 @@ close1:	call dword ptr asoidle		;is the Async output queue empty?
 	jz close1			;no, so try again
 ;;	jump close4			; exit
 
-close2:	
+close2:
 ;	set the comm seetings to their previous state after clearing the buffer
 	jms modem_preset
 	call dword ptr asclose		;otherwise close async port
@@ -1269,7 +1269,7 @@ close2:
 	call dword ptr assetport	;set up for proper baud rate
 	call dword ptr asopen		;and re-open the async port
 	jms modem_postset
-	jmp	close4			; exit       
+	jmp	close4			; exit
 
 close3:	mov bx, dev_pointer
         call close_table[bx]
@@ -1323,5 +1323,3 @@ modem_postset   endp
 
         include sprint1.inc
         include sprint2.inc
-
-

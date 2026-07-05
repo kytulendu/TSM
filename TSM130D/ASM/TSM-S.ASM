@@ -3,7 +3,7 @@ Title	Thai System Manager (TSM)
 ;============================================================================
 ;
 ;	Program		: TSM-S.ASM
-;	Module		: System Manager of Thai System Manager 
+;	Module		: System Manager of Thai System Manager
 ;	Purpose		: Provide TSM kernel.
 ;
 ;	Written by	: Chuchart Chaiboonruang
@@ -35,8 +35,8 @@ subttl		Public And External Declarations
 ;
 ;============================================================================
 
-public	S_get_TSM_installed_state      
-public	S_deactivate_TSM	       
+public	S_get_TSM_installed_state
+public	S_deactivate_TSM
 public	S_system_scb
 
 public	system_scb
@@ -52,7 +52,7 @@ extrn	deactivate_TVM		:near		;Restore Video interrupt(s)
 extrn	deactivate_MUX		:near		;Restore mux interrupt(s)
 extrn	deactivate_TPM		:near		;Deactivate TPM's driver(s)
 
-include	tsm.inc	
+include	tsm.inc
 ifdef debug
 include tsm-s.pub
 endif
@@ -102,7 +102,7 @@ set_scb		proc	near
 		mov	ax,cs			;Set target.
 		mov	es,ax			;  = system scb
 		lea	di,system_scb		;
-		
+
 		mov	cx,SCB_LEN
 		cld				;Copy
 		rep	movsb			;
@@ -112,13 +112,13 @@ set_scb		proc	near
 
 set_scb 	endp
 
-subttl		S_get_TSM_installed_state		
+subttl		S_get_TSM_installed_state
 ;============================================================================
 ;
 ;	S_get_TSM_installed_state
 ;
 ;	Purpose: Get the installed state of TSM.
-;	Input  : AH = _TSM_MUX_NUM	
+;	Input  : AH = _TSM_MUX_NUM
 ;	 	 AL = _S_GET_INSTALLED_STATE
 ;	         BH = _SYS_CHANNEL_NUM
 ;
@@ -139,7 +139,7 @@ S_get_TSM_installed_state	proc	near
 S_get_TSM_installed_state	endp
 
 
-subttl		S_deactivate_TSM		
+subttl		S_deactivate_TSM
 ;============================================================================
 ;
 ;	S_deactivate_TSM
@@ -149,8 +149,8 @@ subttl		S_deactivate_TSM
 ;	         Restore interrupt vectors changed by TSM.
 ;	         Deallocate memory allocated to TSM.
 ;
-;       Input :  AH = _TSM_MUX_NUM	
-;	         AL = _S_DEACTIVATE	
+;       Input :  AH = _TSM_MUX_NUM
+;	         AL = _S_DEACTIVATE
 ;	         BH = _SYS_CHANNEL_NUM
 ;
 ;       Return:  AH <-- error code
@@ -223,6 +223,3 @@ S_system_scb	endp
 
 code	ends
 	end
-
-
-

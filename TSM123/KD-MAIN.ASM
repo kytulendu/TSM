@@ -2,15 +2,15 @@ include  tsm.inc
 include  dos.inc
 include  kd-const.inc
 
-public  _kLockInputMode 
-public  _kSetInputMode  
-public  _kGetInputMode  
+public  _kLockInputMode
+public  _kSetInputMode
+public  _kGetInputMode
 public  pOldKbIntVector
-public  pOldKbIOVector 
+public  pOldKbIOVector
 public  keyboardIO_interrupt
 public  keyboard_interrupt
 public  wBufferStart
-public  wBufferEnd  
+public  wBufferEnd
 public  wKbBuffer
 
 extrn  _bKDControlBlock        :BYTE
@@ -32,15 +32,15 @@ extrn  ccMakeSound     :NEAR
 extrn  ccSoundError    :NEAR
 extrn  start_prog      :NEAR
 
-; External variables                                  
+; External variables
 extrn  _bKbConvertTable1          :BYTE
-; extrn  _bKbConvertTable2          :BYTE     
+; extrn  _bKbConvertTable2          :BYTE
 extrn  _bUserKbSALA_A_ScanCode    :BYTE
 extrn  _bUserKbThai_0_ScanCode    :BYTE
 extrn  _bThaiNumericTable         :BYTE
 extrn  _bThaiGraphicTable         :BYTE
 
-BiosData  segment  at  40h 
+BiosData  segment  at  40h
     org  17h
 bKbFlag       db   ?                   ; Keyboard shift keys status flag
 bKbFlag_1     db   ?                   ; Addtional keyboard flag
@@ -63,7 +63,7 @@ Codesg  segment  para  public  'code'
 
 begin:
     jmp  start_prog
-    
+
 pOldKbIntVector         dd             ?              ; save old int 9 vector here.
 pOldKbIOVector          dd             ?              ; save old int 16 vector here.
 bPrevKbFlag             db             0              ; record old value of KB_FLAG here.
@@ -166,7 +166,7 @@ ccInsKbBuf  endp
 ; See how many entries are in keyboard buffer.
 ; Input
 ;   None.
-; Return 
+; Return
 ;   CX    entries in keyboard buffer.
 ;****************************************************************************
 
@@ -180,7 +180,7 @@ ccGetBuffCount  proc  near
     shr   cx, 1
     ret
 
-gdk_2:	
+gdk_2:
     sub   cx, es:[wBufferStart]
     push  bx
     mov   bx, es:[wBufferEnd]
@@ -224,7 +224,7 @@ ccAddToKbBuffer  endp
 ; Input
 ;   AH    scan code
 ;   AL    ASCII code
-; Return: 
+; Return:
 ;   AX    converted entry value
 ;****************************************************************************
 
@@ -249,14 +249,14 @@ convert_KB_entry_1:
     mov   al, T_ZERO                   ; CHAR IS REALLY 0F0H.
     ret
 convert_KB_entry_x:
-    test  cs:[_wKbFeatureEnable], ZERO_SCAN_CODE_ENABLE	
-    jz    convert_KB_entry_z	
+    test  cs:[_wKbFeatureEnable], ZERO_SCAN_CODE_ENABLE
+    jz    convert_KB_entry_z
 
     test  al, 80h                      ; Use zero scan for extended character
     jz    convert_KB_entry_z	; if it normal exit
 
     cmp   al, 0E0h	               ; Check extended code
-    je    convert_KB_entry_z	
+    je    convert_KB_entry_z
 
     xor   ah, ah                       ;zero scan code
 
@@ -305,7 +305,7 @@ ccNormalizeVideoMode  endp
 ; Toggle graphic  keypad input mode.
 ; Input
 ;   None
-; Return 
+; Return
 ;   None
 ;****************************************************************************
 
@@ -316,7 +316,7 @@ ccToggleGraphicKeypadMode  proc  near
     cmp   _bKeypadMode, GRAPHIC_KEYPAD_MODE    ; go past last mode?
     je    cnk_ret_0                            ; Yes, set to first mode.
 
-cnk_1:  
+cnk_1:
     test  _wKbFeatureEnable, GRAPHIC_KEYPAD_ENABLE
     jnz   cnk_ret_1
 
@@ -324,7 +324,7 @@ cnk_ret_0:
     mov   _bKeypadMode, NORMAL_KEYPAD_MODE
     jmp   cnk_ret
 
-cnk_ret_1: 
+cnk_ret_1:
     mov   _bKeypadMode, GRAPHIC_KEYPAD_MODE
 
 cnk_ret:
@@ -336,7 +336,7 @@ ccToggleGraphicKeypadMode  endp
 ; Toggle Thai numeric keypad input mode.
 ; Input
 ;   None
-; Return 
+; Return
 ;   None
 ;****************************************************************************
 
@@ -345,9 +345,9 @@ ccToggleThaiKeypadMode  proc  near
     jz    cnt_ret
 
     cmp   _bKeypadMode, THAI_NUMERIC_KEYPAD_MODE
-    je    cnt_ret_0     
+    je    cnt_ret_0
 
-cnt_1:  
+cnt_1:
     test  _wKbFeatureEnable, THAI_NUMERIC_KEYPAD_ENABLE
     jnz   cnt_ret_1
 
@@ -355,7 +355,7 @@ cnt_ret_0:
     mov   _bKeypadMode, NORMAL_KEYPAD_MODE
     jmp   cnt_ret
 
-cnt_ret_1: 
+cnt_ret_1:
     mov   _bKeypadMode, THAI_NUMERIC_KEYPAD_MODE
 
 cnt_ret:
@@ -386,7 +386,7 @@ ccKbClick  proc  near
 kc_1:
     call  ccMakeSound
 
-kc_ret: 
+kc_ret:
 
     pop   dx
     pop   cx
@@ -410,7 +410,7 @@ ccProcessScanCode       proc    near
     cmp   [bIsAltHotKey], FALSE        ;Possible ALT-HOT KEY?
     je    ps_ret                       ;No, skip.
 
-ps_1:   
+ps_1:
 
     cmp   ah, _bGraphicKeyPadModeKey
     jne   ps_2
@@ -437,7 +437,7 @@ ps_3:
 ps_ret_1:
 
      mov  es:[bAltInput], 0            ;Zero alternate input value.
- 
+
 ps_ret:
     ret
 ccProcessScanCode  endp
@@ -469,7 +469,7 @@ ccToggleKbInputMode    endp
 ; A break code has just been received see if it is a release
 ; of an enabled select-thai key and take appropriate action
 ; to set keyboard input mode.
-; Input:	
+; Input:
 ;   AH    keyboard break code
 ; Return
 ;    none
@@ -532,7 +532,7 @@ ccCheckSelectThaiKey2  proc  near
     test  es:[bKbFlag], ALT_SHIFT
     jz    ccCheckSelectThaiKey2_x
 
-    test  es:[bKbFlag], CTL_SHIFT + LEFT_SHIFT + RIGHT_SHIFT  
+    test  es:[bKbFlag], CTL_SHIFT + LEFT_SHIFT + RIGHT_SHIFT
                                        ;Skip if CTRL-SHIFT key being pressed.
     jnz   ccCheckSelectThaiKey2_x
 
@@ -650,7 +650,7 @@ cs_m_1:
     test  es:[bKbFlag], ALT_SHIFT      ;Skip if ALT key not being pressed.
     jz    cs_ret
 
-    test  es:[bKbFlag], CTL_SHIFT      ; + NUM_STATE + CAPS_STATE + SCROLL_STATE                
+    test  es:[bKbFlag], CTL_SHIFT      ; + NUM_STATE + CAPS_STATE + SCROLL_STATE
                                        ; Skip if CTRL-SHIFT key being pressed.
     jnz   cs_ret
 
@@ -689,12 +689,12 @@ cnl_0:
 
 cnl_no:
     clc
-    ret       
+    ret
 ccCheckNumLockState  endp
 
 
 ;****************************************************************************
-; A scan code - ASCII code pair has just been added to keyboard 
+; A scan code - ASCII code pair has just been added to keyboard
 ; buffer
 ; For certain character codes:
 ; If in THAI input mode then convert them to thai character.
@@ -723,7 +723,7 @@ ck_0:
     jnz   ck_ok_retz                   ; CTRL KEY IS BEING HELD DOWN THEN
                                        ; NO CONVERTION ACTION REQUIRED.
     cmp   _bInputMode, TRUE            ; IN THAI MODE?
-    jne   ck_keypad                    ; NO, GO CHECK KEYPAD MODE    
+    jne   ck_keypad                    ; NO, GO CHECK KEYPAD MODE
 
     cmp   ah, 35h                      ; IF CHAR'S SCAN CODE > 35H
     ja    ck_1                         ; THEN GO CHECK FOR KEYPAD INPUT
@@ -746,10 +746,10 @@ ck_0:
     inc   bx
 
 ck_convert_to_thai:
- 
+
     push  bx
 
-    mov   si, word ptr _bKbTableNumber 
+    mov   si, word ptr _bKbTableNumber
     and   si, 00ffh
     shl   si, 1
     mov   bx, offset  bKbTable
@@ -764,7 +764,7 @@ ck_convert_to_thai:
     stc                                ; set return flag to discard code.
     jmp   ck_ret
 
-ck_1:	
+ck_1:
 ; in thai mode, convert keypad input to thai number if in
 ; NUM LOCK state.
 
@@ -779,11 +779,11 @@ ck_1:
 
     jmp   ck_2
 
-ck_ok_retz: 
+ck_ok_retz:
 
     jmp   ck_ok_ret
 
-ck_2:   
+ck_2:
 
     test  _wKbFeatureEnable, THAI_NUMERIC_KEYPAD_ENABLE
     jz    ck_ok_ret
@@ -1003,7 +1003,7 @@ keyboard_interrupt  endp
 ; (AH) = 0              read the next character struck from the KB.
 ; Input
 ;   none
-; Return   
+; Return
 ;   AL    ASCII code
 ;   AH    Scan code.
 ;
@@ -1055,7 +1055,7 @@ keyboard_interrupt  endp
 ;        The code used for both is 080h. Steps to convert the
 ;        assigned code back to their correct ASCII codes will be included
 ;        in this new int 16h. (using the unchanged scan codes).
-;        (2) Function 5 is modified so it will work with the larger TSM 
+;        (2) Function 5 is modified so it will work with the larger TSM
 ;        keyboard buffer.
 ;****************************************************************************
 
@@ -1109,12 +1109,12 @@ ReadChar:
 
 WriteChar:
     push  cs
-    call  _kWriteBuffer 
+    call  _kWriteBuffer
 
     pop   es
     pop   ds
 	iret
-	
+
 ; see if char avail to be read from keyboard.
 ; Must check result so that
 ;  1) 80h ASCII code with scan code = 10h convert to 0f0h
@@ -1148,7 +1148,7 @@ _kGetKey  endp
 
 ;****************************************************************************
 ; Write keyboard buffer
-; Input 
+; Input
 ;   CH    scan-code
 ;   CL    character code
 ; Return
@@ -1199,7 +1199,7 @@ _kStroke  endp
 ;   none
 ;****************************************************************************
 
-_kLockInputMode  proc  near     
+_kLockInputMode  proc  near
     push  ds
 
     push  cs
@@ -1233,7 +1233,7 @@ _kLockInputMode  endp
 ;   none
 ;****************************************************************************
 
-_kSetInputMode  proc  near     
+_kSetInputMode  proc  near
     pushf
 
     cmp   cs:[_bLockMode], 1           ; keyboard lock to English mode
@@ -1247,7 +1247,7 @@ _kSetInputMode  proc  near
 ExitkSetInputMode:
     popf
     ret
-_kSetInputMode  endp  
+_kSetInputMode  endp
 
 
 ;****************************************************************************
@@ -1258,12 +1258,10 @@ _kSetInputMode  endp
 ;   AL    input mode
 ;****************************************************************************
 
-_kGetInputMode  proc  near     
+_kGetInputMode  proc  near
     mov   al, cs:[_bInputMode]
     ret
-_kGetInputMode  endp 
+_kGetInputMode  endp
 
 Codesg  ends
         end  begin
-
-

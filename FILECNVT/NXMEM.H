@@ -19,4 +19,3 @@ void	setup_memory( void );
 void	show_memory( void );
 
 #endif	/* NXMEM_H */
-

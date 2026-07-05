@@ -8,7 +8,7 @@
 #	/D	display modification date (debug)
 #	/P	display all macro definations
 #
-#	28/3/91	Add FX100T 
+#	28/3/91	Add FX100T
 #
 
 !IF "$(PRODUCT)" == ""
@@ -38,7 +38,7 @@ _ASM_OBJd 	= tasm /zi /dDEBUG=1 $(_ASM) $(_DEF) $(?R), $@;
 _OBJ_EXE1	= tlink $(_LNK) @$(PLNK)\PRT.lnk
 # use Microsoft Masm
 !ELSE
-_LNK		= 
+_LNK		=
 _ASM_OBJ 	= masm $(_ASM) $(_DEF) $(?R), $@;
 _ASM_OBJd 	= masm $(_ASM) $(_DEF) $(?R), $@;
 _OBJ_EXE1	= link $(_LNK) @$(PLNK)\PRT.lnk
@@ -84,7 +84,7 @@ PLST2 =	$(POBJ)\PRTb.obj \
 #	$(PEXE)\lq800t.com \
 #	$(PEXE)\lq2500t.com \
 	[EXIT]
-	
+
 [INIT]	:
 	REM tm start
 

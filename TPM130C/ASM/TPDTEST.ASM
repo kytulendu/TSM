@@ -42,7 +42,7 @@ pcb_right_marg		db	_DEF_RIGHT_MARGIN	;Right margin
 total_line_spacing	db	_DEF_LINE_SPACING	;Line spacing
 opt_intra_line_spacing	db	_OPT_INTRA_LINE_SPACING	;Intra-line spacing
 pcb_font		db	_DEF_CHR_FONT		;Font
-pcb_chr_tbl		db	_DEF_CHR_TBL		;Character table 
+pcb_chr_tbl		db	_DEF_CHR_TBL		;Character table
 pcb_intl_chr_set	db	_DEF_INTL_CHR_SET	;International character set
 effective_master_style	label	byte
 effective_print_style	dw	0			;Print style : Normal
@@ -89,7 +89,7 @@ dpcb		label	byte
 def_total_line_spacing	db	_DEF_LINE_SPACING	;Line spacing
 def_intra_line_spacing	db	_OPT_INTRA_LINE_SPACING	;Intra-line spacing
 			db	_DEF_CHR_FONT		;Font
-			db	_DEF_CHR_TBL		;Character table 
+			db	_DEF_CHR_TBL		;Character table
 			db	_DEF_INTL_CHR_SET	;International character set
 			dw	0			;Print style : Normal
 			db	_DEF_COLOR		;Color
@@ -568,7 +568,7 @@ pt_1:
 	mov	cx, TBL_3_LEN
 	call	print_data_string
 	call	line_feed
-	
+
 	pop	si
 	pop	cx
 	ret
@@ -1617,7 +1617,7 @@ b_3:
 	;-----------	AL = 4
 
 	call	test_tbl_prn
-	
+
 
 	;-----------	AL = 5
 
@@ -1634,7 +1634,7 @@ b_3:
 	call	test_PCB
 
 	;---------------- AL = 6
-	
+
 	call	test_DPCB
 
 	;------------------ AL = 7
@@ -1706,5 +1706,3 @@ b_end:
 
 code	ends
 	end	start
-
-

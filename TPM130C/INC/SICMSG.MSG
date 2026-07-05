@@ -1,3 +1,2 @@
 PRODUCT_NAME	equ	': Thai Printer Driver.'
 VERSION_NAME	equ	'1.20  January/1991  Sahaviriya OA Group.'
-

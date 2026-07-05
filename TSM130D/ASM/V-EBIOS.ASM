@@ -1,5 +1,5 @@
 page	60,132
-Title	V-EBIOS.ASM --- Video EGA BIOS 
+Title	V-EBIOS.ASM --- Video EGA BIOS
 ;============================================================================
 ;
 ;
@@ -90,25 +90,25 @@ code		segment public para 'code'
 		assume	cs:code,ds:code
 
 video_entry_table_ega	label	word
-		dw	set_mode_ega		
-		dw	char_load_ega		
-		dw	alt_select_ega		
-		dw	turnoff_cursor_ega	
-		dw	turnoff_screen_ega	
-		dw	turnon_screen_ega	
-		dw	get_real_cursor_posn_ega	
-		dw	set_real_cursor_posn_ega	
-		dw	set_cursor_posn_ega	
-		dw	set_cursor_type_ega	
-		dw	set_crt_start_ega	
+		dw	set_mode_ega
+		dw	char_load_ega
+		dw	alt_select_ega
+		dw	turnoff_cursor_ega
+		dw	turnoff_screen_ega
+		dw	turnon_screen_ega
+		dw	get_real_cursor_posn_ega
+		dw	set_real_cursor_posn_ega
+		dw	set_cursor_posn_ega
+		dw	set_cursor_type_ega
+		dw	set_crt_start_ega
 		dw	select_video_parms_ega
 		dw	select_font_ega
 		dw	change_font_ega
 		dw	change_video_ega
 		dw	change_page_ega
-		dw	check_text_mode_ega	
-		dw	init_norm_screen_ega	
-		dw	init_thai_screen_ega	
+		dw	check_text_mode_ega
+		dw	init_norm_screen_ega
+		dw	init_thai_screen_ega
 		dw	correct_crt_start_ega
 		dw	change_screen_ega
 
@@ -620,48 +620,48 @@ THAI_COLOR_BASE_EGA	= $-offset video_parms_ega
 thai_ega_video_color_parm	label	byte
 	db	50h,18h,0eh
 	dw	1000h
-		     
-	db	1h	;clocking mode- 9 dot clock	
-	db	3h	;map mask- enable map 0 & 1	
-	db	0h	;character map select- block 0	
-	db	3h	;memory mode-even addr=map0&2	
-	
-	db 	0a7h	;miscellaneous			
 
-	db	05bh	; horizontal total	  
-	db	04fh  	; horiznontal display end 
-	db	053h  	; start horizontal blank  
-	db	037h  	; end horizontal blank	  
-	db	051h  	; start hor. retrace	  
-	db	05bh  	; end hor. retrace	  
-	db  	vtd_e+20; vertical total	  
-	db	01fh  	; overflow		  
-	db	0h    	; preset row scan	  
-	db	3h  	; max scan line		  
-	db	6h   	; cursor start		  
-	db	7h   	; cursor end		  
-	db	HIGH (CRT1_START_EGA/2)	; start address high	  
-	db	LOW  (CRT1_START_EGA/2)	; start address low	  
-	db	0h    	; cursor location high	  
-	db	0h    	; cursor location low	  
+	db	1h	;clocking mode- 9 dot clock
+	db	3h	;map mask- enable map 0 & 1
+	db	0h	;character map select- block 0
+	db	3h	;memory mode-even addr=map0&2
+
+	db 	0a7h	;miscellaneous
+
+	db	05bh	; horizontal total
+	db	04fh  	; horiznontal display end
+	db	053h  	; start horizontal blank
+	db	037h  	; end horizontal blank
+	db	051h  	; start hor. retrace
+	db	05bh  	; end hor. retrace
+	db  	vtd_e+20; vertical total
+	db	01fh  	; overflow
+	db	0h    	; preset row scan
+	db	3h  	; max scan line
+	db	6h   	; cursor start
+	db	7h   	; cursor end
+	db	HIGH (CRT1_START_EGA/2)	; start address high
+	db	LOW  (CRT1_START_EGA/2)	; start address low
+	db	0h    	; cursor location high
+	db	0h    	; cursor location low
 vtd_e	=	low(400-257)
 vtr_s	=	vtd_e+2
 vtb_s	=	vtd_e+1
-	db	vtr_s	; vertical retrace start  
+	db	vtr_s	; vertical retrace start
 	db 20h or ((vtr_s+6)and 0fh)	; vertical retrace end
-	db	vtd_e	; vertical display end	       
-	db	028h  	; offset		       
-	db	010h  	; underline location	       
-	db	vtb_s	; start vertical blank	       
+	db	vtd_e	; vertical display end
+	db	028h  	; offset
+	db	010h  	; underline location
+	db	vtb_s	; start vertical blank
 	db 	(vtb_s+1)and 1fh	; end vertical blank
-	db	0a3h 	; mode control		       
-	db	0ffh 	; line compare		       
-		     
+	db	0a3h 	; mode control
+	db	0ffh 	; line compare
+
 	db	0,1h,2h,3h,4h,5h,3eh,7h
 	db	38h,39h,3ah,3bh,3ch,3dh,3eh,3fh
 
 	db	8h,0,0fh,0
-	db	0,0,0,0,0,10h,0eh,0,0ffh	       
+	db	0,0,0,0,0,10h,0eh,0,0ffh
 
 LENGTH_THAI_COLOR_BASE_EGA	= $-offset thai_ega_video_color_parm
 
@@ -831,48 +831,48 @@ crt_mode_set_tbl_ega	label	byte
 ;thai_egap_video_color_parm	label	byte
 ;	db	50h,18h,0eh
 ;	dw	1000h
-;		     
-;	db	1h	;clocking mode- 9 dot clock	
-;	db	3h	;map mask- enable map 0 & 1	
-;	db	0h	;character map select- block 0	
-;	db	3h	;memory mode-even addr=map0&2	
-;	
-;	db 	0abh	;miscellaneous			
+;
+;	db	1h	;clocking mode- 9 dot clock
+;	db	3h	;map mask- enable map 0 & 1
+;	db	0h	;character map select- block 0
+;	db	3h	;memory mode-even addr=map0&2
+;
+;	db 	0abh	;miscellaneous
 ;
 ;p_vtd_e	=	low(500-257)
 ;p_vtr_s	=	p_vtd_e+1
 ;p_vtb_s	=	p_vtd_e+1
-;	db	066h	; horizontal total	  
-;	db	04fh  	; horiznontal display end 
-;	db	053h  	; start horizontal blank  
-;	db	03dh  	; end horizontal blank	  
-;	db	055h  	; start hor. retrace	  
-;	db	03fh  	; end hor. retrace	  
-;	db  	0fdh ;LOW(508-257); vertical total	  
-;	db	01fh  	; overflow		  
-;	db	0h    	; preset row scan	  
-;	db	3h  	; max scan line		  
-;	db	6h   	; cursor start		  
-;	db	7h   	; cursor end		  
-;	db	010h   	; start address high	  
-;	db	0h    	; start address low	  
-;	db	0h    	; cursor location high	  
-;	db	0h    	; cursor location low	  
-;	db	p_vtr_s	; vertical retrace start  
+;	db	066h	; horizontal total
+;	db	04fh  	; horiznontal display end
+;	db	053h  	; start horizontal blank
+;	db	03dh  	; end horizontal blank
+;	db	055h  	; start hor. retrace
+;	db	03fh  	; end hor. retrace
+;	db  	0fdh ;LOW(508-257); vertical total
+;	db	01fh  	; overflow
+;	db	0h    	; preset row scan
+;	db	3h  	; max scan line
+;	db	6h   	; cursor start
+;	db	7h   	; cursor end
+;	db	010h   	; start address high
+;	db	0h    	; start address low
+;	db	0h    	; cursor location high
+;	db	0h    	; cursor location low
+;	db	p_vtr_s	; vertical retrace start
 ;	db 20h or ((p_vtr_s+6)and 0fh)	; vertical retrace end
-;	db	p_vtd_e	; vertical display end	       
-;	db	028h  	; offset		       
-;	db	010h  	; underline location	       
-;	db	p_vtb_s	; start vertical blank	       
+;	db	p_vtd_e	; vertical display end
+;	db	028h  	; offset
+;	db	010h  	; underline location
+;	db	p_vtb_s	; start vertical blank
 ;	db (p_vtb_s+1)and 1fh	; end vertical blank
-;	db	0a3h 	; mode control		       
-;	db	0ffh 	; line compare		       
-;		     
+;	db	0a3h 	; mode control
+;	db	0ffh 	; line compare
+;
 ;	db	0,1h,2h,3h,4h,5h,3eh,7h
 ;	db	38h,39h,3ah,3bh,3ch,3dh,3eh,3fh
 ;
 ;	db	8h,0,0fh,0
-;	db	0,0,0,0,0,10h,0eh,0,0ffh	       
+;	db	0,0,0,0,0,10h,0eh,0,0ffh
 ;
 ;============================================================================
 ; * After TSM 1.20 August no longer support EGA PLUS
@@ -920,7 +920,7 @@ set_mode_ega	proc	near
 
 		;
 		;	Recall video parameter before call old EGA BIOS
-		;		
+		;
 		push	ax
 		mov	dh,ENGLISH_FONT
 		call	select_font_ega
@@ -941,10 +941,10 @@ set_mode_ega_0:	;
 		mov	word ptr [int43_ptr]+2,es
 		sti
 
-		and	_info,NOT (WAIT_WRITE+EGA_NOT_ACTIVE) 
+		and	_info,NOT (WAIT_WRITE+EGA_NOT_ACTIVE)
 
 		push	ax			;save crt mode select
-		test	_info,MONO_ATTACHED 
+		test	_info,MONO_ATTACHED
 		jz	set_mode_ega_2		;jump to test color mode
 
 		;
@@ -952,7 +952,7 @@ set_mode_ega_0:	;
 		;
 		mov	ax,word ptr _equip_flag
 		and	al,30h
-		cmp	al,MONO_CRT 
+		cmp	al,MONO_CRT
 		jz	set_mode_ega_3		;jump to set mono mode
 
 		;
@@ -1046,15 +1046,15 @@ set_mode_ega_6:	;
 		call	make_base_ega
 		mov	cs:current_crt_parm,cx
 
-		mov	al,es:[bx].ega_crtp_col 
+		mov	al,es:[bx].ega_crtp_col
 		sub	ah,ah
 		mov	_crt_cols,ax
-		mov	al,es:[bx].ega_crtp_row 
+		mov	al,es:[bx].ega_crtp_row
 		mov	_rows,al
-		mov	al,es:[bx].ega_crtp_pels 
+		mov	al,es:[bx].ega_crtp_pels
 		sub	ah,ah
 		mov	_points,ax
-		mov	ax,es:[bx].ega_crtp_len 
+		mov	ax,es:[bx].ega_crtp_len
 		mov	_crt_len,ax
 
 		sub	bx,bx			;block 0
@@ -1077,7 +1077,7 @@ set_mode_ega_6a:;
 		cmp	cs:current_crt_parm,THAI_COLOR_BASE_EGA
 		jne	set_mode_ega_7		;set normal
 
-		
+
 		cmp	cs:init_thai_flag,THAI_VIDEO
 		jne	set_mode_ega_7		;set normal
 
@@ -1089,7 +1089,7 @@ set_mode_ega_7:
 		call	font_load_ega		;bl = block to load
 		call	dds_abs0
 		assume	ds:abs0
-		
+
 		mov	ah,_crt_mode
 		cmp	ah,MONOCHROME
 		jz	set_mode_ega_8		;Load mono font
@@ -1164,12 +1164,12 @@ set_mode_ega_11:
 		jbe	set_mode_ega_16
 
 set_mode_ega_12:
-		les	bx,dword ptr _alt_tbl_ptr 
-		les	bx,dword ptr es:[bx].video_graph_ptr_1 
+		les	bx,dword ptr _alt_tbl_ptr
+		les	bx,dword ptr es:[bx].video_graph_ptr_1
 		mov	ax,es
 		or	ax,bx
 		jz	set_mode_ega_15
-		mov	si,graph_byte_of_mode_1 
+		mov	si,graph_byte_of_mode_1
 
 set_mode_ega_13:
 		mov	al,es:[bx+si]
@@ -1182,27 +1182,27 @@ set_mode_ega_13:
 
 set_mode_ega_14:
 		cli
-		mov	al,es:[bx].graph_display_row_1 
+		mov	al,es:[bx].graph_display_row_1
 		dec	al
 		mov	_rows,al
 		mov	ax,es:[bx].graph_byte_per_char_1
 		mov	_points,ax
-		mov	ax,word ptr es:[bx].graph_font_ptr_1 
-		mov	word ptr [int43_ptr],ax 
-		mov	ax,word ptr es:[bx].graph_font_ptr_1+2 
-		mov	word ptr [int43_ptr]+2,ax 
+		mov	ax,word ptr es:[bx].graph_font_ptr_1
+		mov	word ptr [int43_ptr],ax
+		mov	ax,word ptr es:[bx].graph_font_ptr_1+2
+		mov	word ptr [int43_ptr]+2,ax
 		sti
 
 set_mode_ega_15:
 		jmp	set_mode_ega_19
 
 set_mode_ega_16:
-		les	bx,dword ptr _alt_tbl_ptr 
-		les	bx,dword ptr es:[bx].video_alpha_ptr_1 
+		les	bx,dword ptr _alt_tbl_ptr
+		les	bx,dword ptr es:[bx].video_alpha_ptr_1
 		mov	ax,es
 		or	ax,bx
 		jz	set_mode_ega_19
-		mov	si,alpha_byte_of_mode_1 
+		mov	si,alpha_byte_of_mode_1
 
 set_mode_ega_17:
 		mov	al,es:[bx+si]
@@ -1215,21 +1215,21 @@ set_mode_ega_17:
 
 set_mode_ega_18:
 		push	bp
-		push	es 
-		push	bx 
-		mov	ah,es:[bx].alpha_byte_per_char_1 
-		mov	al,es:[bx].alpha_block_to_load_1 
-		mov	cx,es:[bx].alpha_count_to_store_1 
-		mov	dx,es:[bx].alpha_char_offset_1 
-		les	bp,dword ptr es:[bx].alpha_font_ptr_1 
-		mov	bx,ax 
+		push	es
+		push	bx
+		mov	ah,es:[bx].alpha_byte_per_char_1
+		mov	al,es:[bx].alpha_block_to_load_1
+		mov	cx,es:[bx].alpha_count_to_store_1
+		mov	dx,es:[bx].alpha_char_offset_1
+		les	bp,dword ptr es:[bx].alpha_font_ptr_1
+		mov	bx,ax
 		mov	ax,1110h
 		int	10h
 		pop	bx
 		pop	es
 		pop	bp
 
-		mov	al,es:[bx].alpha_display_row_1 
+		mov	al,es:[bx].alpha_display_row_1
 		cmp	al,0ffh
 		jz	set_mode_ega_19
 		dec	al
@@ -1298,17 +1298,17 @@ set_ctype_ega	proc	near
 		assume	ds:abs0
 
 		test	ch,20h			;call to blank cursor ?
-		jz	set_ctype_ega_1		
+		jz	set_ctype_ega_1
 		jmp	set_ctype_ega_pass	;yes, then pass to BIOS
 
 set_ctype_ega_1:
-		test	[_info],8		;make sure EGA active		
-		jz	set_ctype_ega_2		
+		test	[_info],8		;make sure EGA active
+		jz	set_ctype_ega_2
 		jmp	set_ctype_ega_pass	;exit if it's not
 
 set_ctype_ega_2:
 		test	[_info],1		;emulation bit set ?
-		jz	set_ctype_ega_3		
+		jz	set_ctype_ega_3
 		jmp	set_ctype_ega_pass  	;yes, then exit
 
 set_ctype_ega_3:;
@@ -1325,18 +1325,18 @@ set_ctype_ega_3:;
 		;
 		mov	bx,cx			;save cursor in BX
 		mov	cx,[_points]
-				
+
 		mov	al,cl			;return points in CX
 		dec	al			;determine the last scan line
 		sub	al,bl			;calculate adjustment value
-		
+
 		or	bh,bh			;adjust starting scan line?
 		je	end_line		;not if it's zero
 		add	bh,al			;adjust starting scan line
 end_line:	add	bl,al			;adjust ending scan line
 
 		cmp	bx,0C0Dh		;Normal EGA underline cursor?
-		jne	skip			
+		jne	skip
 		mov	bx,0B0Ch		;yes, then raise it a line
 
 skip:		inc	bl			;adjust ending for EGA
@@ -1349,16 +1349,16 @@ nowrap:		or	bx,bx			;full height cursor ?
 		mov	bl,1Eh			;adjust for full height
 
 notfull:	mov	cx,bx			;copy cursor to CX
-		
+
 set_ctype_ega_set:
 		;	Set cursor and exit
-		;	
+		;
 		mov	[_cursor_mode],cx
 		call	set_cursor_type_ega
 
 		pop	ds
 		pop	bp
-		ret		
+		ret
 
 set_ctype_ega_pass:
 		jmp	set_ctype_ega_set
@@ -1502,7 +1502,7 @@ make_base_ega	endp
 
 ;============================================================================
 ;
-;	SET_REGS_EGA:- reset mode of EGA 
+;	SET_REGS_EGA:- reset mode of EGA
 ;	Input  : AH = crt mode
 ;
 set_regs_ega	proc	near
@@ -1719,7 +1719,7 @@ init_thai_ega_1:
 init_thai_ega_x:;
 		pop	bx
 		pop	es
-		
+
 	       	pop	ds
 		pop	bp
 		ret
@@ -1742,11 +1742,11 @@ init_thai_text_ega	proc	near
 		mov	ax,word ptr es:[bx].ega_crtp_crt_ctrl.ega_cur_start
 		xchg	al,ah
 		and	ah,NOT (20h)	;cut hide cursor bit
-;		
+;
 ; * correct bug when program read cursor size and save it
 ; so we use emulate cursor size
-;		
-		mov	ax,0607h	;standard color cursor size	
+;
+		mov	ax,0607h	;standard color cursor size
 		mov	_cursor_mode,ax
 
 		test	_info,NOT_CLEAR_CRT
@@ -1815,7 +1815,7 @@ init_norm_ega_1:
 init_norm_ega_x:;
 		pop	bx
 		pop	es
-		
+
 	       	pop	ds
 		pop	bp
 		ret
@@ -1868,7 +1868,7 @@ pal_set		endp
 ;============================================================================
 ;
 ;	SET PALETTE function 10h
-;	
+;
 ;	input:	AL = 00h Set individual palette regs.
 ;		     BL = Palette register to set
 ;		     BH = Value to set
@@ -2045,7 +2045,7 @@ set_pal_ega	endp
 ;============================================================================
 ;
 ;	FONT GEN LOAD :- Load text font to video ram
-;	
+;
 ;	input:	AL = 0 User load
 ;		     1 load 8x14 font
 ;		     2 load 8x8  font
@@ -2245,7 +2245,7 @@ char_load_ega	proc	near
 		call	set_regs_ega
 		call	sub_pal_on
 		pop	bp
-		
+
 		call	dds_abs0
 		assume	ds:abs0
 		mov	cx,_cursor_mode
@@ -2256,7 +2256,7 @@ char_load_ega_1:
 		jmp	char_load_ega_x
 
 char_load_ega_2:;
-		;	Set block 
+		;	Set block
 		;
 		jnz	char_load_ega_3
 		call	set_block_ega
@@ -2803,7 +2803,7 @@ change_font_ega proc	near
 		call	dds_abs0
 		assume	ds:abs0
 		mov	cx,_crt_start
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_ega
 
 		xor	bh,bh
@@ -2947,7 +2947,7 @@ init_norm_screen_ega	proc	near
 		call	init_norm_ega
 
 		mov	cx,_crt_start
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_ega
 
 		xor	bh,bh
@@ -3049,7 +3049,7 @@ correct_crt_start_ega	proc	near
 ccr_x:
 		pop	dx
 		pop	ax
-		ret		
+		ret
 
 correct_crt_start_ega	endp
 
@@ -3074,4 +3074,3 @@ change_screen_ega	endp
 
 code	ends
 end
-

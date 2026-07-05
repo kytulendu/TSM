@@ -13,4 +13,3 @@ int	make_byte_width( int bitwidth );
 void	write_status(char *fmt, ... );
 
 #endif	/* NXUTIL_H */
-

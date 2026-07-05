@@ -1,6 +1,6 @@
 ; SHIELD1.ASM - Perform decript exe file content that encript by WSERIAL.EXE
 ;		This is the first shield and it will call to shield 2,3,4
-; 
+;
 ; 19 Sep 1991  Create by Supoat Satirapiputkun
 ; 11 Dec 1992  Put code to check that the exe file has been write serial
 ;	       if not, Tell user to contact ThaiSoft technical support
@@ -28,18 +28,18 @@ buff_es		dw	0
 
 err_offset	equ	(offset err_msg   - offset skip)
 start_offset	equ	(offset start   - offset skip)
-save_ds		equ	(offset buff_ds - offset skip)	
+save_ds		equ	(offset buff_ds - offset skip)
 save_es		equ	(offset buff_es - offset skip)
 
-shield1:	call	skip		;make BX = base	of storage variable	
-skip:		pop	bx				
+shield1:	call	skip		;make BX = base	of storage variable
+skip:		pop	bx
 
 		;
 		;	Save register
 		;
 		mov	cs:save_ds[bx],ds	;save psp segment
 		mov	cs:save_es[bx],es	;save psp segment
-	
+
 		;set up all segment to com file
 		mov	ax,cs
 		mov	ds,ax
@@ -69,7 +69,7 @@ skip:		pop	bx
 		int	21h
 		mov	ax,4c01h		;exit program
 		int	21h
-		
+
 		;
 xor_loop:	;
 		;	Decript by contstant xor with cipher key
@@ -90,5 +90,3 @@ xor_loop:	;
 start		endp
 code		ends
 		end	start
-
-

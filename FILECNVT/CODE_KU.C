@@ -35,4 +35,3 @@ unsigned char xcode_table[128] =
 	UNDF,UNDF,UNDF,UNDF,UNDF,UNDF,UNDF,UNDF
 
 };
-

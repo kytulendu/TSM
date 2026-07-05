@@ -2203,5 +2203,4 @@ font_tf0	label	byte
 	db	00000000b	; ........ 15
 fontseg	ends
 ;
-end		
-
+end

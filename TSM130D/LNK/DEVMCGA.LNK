@@ -15,4 +15,3 @@ DEVOBJ\tsm-i.obj     +DEVOBJ\devmain.obj  +
 DEVOBJ\v-fthi25.obj
 DEVEXE\tsmmcga.exe
 DEVEXE\tsmmcga.map/map;
-

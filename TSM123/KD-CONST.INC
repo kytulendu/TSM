@@ -9,12 +9,12 @@
 ;****************************************************************************
 
 KB_SIZE      equ        16             ; Keyboad buffer size
-BUFFER_FULL  equ        1              ; Keyboard buffer full 
+BUFFER_FULL  equ        1              ; Keyboard buffer full
 
 ; ASCII Character Set Equates.
 ;----------------------------------------------------------------------------
 NUL       equ           000h           ;Null
-BEL       equ           007h           ;Bell 
+BEL       equ           007h           ;Bell
 BS        equ           008h           ;Back space
 HT        equ           009h           ;Horizontal tab
 LF        equ           00Ah           ;Line feed
@@ -36,7 +36,7 @@ SPACE     equ           020h           ;Space bar
 DEL       equ           07Fh           ;Delete
 
 TAB       equ	009h           ;Horizontal tab
-BLANK     equ	020h           ;Blank 
+BLANK     equ	020h           ;Blank
 SPC_CODE  equ	080H           ;Use for representing SALA-A and
 
 SALA_A                  equ              0E0H           ;Sala-a vowel.
@@ -53,7 +53,7 @@ KEY_39                  equ              026H           ;Scan code of 'L' key
 UNLOCK                  equ              0
 
 
-; KEYPAD MODES SUBFUNCTIONS 
+; KEYPAD MODES SUBFUNCTIONS
 ;----------------------------------------------------------------------------
 
 NORMAL_KEYPAD_MODE        equ            0
@@ -61,7 +61,7 @@ THAI_NUMERIC_KEYPAD_MODE  equ            1
 GRAPHIC_KEYPAD_MODE       equ            2
 ZERO_SCAN_CODE_ENABLE     equ            4
 
-; KB COMMANDS 
+; KB COMMANDS
 ;----------------------------------------------------------------------------
 KB_DATA                 equ            60H            ; KEYBOARD SCAN CODE PORT
 
@@ -99,7 +99,7 @@ SKEYS                   equ            CAPS_SHIFT+NUM_SHIFT+SCROLL_SHIFT+SYS_SHI
 SPACE_CODE              equ            3920h          ; Scan code + ASCII code of SPACE
 
 
-; KEYPAD KEYS SCAN CODES 
+; KEYPAD KEYS SCAN CODES
 ;----------------------------------------------------------------------------
 KEYPAD_INS_KEY          equ              52H            ;INS/0 KEY
 KEYPAD_DEL_KEY          equ              53H            ;DEL/. KEY
@@ -161,4 +161,3 @@ VIDEO_PORT4             equ            0379H          ; VIDEO PORT ADDR
 ;----------------------------------------------------------------------------
 ERR_TONE                equ              300
 ERR_DURATION            equ              150
-

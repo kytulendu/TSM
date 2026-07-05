@@ -155,7 +155,7 @@ char *argv[];
 			xfwrite(output_stream, bufptr, field[cur_fd].length);
 		}
 	}
-	
+
 	write_status("");
 	/* copy remainding data to end of file */
 	fd_offset = xftell( input_stream );
@@ -165,10 +165,9 @@ char *argv[];
 		xfwrite(output_stream,&c, sizeof( c ) );
 	}
 
-	/* start data record */ 
+	/* start data record */
 	xfcloseall();
 	printf("Conversion complete.\n");
 	printf("Wrong characters sequence found  = %ld\n",sum_ord_error);
 	printf("Wrong duplicate vowel found = %ld\n",sum_dup_error);
 }
-

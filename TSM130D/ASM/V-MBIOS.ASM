@@ -1,5 +1,5 @@
 page	60,132
-Title	V-MBIOS.ASM --- Video MCGA BIOS 
+Title	V-MBIOS.ASM --- Video MCGA BIOS
 ;============================================================================
 ;
 ;
@@ -23,7 +23,7 @@ Title	V-MBIOS.ASM --- Video MCGA BIOS
 ;
 ;============================================================================
 
-include	tsm.inc	
+include	tsm.inc
 ifdef debug
 include	v-mbios.pub
 endif
@@ -94,25 +94,25 @@ code		segment public para 'code'
 		assume	cs:code,ds:code
 
 video_entry_table_mcga	label	word
-		dw	set_mode_mcga		
-		dw	char_load_mcga		
-		dw	alt_select_mcga		
-		dw	turnoff_cursor_mcga	
-		dw	turnoff_screen_mcga	
-		dw	turnon_screen_mcga	
-		dw	get_real_cursor_posn_mcga	
-		dw	set_real_cursor_posn_mcga	
-		dw	set_cursor_posn_mcga	
-		dw	set_cursor_type_mcga	
-		dw	set_crt_start_mcga	
+		dw	set_mode_mcga
+		dw	char_load_mcga
+		dw	alt_select_mcga
+		dw	turnoff_cursor_mcga
+		dw	turnoff_screen_mcga
+		dw	turnon_screen_mcga
+		dw	get_real_cursor_posn_mcga
+		dw	set_real_cursor_posn_mcga
+		dw	set_cursor_posn_mcga
+		dw	set_cursor_type_mcga
+		dw	set_crt_start_mcga
 		dw	select_video_parms_mcga
 		dw	select_font_mcga
 		dw	change_font_mcga
 		dw	change_video_mcga
 		dw	change_page_mcga
-		dw	check_text_mode_mcga	
-		dw	init_norm_screen_mcga	
-		dw	init_thai_screen_mcga	
+		dw	check_text_mode_mcga
+		dw	init_norm_screen_mcga
+		dw	init_thai_screen_mcga
 		dw	correct_crt_start_mcga
 		dw	change_screen_mcga
 
@@ -283,7 +283,7 @@ mcga_palette_color	label	byte
 mcga_crt_parms	label	byte
 		;-----------------------
 		; Color 0,1
-		;-----------------------	
+		;-----------------------
 		db	28h,18h,08h	;Column,Row,Pels per Character
 		dw	0800h		;Page Length
 		db	00h,00h
@@ -335,7 +335,7 @@ mcga_thai_text_parms	label	byte
 VERT_TOTAL	=	510
 VERT_DISP	=	500
 		;-----------------------
-		; Color 2,3 Emulated (thai)  
+		; Color 2,3 Emulated (thai)
 		;-----------------------
 		db	MAX_COL			;Column
 		db	MAX_ROW - 1		;Row
@@ -372,7 +372,7 @@ VERT_DISP	=	500
 		db	00h			;Extended Mode Control reg.
 
 		;-----------------------
-		; Color 4,5 
+		; Color 4,5
 		;-----------------------
 		db	28h,18h,08h	;Column,Row,Pels per Character
 		dw	4000h		;Page Length
@@ -402,7 +402,7 @@ VERT_DISP	=	500
 		db	00h		;Extended Mode Control register
 
 		;-----------------------
-		; Color 6 	 
+		; Color 6
 		;-----------------------
 		db	50h,18h,08h	;Column,Row,Pels per Character
 		dw	4000h		;Page Length
@@ -464,7 +464,7 @@ C13		=	$
 		db	05h		;Extended Mode Control register
 
 		;-----------------------
-		; Color 13 Emulated 
+		; Color 13 Emulated
 		;-----------------------
 		db	28h,18h,08h	;Column,Row,Pels per Character
 		dw	0FFFFh		;Page Length
@@ -486,7 +486,7 @@ C13		=	$
 ;============================================================================
 mcga_normal_parms	label	byte
 		;-----------------------
-		; Color 2,3 Emulated (old value)  
+		; Color 2,3 Emulated (old value)
 		;-----------------------
 		db	50h,18h,10h	;Column,Row,Pels per Character
 		dw	1000h		;Page Length
@@ -619,7 +619,7 @@ disable_write	proc	near
 		mov	dx,MCGA_INDEX
 		mov	ah,mcga_mode_ctrl     	;mode control reg.
 		call	in_dx			;
-		or	al,80h			;make inhibit write 
+		or	al,80h			;make inhibit write
 		mov	ah,mcga_mode_ctrl
 		call	out_dx
 		ret
@@ -636,7 +636,7 @@ disable_write	endp
 out_mcga	proc	near
 
 		mov	dx,MCGA_INDEX
-		xor	ah,ah	
+		xor	ah,ah
 out_mcga_1:	;
 		;	Loop set MCGA register
 		;
@@ -645,10 +645,10 @@ out_mcga_1:	;
 		inc	bx
 		inc	ah
 		loop	out_mcga_1
-		
+
 		ret
 
-out_mcga	endp	
+out_mcga	endp
 
 ;============================================================================
 ;
@@ -685,7 +685,7 @@ check_vsync_mcga	endp
 ;============================================================================
 ;
 ;	MAKE_BASE :- Get CRT parameter
-;	
+;
 ;	input : None
 ;	return: BX = CRT parameter
 ;		CX = Bias offset
@@ -707,7 +707,7 @@ make_base_mcga	proc	near
 
 		les	bx,alt_tbl_ptr	;Load alterante video parameter
 		les	bx,es:[bx]	;Load video parameter pointer
-		mov	di,bx		;Save 
+		mov	di,bx		;Save
 
 		add	bx,V_BIAS	;Skip to CRT parameter (+0030h)
 
@@ -774,7 +774,7 @@ make_ext_info	proc	near
 		call	dds_bios
 		assume	ds:bios_data
 		mov	dx,MCGA_INDEX
-		mov	ah,mcga_int_ctrl	;Point interrupt control	
+		mov	ah,mcga_int_ctrl	;Point interrupt control
 		call	in_dx
 		mov	bl,al
 		or	al,80h			;Force to register 12h
@@ -799,17 +799,17 @@ make_ext_info	proc	near
 		jnz	make_ext_info_2		;Is it a Analog Color ?
 
 		;
-		;	Set config. for color attached 
+		;	Set config. for color attached
 		;	= use font 8x16
 		;	= color attached
 		;	= enable defult palette load
 		;
-		mov	ext_info,10h		
+		mov	ext_info,10h
 		jmp	make_ext_info_2
 
 make_ext_info_1:
 		;
-		;	Set config. for color attached 
+		;	Set config. for color attached
 		;	= use font 8x16
 		;	= monochrome attached
 		;	= disable defult palette load
@@ -856,7 +856,7 @@ write_pal_reg	endp
 ;============================================================================
 ;
 ;	WRITE_SINGLE_PAL :- Write single palette register
-;	
+;
 ;	input:	BL = palette no.
 ;		DH = read value
 ;		CH = green vaule
@@ -873,7 +873,7 @@ write_single_pal	proc	near
 write_single_pal_1:
 		xor	ax,ax
 		push	dx
-		mov	al,bl  		;BL = palette no.				
+		mov	al,bl  		;BL = palette no.
 		mov	dx,MCGA_PEL_INDEX
 		out	dx,al
 		mov	dx,MCGA_PEL_DATA
@@ -892,7 +892,7 @@ write_single_pal	endp
 ;============================================================================
 ;
 ;	READ_SINGLE_PAL :- Read single palette register
-;	
+;
 ;	input:	BL = palette no.
 ;	output:
 ;		DH = read value
@@ -978,7 +978,7 @@ load_pal_color_1:
 		inc	si
 		mov	cl,es:[si]
 		inc	si
-		call	write_pal_reg  
+		call	write_pal_reg
 		inc	bx
 		pop	cx
 		loop	load_pal_color_1
@@ -1065,10 +1065,10 @@ init_mcga 	proc	near
 		add	bx,L_BIAS	;Skip to emulate mode (+0020h)
 
 init_mcga_1:	;
-		;	Disable IRQ 2 
+		;	Disable IRQ 2
 		;
 		or	es:[bx].mcga_int_ctrl,DIRQ2
-	
+
 		;
 		;	Loop set MCGA register
 		;
@@ -1091,7 +1091,7 @@ init_mcga_1:	;
 		out	dx,al
 
 		;
-		;	Set Mode Control register 
+		;	Set Mode Control register
 		;
 		inc	bx
 		mov	al,es:[bx]
@@ -1155,7 +1155,7 @@ init_mcga_2:	;
 		xor	bx,bx
 		push	ds
 		call	check_vsync_mcga
-		call	load_pal_color	
+		call	load_pal_color
 		pop	ds
 		cmp	crt_mode,COLOR_MODE_13
 		jnz	init_mcga_x
@@ -1163,11 +1163,11 @@ init_mcga_2:	;
 		mov	cx,0010h	;16 register
 		mov	bx,0010h	;start at reg 16
 		call	check_vsync_mcga
-		call	load_pal_mono	
+		call	load_pal_mono
 
 init_mcga_3:
 		mov	bx,0020h		;start load at reg. 20 th
-		call	load_pal_256	
+		call	load_pal_256
 
 init_mcga_x:
 		ret
@@ -1218,7 +1218,7 @@ init_thai_mcga 	proc	near
 		;D3-D2 = 11,use block 3 when bit 3 = 1
 		mov	ax,1103h	;Select 512 char operation
 		mov	bl,(SELECT_FONT2 SHL 2)+SELECT_FONT1
-		call	set_block_mcga	
+		call	set_block_mcga
 
 		;
 		;	Init screen to thai mode
@@ -1241,7 +1241,7 @@ init_thai_mcga 	proc	near
 		out	dx,al
 
 		;
-		;	Set Mode Control register 
+		;	Set Mode Control register
 		;
 		inc	bx
 		mov	al,es:[bx]
@@ -1283,7 +1283,7 @@ init_thai_mcga 	proc	near
 		xor	bx,bx
 		call	check_vsync_mcga
 		mov	si,offset thai_bw_PEL
-		call	load_pal_color	
+		call	load_pal_color
 		mov	cs:conv_attr_flag,ON	;turn on convert attr flag
 		jmp	init_thai_mcga_x
 
@@ -1310,7 +1310,7 @@ init_thai_mcga_2b:
 		xor	bx,bx
 		call	check_vsync_mcga
 		mov	si,offset thai_color_PEL
-		call	load_pal_color	
+		call	load_pal_color
 
 init_thai_mcga_x:
 		pop	ds
@@ -1337,15 +1337,15 @@ init_thai_text_mcga 	proc	near
 		xchg	ah,al
 		and	ah,NOT (20h)	;cut hide cursor bit
 
-;		
+;
 ; * correct bug when program read cursor size and save it
 ; so we use emulate cursor size
-;		
-		mov	ax,0607h	;standard color cursor size	
+;
+		mov	ax,0607h	;standard color cursor size
 		mov	cursor_mode,ax
 
 		;
-		;	Set Mode Control register 
+		;	Set Mode Control register
 		;
 		mov	bx,offset mcga_thai_text_parms
 		mov	al,es:[bx].mcga_crtp_mode_ctrl
@@ -1364,9 +1364,9 @@ init_thai_text_mcga 	proc	near
 
 		;
 		;	Clear video screen
-		;	
+		;
 		call	clear_screen_thai
-	
+
 init_thai_text_mcga_x:
 		ret
 
@@ -1398,7 +1398,7 @@ init_norm_mcga 	proc	near
 
 		mov	ax,1103h	;Select 512 char operation
 		mov	bl,0
-		call	set_block_mcga	
+		call	set_block_mcga
 		;
 		;	MCGA not support mask operation
 		;	so it must be 0FFh
@@ -1412,7 +1412,7 @@ init_norm_mcga 	proc	near
 		out	dx,al
 
 		;
-		;	Set Mode Control register 
+		;	Set Mode Control register
 		;
 		inc	bx
 		mov	al,es:[bx]
@@ -1468,7 +1468,7 @@ init_norm_mcga_2a:
 		mov	si,offset mcga_palette_color
 		xor	bx,bx
 		call	check_vsync_mcga
-		call	load_pal_color	
+		call	load_pal_color
 		jmp	init_norm_mcga_x
 
 init_norm_mcga_x:
@@ -1528,7 +1528,7 @@ disable_crt	endp
 ;	DOWN_LOAD :- Down Load video font
 ;
 ;	input:	BL = Block to load
-;		SI = Page select 
+;		SI = Page select
 ;		     00 = selcet video page 0
 ;		     01 = selcet video page 1
 ;
@@ -1554,7 +1554,7 @@ down_load 	proc	near
 		mov	ah,mcga_font_ptr      	;Character font pointer reg.
 		or	bl,bl
 		jnz	down_load_1
- 
+
 		;
 		;	Block 0 use pointer 00
 		;
@@ -1598,7 +1598,7 @@ down_load_4:	;
 		mov	ah,mcga_font_count 	;Number of char to load reg.
 		call	out_dx
 
-		mov	ah,mcga_cg_xface	;Character generator reg.		
+		mov	ah,mcga_cg_xface	;Character generator reg.
 		call	in_dx
 		mov	ah,al			;Select load page 0,
 		and	al,0CFh			;disable 512 font
@@ -1642,9 +1642,9 @@ down_load	endp
 ;============================================================================
 ;
 ;	FONT_LOAD :- Load text font to video ram
-;	
+;
 ;	input:	AH = 0 - 4
-;		AL = 0 - 14 
+;		AL = 0 - 14
 ;		BL = Block to load
 ;		BH = Font size (byte)
 ;		CX = Count of char
@@ -1655,14 +1655,14 @@ font_load_mcga	proc	near
 
 		assume	ds:bios_data
 		or	al,al		;AL = 0	user define
-		jz	font_load_mcga_2	
+		jz	font_load_mcga_2
 
 		push	cs
 		pop	es
 		sub	dx,dx		;Start char offset = 0
 		mov	cx,0100h	;Count of char     = 256 char
 		cmp	al,2h		;AL = 2 select font 8x8
-		jz	font_load_mcga_1	
+		jz	font_load_mcga_1
 
 		;
 		;	AL = 4 select font 8x16
@@ -1674,13 +1674,13 @@ font_load_mcga	proc	near
 font_load_mcga_1:
 		;	AL = 2 select font 8x8
 		;
-		mov	bh,8h		
+		mov	bh,8h
 		les	bp,dword ptr cs:[active_font8x8]
 
 font_load_mcga_2:
 		;	Start font load
 		;
-		push	es 
+		push	es
 		pop	ds
 		push	dx		;keep offset
 		mov	dx,VGA_SEG
@@ -1703,7 +1703,7 @@ font_load_mcga_3:
 		dec	bl
 		jnz	font_load_mcga_3
 		mov	es,dx
-		pop	dx	
+		pop	dx
 
 font_load_mcga_4:
 		;	Set up loop
@@ -1768,9 +1768,9 @@ font_load_mcga	endp
 ;============================================================================
 ;
 ;	SET_BLOCK :- Load text font to video ram
-;	
+;
 ;	input:	BL = Block specify
-;	
+;
 set_block_mcga	proc	near
 		push	ds
 		push	es
@@ -1824,7 +1824,7 @@ set_mode_mcga	proc	near
 		and	al,80h		;Save clear bit
 		and	info,7Fh
 		or	info,al
-		pop	ax		
+		pop	ax
 
 		and	al,7Fh		;Cut clear bit
 		push	ax
@@ -1844,11 +1844,11 @@ set_mode_mcga_1:;
 		mov	dx,MDA_INDEX
 		mov	addr_6845,dx
 		mov	byte ptr rows,MAX_ROW-1
-		mov	crt_mode_set,29h     
+		mov	crt_mode_set,29h
 		mov	al,31h
 
 		push	dx
-		add	dx,4h		;point to mode register	
+		add	dx,4h		;point to mode register
 		out	dx,al
 		pop	dx
 
@@ -1996,20 +1996,20 @@ set_mode_mcga_7:;
 		;
 		cmp	crt_mode,COLOR_MODE_3	;Check text mode
 		jne	set_mode_mcga_7a
-		
+
 		cmp	cs:init_thai_flag,THAI_VIDEO
 		jne	set_mode_mcga_7a
 		call	init_thai_text_mcga
 		jmp	set_mode_mcga_20		;go to enable crt
 
 set_mode_mcga_7a:
-		call	init_mcga 	
+		call	init_mcga
 		call	init_refresh		;also init
 
 		;
 		;	Load internal font
 		;
-		sub	bx,bx			;Select block 0	
+		sub	bx,bx			;Select block 0
 		mov	ah,crt_mode		;
 		cmp	ah,COLOR_MODE_3		;Load font for text mode only
 		ja	set_mode_mcga_10
@@ -2035,14 +2035,14 @@ set_mode_mcga_10:
 		ja	set_mode_mcga_11
 		jz	set_mode_mcga_16
 		cmp	crt_mode,COLOR_MODE_3
-		jbe	set_mode_mcga_16	;go to check external text font 
+		jbe	set_mode_mcga_16	;go to check external text font
 
 set_mode_mcga_11:
-		;	Check external graphic font 
+		;	Check external graphic font
 		;
 		les	bx,alt_tbl_ptr
 		add	bx,000Ch	;point to graph	pointer
-		les	bx,es:[bx]	
+		les	bx,es:[bx]
 		mov	ax,es
 		or	ax,bx
 		jz	set_mode_mcga_15
@@ -2079,7 +2079,7 @@ set_mode_mcga_14:
 		sti
 
 set_mode_mcga_15:
-		jmp	set_mode_mcga_20	;go to enable crt	
+		jmp	set_mode_mcga_20	;go to enable crt
 
 set_mode_mcga_16:
 		;	Check external text font pointer
@@ -2141,7 +2141,7 @@ set_mode_mcga_20:
 		call	enable_crt
 
 set_mode_mcga_x:;
-		;	Exit from Set Mode 
+		;	Exit from Set Mode
 		;
 		mov	cs:init_thai_flag,NORMAL_VIDEO
 
@@ -2167,10 +2167,10 @@ set_mode_mcga	endp
 ;============================================================================
 ;
 ;	SET_COLOR :- Set color palette register
-;	
+;
 ;	input:	BH = Palette color ID being set (1-127), for text mode
 ;		     color ID = 0 mean set border register
-;		BL = Color value 
+;		BL = Color value
 ;
 set_color_mcga	proc	near
 
@@ -2182,7 +2182,7 @@ set_color_mcga	proc	near
 		add	dx,5h			;Point to border reg.
 		mov	al,crt_palette
 
-		;	
+		;
 		;	Test for border id
 		;
 		or	bh,bh
@@ -2217,7 +2217,7 @@ set_color_mcga	endp
 ;
 ;	SET_PALETTE :- Set palette register
 ;	not yet modify for save bp,ds
-;	
+;
 set_palette_mcga	proc	near
 
 		call	dds_bios
@@ -2283,7 +2283,7 @@ set_palette_mcga_7:	;
 		call	check_vsync_mcga
 		mov	bp,word ptr ext_info
 		and	bp,SUMMING_ENABLE
-		call	write_single_pal	
+		call	write_single_pal
 		jmp	set_palette_mcga_x
 
 set_palette_mcga_8:
@@ -2386,7 +2386,7 @@ set_palette_mcga_18:
 		and	al,3Fh
 		mov	cl,al
 		mov	dh,ah
-		
+
 		pop	bp
 		push	bp
 		mov	[bp].p_cx,cx
@@ -2462,7 +2462,7 @@ set_palette_mcga_27:
 		dec	ah
 		jnz	set_palette_mcga_28
 		;
-		;	AL = 18h Set PEL MASK register 
+		;	AL = 18h Set PEL MASK register
 		;	(This function is undocumented in technical manual)
 		;	BL    = Value to set PAL MASK
 		;
@@ -2475,7 +2475,7 @@ set_palette_mcga_28:
 		dec	ah
 		jnz	set_palette_mcga_29
 		;
-		;	AL = 19h Read PEL MASK register 
+		;	AL = 19h Read PEL MASK register
 		;	(This function is undocumented in technical manual)
 		;	BL    = read value from PAL MASK
 		;
@@ -2548,7 +2548,7 @@ set_palette_mcga	endp
 ;============================================================================
 ;
 ;	CHAR_LOAD :- Character Generator load
-;	
+;
 row_table	label	byte
 		db	00h
 		db	0Eh
@@ -2561,7 +2561,7 @@ char_load_mcga	proc	near
 		push	ds
 		call	dds_bios
 		assume	ds:bios_data
-		cmp	al,0	
+		cmp	al,0
 		jnz	char_load_mcga_1
 
 		;
@@ -2589,7 +2589,7 @@ char_load_mcga_2:
 		jmp	char_load_mcga_18
 
 char_load_mcga_3:
-		cmp	al,3h	
+		cmp	al,3h
 		jnz	char_load_mcga_4
 		;
 		;	AL = 3 Set block specifier
@@ -2705,7 +2705,7 @@ char_load_mcga_18:
 		;	Call Load font
 		;
 		push	bp
-		mov	bp,[bp].p_bp	
+		mov	bp,[bp].p_bp
 		mov	ah,al
 		call	font_load_mcga
 		pop	bp
@@ -2871,7 +2871,7 @@ char_load_mcga	endp
 ;============================================================================
 ;
 ;	ALT_SELECT :- Alternate select
-;	
+;
 alt_select_mcga	proc	near
 
 		push	bp
@@ -2881,19 +2881,19 @@ alt_select_mcga	proc	near
 		cmp	bl,20h
 		jb	alt_select_mcga_1
 		jz	alt_select_mcga_2
-		cmp	bl,31h	
+		cmp	bl,31h
 		jz	alt_select_mcga_3
-		cmp	bl,32h	
+		cmp	bl,32h
 		jz	alt_select_mcga_5
-		cmp	bl,33h	
+		cmp	bl,33h
 		jz	alt_select_mcga_8
-		cmp	bl,35h	
+		cmp	bl,35h
 		jz	alt_select_mcga_12
 
 alt_select_mcga_1:
 		jmp	alt_select_mcga_11
 
-alt_select_mcga_2: 
+alt_select_mcga_2:
 		;	BL = 20h Select alternate print screen routine
 		;
 		call	dds_abs0
@@ -3044,7 +3044,7 @@ alt_select_mcga	endp
 ;============================================================================
 ;
 ;	SAVE_VIDEO_INT : Save video interrupts and state buffer
-;	
+;
 save_video_int	proc	near
 
 		cli
@@ -3066,7 +3066,7 @@ save_video_int	endp
 ;============================================================================
 ;
 ;	RECALL_CRT_MODE : Recall color mode
-;	
+;
 recall_crt_mode	proc	near
 
 		call	dds_bios
@@ -3087,7 +3087,7 @@ recall_crt_mode	endp
 ;============================================================================
 ;
 ;	OUT_65 : CALL POS
-;	
+;
 out_65	proc	near
 
 		mov	dx,0065h
@@ -3102,7 +3102,7 @@ out_65	endp
 ;============================================================================
 ;
 ;	SAVE_STATE_BUFFER : Save current video interrupts and data to buffer
-;	
+;
 save_bios_state_mcga	proc	near
 
 		assume	ds:bios_data
@@ -3135,7 +3135,7 @@ save_bios_state_mcga	endp
 ;============================================================================
 ;
 ;	RECALL_STATE_BUFFER : Recall current video data from buffer
-;	
+;
 restore_bios_state_mcga	proc	near
 
 		assume	ds:bios_data
@@ -3183,10 +3183,10 @@ turnoff_cursor_mcga	proc	near
 		out	dx,al
 		jmp	short $+2		;DELAY
 
-		mov	dx,MCGA_DATA			
+		mov	dx,MCGA_DATA
 		in	al,dx
 		jmp	short $+2		;DELAY
-		
+
 		or	al,20h			;Set hide cursor bit
 		out	dx,al
 
@@ -3235,7 +3235,7 @@ turnon_screen_mcga	endp
 
 ;============================================================================
 ;
-;	Get cursor position 
+;	Get cursor position
 ;
 ;	input  : none
 ;	output : DX = cursor position
@@ -3249,7 +3249,7 @@ get_real_cursor_posn_mcga	proc	near
 		jmp	short $+2		;DELAY
 
 		mov	dx,MCGA_DATA
-		in	al,dx			
+		in	al,dx
 		jmp	short $+2		;DELAY
 		mov	ah,al
 
@@ -3259,7 +3259,7 @@ get_real_cursor_posn_mcga	proc	near
 		jmp	short $+2		;DELAY
 
 		mov	dx,MCGA_DATA
-		in	al,dx			
+		in	al,dx
 
 		push	ax
 		mov	dl,MAX_COL
@@ -3281,15 +3281,15 @@ get_real_cursor_posn_mcga	endp
 ;
 ;	SET CURSOR POSITION :- Set cursor position in AX on screen
 ;
-set_real_cursor_posn_mcga	proc	near		     
+set_real_cursor_posn_mcga	proc	near
 
 		assume	ds:bios_data
-		call	position		;Call with AX = cursor	     
-		mov	cx,ax		
-		add	cx,crt_start	
+		call	position		;Call with AX = cursor
+		mov	cx,ax
+		add	cx,crt_start
 		sar	cx,1			;/2 make real offset
-		mov	ah,mcga_cur_pos_high	;= 0eh		
-		call	out_cx		
+		mov	ah,mcga_cur_pos_high	;= 0eh
+		call	out_cx
 		ret
 
 set_real_cursor_posn_mcga	endp
@@ -3311,7 +3311,7 @@ set_cursor_posn_mcga	proc	near
 		mov	ah,mcga_cur_pos_high
 		call	out_cx@ah
 		pop	ax
-		ret				
+		ret
 
 set_cursor_posn_mcga	endp
 
@@ -3332,7 +3332,7 @@ set_cursor_type_mcga	proc	near
 		mov	ah,mcga_cur_start
 		call	out_cx@ah
 		pop	ax
-		ret				
+		ret
 
 set_cursor_type_mcga	endp
 
@@ -3349,10 +3349,10 @@ set_cursor_type_mcga	endp
 set_crt_start_mcga	proc	near
 
 		push	ax
-		mov	ah,mcga_crt_start_high				
+		mov	ah,mcga_crt_start_high
 		call	out_cx
 		pop	ax
-		ret				
+		ret
 
 set_crt_start_mcga	endp
 
@@ -3375,18 +3375,18 @@ select_video_parms_mcga	proc	near
 		mov	es,ax
 		assume	ds:code
 
-		;	
+		;
 		;	select Thai parms.
 		;
 		les	bx,[active_video_parms_ptr]
 		cmp	dh,1			;select Thai parms. ?
 		je	select_video_parms_mcga_1	;yes
 
-		;	
+		;
 		;	select English parms.
 		;
 		les	bx,dword ptr [save_alt_tbl_ptr]
-		les	bx,dword ptr es:[bx]	
+		les	bx,dword ptr es:[bx]
 		cmp	cs:video_band,IBM_ADAPTER
 		je	select_video_parms_mcga_1
 
@@ -3429,7 +3429,7 @@ select_font_mcga	proc	near
 		;
 		mov	word ptr [alpha_font_tbl_ptr],0
 		mov	word ptr [alpha_font_tbl_ptr]+2,0
-	
+
 		mov	ax,word ptr [save_font8x16]
 		mov	word ptr [active_font8x16],ax
 		mov	ax,word ptr [save_font8x16]+2
@@ -3442,7 +3442,7 @@ select_font_mcga_1:
 		;
 		mov	word ptr [alpha_font_tbl_ptr],offset alpha_font_tbl
 		mov	word ptr [alpha_font_tbl_ptr]+2,cs
-	
+
 		mov	word ptr [active_font8x16],offset font8x16_thai
 		mov	word ptr [active_font8x16]+2,SEG font8x16_thai
 
@@ -3552,34 +3552,34 @@ change_page_mcga	proc	near
 		;
 		call	init_norm_screen_mcga
 		pop	ax
-		mov	active_page,al			
-		mov	cx,crt_len			
+		mov	active_page,al
+		mov	cx,crt_len
 
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	crt_start,ax			
-		mov	cx,ax				
-		sar	cx,1				
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	crt_start,ax
+		mov	cx,ax
+		sar	cx,1
 		call	set_crt_start_mcga
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,cursor_posn[bx]
 		call	set_real_cursor_posn_mcga
 		jmp	change_page_mcga_x
 
 change_page_mcga_1:
 		call	init_thai_screen_mcga
 		pop	ax
-		mov	active_page,al			
-		mov	cx,crt_len			
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	crt_start,ax			
+		mov	active_page,al
+		mov	cx,crt_len
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	crt_start,ax
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,cursor_posn[bx]
 		call	set_real_cursor_posn_mcga
 
 change_page_mcga_x:
@@ -3608,7 +3608,7 @@ check_text_mode_mcga	proc	near
 
 		mov	dx,MCGA_DATA
 		in	al,dx
-		
+
 		and 	al,10001000b
 		cmp	al,10001000b
 
@@ -3637,7 +3637,7 @@ init_norm_screen_mcga	proc	near
 		call	disable_write
 
 		mov	cx,crt_start
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_mcga
 
 		xor	bh,bh
@@ -3711,7 +3711,7 @@ correct_crt_start_mcga	proc	near
 		jmp	short $+2		;DELAY
 
 		inc	dx
-		in	al,dx			
+		in	al,dx
 		jmp	short $+2		;DELAY
 		dec	dx
 		mov	ah,al
@@ -3721,7 +3721,7 @@ correct_crt_start_mcga	proc	near
 		jmp	short $+2		;DELAY
 
 		inc	dx
-		in	al,dx			
+		in	al,dx
 		dec	dx
 		cmp	ax,(CRT1_START_MCGA/2)
 		je	ccr_mcga_x
@@ -3747,7 +3747,7 @@ correct_crt_start_mcga	proc	near
 ccr_mcga_x:
 		pop	dx
 		pop	ax
-		ret		
+		ret
 
 correct_crt_start_mcga	endp
 
@@ -3797,7 +3797,7 @@ video_parms_mcga2	label	byte
 ;mcga_crt_parms	label	byte
 		;-----------------------
 		; Color 0,1
-		;-----------------------	
+		;-----------------------
 		db	28h,18h,08h	;Column,Row,Pels per Character
 		dw	0800h		;Page Length
 		db	00h,00h
@@ -3844,7 +3844,7 @@ video_parms_mcga2	label	byte
 		db	01h		;Extended Mode Control register
 ;mcga_normal_parms	label	byte
 		;-----------------------
-		; Color 2,3 Emulated (old value)  
+		; Color 2,3 Emulated (old value)
 		;-----------------------
 		db	50h,18h,10h	;Column,Row,Pels per Character
 		dw	1000h		;Page Length
@@ -3858,7 +3858,7 @@ video_parms_mcga2	label	byte
 		db	30h		;Border Control register
 		db	00h		;Extended Mode Control register
 		;-----------------------
-		; Color 4,5 
+		; Color 4,5
 		;-----------------------
 		db	28h,18h,08h	;Column,Row,Pels per Character
 		dw	4000h		;Page Length
@@ -3888,7 +3888,7 @@ video_parms_mcga2	label	byte
 		db	00h		;Extended Mode Control register
 
 		;-----------------------
-		; Color 6 	 
+		; Color 6
 		;-----------------------
 		db	50h,18h,08h	;Column,Row,Pels per Character
 		dw	4000h		;Page Length
@@ -3950,7 +3950,7 @@ video_parms_mcga2	label	byte
 		db	05h		;Extended Mode Control register
 
 		;-----------------------
-		; Color 13 Emulated 
+		; Color 13 Emulated
 		;-----------------------
 		db	28h,18h,08h	;Column,Row,Pels per Character
 		dw	0FFFFh		;Page Length
@@ -3966,4 +3966,3 @@ video_parms_mcga2	label	byte
 
 code		ends
 		end
-

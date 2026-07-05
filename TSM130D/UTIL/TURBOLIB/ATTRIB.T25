@@ -54,4 +54,3 @@ var
         _AttribScn := _AttributeColorTable[I];
 
   end; {__Attrib}
-

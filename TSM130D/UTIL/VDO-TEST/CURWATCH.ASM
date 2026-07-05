@@ -7,19 +7,19 @@ POST2		=	(1*80 + 60)*2
 POST3		=	(2*80 + 60)*2
 PWIDTH		=	(5)*2
 
-POST1_1		=	POST1 
+POST1_1		=	POST1
 POST1_2		=	POST1 + 1*PWIDTH
 POST1_3		=	POST1 + 2*PWIDTH
 
-POST2_1		=	POST2 
+POST2_1		=	POST2
 POST2_2		=	POST2 + 1*PWIDTH
 POST2_3		=	POST2 + 2*PWIDTH
 
-POST3_1		=	POST3 
+POST3_1		=	POST3
 POST3_2		=	POST3 + 1*PWIDTH
 POST3_3		=	POST3 + 2*PWIDTH
 
-bios_data	segment at 40h 
+bios_data	segment at 40h
 		org	49h
 crt_mode	db	?		;Current crt mode
 crt_cols	dw	?		;Number of column on screen
@@ -87,7 +87,7 @@ disp_cursor_type	proc	near
 		push	bp
 		push	ds
 		push	es
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
@@ -121,7 +121,7 @@ disp_cursor_posn	proc	near
 		push	bp
 		push	ds
 		push	es
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
@@ -163,7 +163,7 @@ test_cursor	proc	near
 		push	bp
 		push	ds
 		push	es
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
@@ -178,7 +178,7 @@ test_cursor	proc	near
 		mov	di,creal_type		;show ctype
 		mov	ax,POST1_1		;at
 		call	show_hex
-				
+
 		mov	di,creal_posn		;show cposn
 		mov	ax,POST1_2		;at
 		call	show_hex
@@ -194,11 +194,11 @@ test_cursor	proc	near
 		mov	di,es:cursor_mode
 		mov	ax,POST2_1		;at
 		call	show_hex
-		
+
 		mov	di,es:cursor_posn
 		mov	ax,POST2_2		;at
 		call	show_hex
-				
+
 		pop	es
 		pop	ds
 		pop	bp
@@ -290,7 +290,7 @@ show_1		proc	near
 		mov	ah,70h		;rev attr
 		mov	es:[di],ax
 		add	di,2
-		ret		
+		ret
 show_1		endp
 
 show_2		proc	near
@@ -316,7 +316,7 @@ show_hex	proc	near
 
 		mov	dx,di	;hex
 		mov	di,ax	;addr
-		
+
 		mov	ax,cs:crt_seg
 		mov	es,ax
 		call	show_2	;clear
@@ -327,16 +327,16 @@ show_hex	proc	near
 		mov	al,dh
 		shr	al,cl
 		call	show_1
-				
+
 		; 2 nibble
 		mov	al,dh
 		call	show_1
-		
+
 		; 3 nibble
 		mov	al,dl
 		shr	al,cl
 		call	show_1
-				
+
 		; 4 nibble
 		mov	al,dl
 		call	show_1
@@ -411,5 +411,3 @@ set_port:	mov	crt_port,dx
 start		endp
 code		ends
 		end	start
-
-

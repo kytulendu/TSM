@@ -84,25 +84,25 @@ code		segment public para 'code'
 		assume	cs:code,ds:code
 
 video_entry_table_vga	label	word
-		dw	set_mode_vga		
-		dw	char_load_vga		
-		dw	alt_select_vga		
-		dw	turnoff_cursor_vga	
-		dw	turnoff_screen_vga	
-		dw	turnon_screen_vga	
-		dw	get_real_cursor_posn_vga	
-		dw	set_real_cursor_posn_vga	
-		dw	set_cursor_posn_vga	
-		dw	set_cursor_type_vga	
-		dw	set_crt_start_vga	
+		dw	set_mode_vga
+		dw	char_load_vga
+		dw	alt_select_vga
+		dw	turnoff_cursor_vga
+		dw	turnoff_screen_vga
+		dw	turnon_screen_vga
+		dw	get_real_cursor_posn_vga
+		dw	set_real_cursor_posn_vga
+		dw	set_cursor_posn_vga
+		dw	set_cursor_type_vga
+		dw	set_crt_start_vga
 		dw	select_video_parms_vga
 		dw	select_font_vga
 		dw	change_font_vga
 		dw	change_video_vga
 		dw	change_page_vga
-		dw	check_text_mode_vga	
-		dw	init_norm_screen_vga	
-		dw	init_thai_screen_vga	
+		dw	check_text_mode_vga
+		dw	init_norm_screen_vga
+		dw	init_thai_screen_vga
 		dw	correct_crt_start_vga
 		dw	change_screen_vga
 
@@ -448,11 +448,11 @@ init_thai_text_vga	proc	near
 		pushf
 		call	cs:[save_int10]
 
-;		
+;
 ; * correct bug when program read cursor size and save it
 ; so we use emulate cursor size
-;		
-		mov	ax,0607h	;standard color cursor size	
+;
+		mov	ax,0607h	;standard color cursor size
 		mov	_cursor_mode,ax
 
 		mov	_crt_mode,COLOR_MODE_3
@@ -882,7 +882,7 @@ correct_crt_start_vga	proc	near
 ccr_vga_x:
 		pop	dx
 		pop	ax
-		ret		
+		ret
 
 correct_crt_start_vga	endp
 
@@ -908,4 +908,3 @@ change_screen_vga	endp
 
 code	ends
 end
-

@@ -11,7 +11,7 @@ page
 ;==============================================================================
 
 NUL			equ	000h	;Null
-BEL			equ	007h	;Bell 
+BEL			equ	007h	;Bell
 BS			equ	008h	;Back space
 HT			equ	009h	;Horizontal tab
 LF			equ	00Ah	;Line feed
@@ -33,7 +33,7 @@ SPACE			equ	020h	;Space bar
 DEL			equ	07Fh	;Delete
 
 TAB			equ	009h	;Horizontal tab
-BLANK			equ	020h	;Blank 
+BLANK			equ	020h	;Blank
 
 FALSE			equ	0
 TRUE			equ	not FALSE
@@ -76,7 +76,7 @@ CLOSE_FILE		equ	3Eh	;Close file handle
 READ_FILE		equ	3Fh	;Read file handle
 MEM_DEALLOC		equ	49h	;Free alocated memory
 SET_MEMBLOCK		equ	4Ah	;Modify Allocated Memory Blocks
-LOAD_EXEC		equ	4Bh	;Load or Execute a program	
+LOAD_EXEC		equ	4Bh	;Load or Execute a program
 TERMINATE		equ	4Ch	;Terminate process
 
 ;==============================================================================
@@ -85,14 +85,14 @@ TERMINATE		equ	4Ch	;Terminate process
 ;
 ;==============================================================================
 
-PRTSC_INT		equ	05h	;Print screen 
-TIMER_INT		equ	08h	;Timer    
-KB_INT			equ	09h	;Keyboard 
-VIDEO_INT		equ	10h	;Video    
-KB_IO			equ	16h	;Keyboard 
-PRINTER_INT		equ	17h	;Printer  
+PRTSC_INT		equ	05h	;Print screen
+TIMER_INT		equ	08h	;Timer
+KB_INT			equ	09h	;Keyboard
+VIDEO_INT		equ	10h	;Video
+KB_IO			equ	16h	;Keyboard
+PRINTER_INT		equ	17h	;Printer
 
-subttl		TSM's Main functions Declaration 
+subttl		TSM's Main functions Declaration
 page
 ;==============================================================================
 ;
@@ -248,7 +248,7 @@ _SET_FONT_MODE		equ	1	;Set video font mode
 _TOGGLE_FONT_MODE	equ	2	;Toggle video font mode
 _GET_FONT_LOCK_MODE	equ	3	;Get video font locking mode status
 _SET_FONT_LOCK_MODE	equ	4	;Get video font locking mode
-_DOWNLOAD_FONT		equ	5	;Download video font 
+_DOWNLOAD_FONT		equ	5	;Download video font
 
 ;==============================================================================
 ;
@@ -432,7 +432,7 @@ vcb_font_mode	db	0		;Current font mode  (English& Thai)
 vcb_video_lock	db	0		;Video locking status (Lock & Unlock)
 vcb_font_lock	db 	0		;Font locking status  (Lock & Unlock)
 vcb_check_blank	db	0		;Check blank mode status (On & Off)
-vcb_chk_blk_cnt	db	0		;Check blank character count  
+vcb_chk_blk_cnt	db	0		;Check blank character count
 vcb_chk_spe_cnt	db	0		;Check special character count
 vcb_chk_spe_ptr	dd	0		;Check special character pointer
 vcb_chk_atb_cnt	db	0		;Check attribute count
@@ -490,11 +490,11 @@ k_enabled_kb_features		dw	001EH			; kb features enabled word
 k_enabled_hot_keys		dw	0ffffh			;  kb hot keys enable word
 								;   all hot keys enabled
 k_video_CG_font_key		db	LEFT_KEY		;Next video CG font
-k_toggle_refresh_mode_key	db	RIGHT_KEY		;Toggle between normal & 
+k_toggle_refresh_mode_key	db	RIGHT_KEY		;Toggle between normal &
 								;thai refresh modes
 k_check_blank_mode_key		db	KEYPAD_INS_KEY		;toggle check blank mode
 k_keypad_mode_key		db	KEYPAD_LEFT_KEY		;toggle spec. keypad input mode.
-k_toggle_video_mode_key		db	KEYPAD_END_KEY		;toggle between normal & 
+k_toggle_video_mode_key		db	KEYPAD_END_KEY		;toggle between normal &
 								;current video modes.
 k_reserved_key			db	KEYPAD_PGDN_KEY		;Reserved hot key
 k_TSM_menu_key			db	KEYPAD_HOME_KEY		;TSM menu hot key.
@@ -658,18 +658,18 @@ CFG_LEN		=	TYPE cfg_def
 ;
 ;==============================================================================
 
-SEQ_G01			=	00001111b	; 1. ¡..Î       
-SEQ_G02			=	SEQ_G01		; 2. ® ¯ °      
+SEQ_G01			=	00001111b	; 1. ¡..Î
+SEQ_G02			=	SEQ_G01		; 2. ® ¯ °
 SEQ_G03			=	00000000b	; 3. à á ã â ä Ó Ð Ï
 SEQ_G04			=	00000000b	; 4. ENGLISH Ä Æ
-SEQ_G05			=	10000111b	; 5. Ø          
-SEQ_G06			=	10000100b	; 6. Ù          
-SEQ_G07			=	10000000b	; 7. Ú ç        
-SEQ_G08			=	10000101b	; 8. Ô          
-SEQ_G09			=	10000100b	; 9. Ñ Õ Ö ×    
-SEQ_G10			=	01000000b	;10. è é ê ë    
-SEQ_G11			=	00100000b	;11. í          
-SEQ_G12			=	00010000b	;12. ì          
+SEQ_G05			=	10000111b	; 5. Ø
+SEQ_G06			=	10000100b	; 6. Ù
+SEQ_G07			=	10000000b	; 7. Ú ç
+SEQ_G08			=	10000101b	; 8. Ô
+SEQ_G09			=	10000100b	; 9. Ñ Õ Ö ×
+SEQ_G10			=	01000000b	;10. è é ê ë
+SEQ_G11			=	00100000b	;11. í
+SEQ_G12			=	00010000b	;12. ì
 
 CHAR_T01		=	10000000b
 CHAR_T02		=	01000000b
@@ -689,10 +689,10 @@ ALLOW_COMBINE_ALL	=	00001111b
 ;==============================================================================
 
 ; Video display Thai attribute information
-ATTR_0			=	00000001b	; Ñ Ô Õ Ö × 
+ATTR_0			=	00000001b	; Ñ Ô Õ Ö ×
 ATTR_1			=	00000010b	; ç
 ATTR_2			=	00000100b	; í
-ATTR_3			=	00001000b	; è é ê ë 
+ATTR_3			=	00001000b	; è é ê ë
 ATTR_4			=	00010000b	; ì
 ATTR_5			=	00100000b	; Ø Ù Ú
 ATTR_6			=	01000000b	;extend top
@@ -700,19 +700,19 @@ ATTR_7			=	10000000b	;enchange write
 
 ; Default value in Video display attribute table (video_disp_table)
 DISP_NORM		=	00000000b	;normal char
-DISP_G0			=	ATTR_7+ATTR_0	;enchange write + Ñ Ô Õ Ö × 
+DISP_G0			=	ATTR_7+ATTR_0	;enchange write + Ñ Ô Õ Ö ×
 DISP_G1			=	ATTR_7+ATTR_1	;enchange write + ç
 DISP_G2			=	ATTR_7+ATTR_2	;enchange write + í
-DISP_G3			=	ATTR_7+ATTR_3	;enchange write + è é ê ë 
+DISP_G3			=	ATTR_7+ATTR_3	;enchange write + è é ê ë
 DISP_G4			=	ATTR_7+ATTR_4	;enchange write + ì
 DISP_G5			=	ATTR_7+ATTR_5	;enchange write + Ø Ù Ú
 DISP_EXT		=	ATTR_7+ATTR_6	;enchange write + extend top
 DISP_ENH		=	ATTR_7		;enchange write
 
 ; Mask attribute for check adjust column
-MASK_SPE		=	00000001b	;Mask special character	
+MASK_SPE		=	00000001b	;Mask special character
 MASK_ATB		=	00000010b	;Mask special attribute
-MASK_DBC		=	00000100b	;Mask define blank character	
+MASK_DBC		=	00000100b	;Mask define blank character
 
 ; Default Mask vaule in Pad blank table (pad_blank_table)
 PAD_NORM		=	NUL
@@ -729,7 +729,7 @@ HAS_COMBINE		=	00010000b	;COMBINE
 CAN_COMBINE		=	00100000b	;CAN HAS COMBINE
 
 ; Row update table information (row_update_table)
-HAS_THAI		=	00000001b	;Thai status 
+HAS_THAI		=	00000001b	;Thai status
 HAS_NUM			=	00000010b	;Num lock status
 HAS_SCROLL		=	00000100b	;Scroll lock status
 HAS_CAPS		=	00001000b	;Caps lock status
@@ -789,10 +789,10 @@ CURSOR_UPDATE		=	00001000b
 SUPPORT_DL_FONT		=	00000001b	;support down load font
 
 ; video driver
-TGA_ENABLE		=	00000001b	;allow tga 
+TGA_ENABLE		=	00000001b	;allow tga
 MCGA_ENABLE		=	00000010b	;allow mcga
-VGA_ENABLE		=	00000100b	;allow vga 
-EGA_ENABLE		=	00001000b	;allow ega 
+VGA_ENABLE		=	00000100b	;allow vga
+EGA_ENABLE		=	00001000b	;allow ega
 ;;EGAP_ENABLE		=	00010000b	;allow ega plus no longer
 TGAP_ENABLE		=	00100000b	;allow tga plus
 LCD_ENABLE		=	01000000b	;allow vga lcd
@@ -975,7 +975,7 @@ MDA_CONFIG	=	03BFh		;Configuration switch port
 
 ;==============================================================================
 ;
-;	Defineing TGA II,III Thai Card Control Port 
+;	Defineing TGA II,III Thai Card Control Port
 ;
 ;==============================================================================
 
@@ -988,9 +988,9 @@ CONFIG_IRC_1	=	03b2h		;IRC CONFIG PORT 1
 CONFIG_IRC_2	=	03bah		;IRC CONFIG PORT 2
 
 TGA_DEVICE	=	1		;Thai card type TGA II,II,4
-MCGA_DEVICE	=	2	
+MCGA_DEVICE	=	2
 VGA_DEVICE	=	3
-EGA_DEVICE	=	4	
+EGA_DEVICE	=	4
 ;EGAP_DEVICE	=	5		;no longer support
 TGAP_DEVICE	=	6		;Thai card type TGA PLUS
 LCD_DEVICE	=	7		;VGA LCD
@@ -1008,7 +1008,7 @@ ACER_ADAPTER		=	1
 
 IBM_BAND		=	0	;machine band
 ACER_BAND		=	1
-UNKNOWN_BAND		=	0FFh	
+UNKNOWN_BAND		=	0FFh
 
 PC_1			=	0FFh
 PC_XT_1			=	0FEh
@@ -1024,7 +1024,7 @@ PS2_MODEL_30_286	=	0FCh
 
 ;==============================================================================
 ;
-;	CRT display mode 
+;	CRT display mode
 ;
 ;==============================================================================
 
@@ -1136,30 +1136,30 @@ CURSOR_MONO		=	070h	;Emulate cursor attribute for mono
 ;
 ;	Monochrome palette attribute
 ;
-;	   Color Number		Color Name	  Old		New	Level 
+;	   Color Number		Color Name	  Old		New	Level
 ;	dec.	   bin.				palette	      palette	 no.
 ;
-;	00	0000-0000	Black		  00h		00h	0	
+;	00	0000-0000	Black		  00h		00h	0
 ;
 ;	01	0000-0101	Blue      	  05h		08h	1
-;	04	0000-1000	Red	      	  08h		
+;	04	0000-1000	Red	      	  08h
 ;
 ;	05	0000-1011	Magenta   	  0Bh		0Eh	2
-;	08	0000-1110	Gray      	  0Eh		
+;	08	0000-1110	Gray      	  0Eh
 ;
 ;	02	0001-0001	Green     	  11h		14h	3
-;	06	0001-0100	Brown     	  14h		
-;	09	0001-1000	Light blue	  18h		
+;	06	0001-0100	Brown     	  14h
+;	09	0001-1000	Light blue	  18h
 ;
 ;	03	0001-1100	Cyan		  1Ch		20h	4
-;	12	0010-0000	Light red	  20h		
-;	13	0010-0100	Light Magenta	  24h		
+;	12	0010-0000	Light red	  20h
+;	13	0010-0100	Light Magenta	  24h
 ;
 ;	07	0010-1000	White		  28h		2Dh	5
-;	10	0010-1011	Light green	  2Dh		
+;	10	0010-1011	Light green	  2Dh
 ;
 ;	11	0011-0010	Light cyan	  32h		32h	6
-;	14	0011-1000	Light yellow	  38h	
+;	14	0011-1000	Light yellow	  38h
 ;
 ;	15	0011-1111	Bight white	  3Fh		3Fh	7
 ;
@@ -1189,7 +1189,7 @@ SHADE_LEVEL_13		=	2Dh
 SHADE_LEVEL_14		=	32h
 SHADE_LEVEL_15		=	3Fh
 
-FN_BLACK		=	0		;Level 	
+FN_BLACK		=	0		;Level
 FN_BLUE  		=	3		;old = 1
 FN_GREEN 		=	3
 FN_CYAN  		=	4
@@ -1206,23 +1206,23 @@ FI_MAGENTA 		=	4
 FI_YELLOW		=	6
 FI_WHITE 		=	7
 
-BN_BLACK		=	00h		;Level 			
-BN_BLUE  		=	30h		;old = 10h	
-BN_GREEN 		=	30h	
-BN_CYAN  		=	40h	
-BN_RED			=	30h		;old = 10h	
+BN_BLACK		=	00h		;Level
+BN_BLUE  		=	30h		;old = 10h
+BN_GREEN 		=	30h
+BN_CYAN  		=	40h
+BN_RED			=	30h		;old = 10h
 BN_MAGENTA 		=	30h		;old = 20h
 BN_YELLOW		=	30h
 BN_WHITE 		=	60h		;old = 50h
 
-BI_BLACK		=	20h + 80h	
-BI_BLUE  		=	30h + 80h	
-BI_GREEN 		=	50h + 80h	
-BI_CYAN  		=	60h + 80h	
-BI_RED			=	40h + 80h	
-BI_MAGENTA 		=	40h + 80h	
-BI_YELLOW		=	60h + 80h	
-BI_WHITE 		=	70h + 80h	
+BI_BLACK		=	20h + 80h
+BI_BLUE  		=	30h + 80h
+BI_GREEN 		=	50h + 80h
+BI_CYAN  		=	60h + 80h
+BI_RED			=	40h + 80h
+BI_MAGENTA 		=	40h + 80h
+BI_YELLOW		=	60h + 80h
+BI_WHITE 		=	70h + 80h
 
 ;============================================================================
 ;
@@ -1285,7 +1285,7 @@ page
 ;
 ;==============================================================================
 
-bios_data	segment at 40h 
+bios_data	segment at 40h
 		org	10h
 equip_flag	dw	?		;Installed hardware
 COLOR_CRT	=	00100000b	;Color card connected
@@ -1361,8 +1361,8 @@ USE_BLANK_BG		=	00100000b	;Select blink background
 USE_FONT_8X16		=	00010000b	;Select 8 x 16 font text mode
 DISABLE_LOAD_PAL	=	00001000b	;Default Palette Loading
 MONO_ANALOG_ATTACHED	=	00000100b	;Monochrome attached
-SUMMING_ENABLE		=	00000010b	;Video Summing Enable	
-ALL_MODE_ACTIVE		=	00000001b	;ALL video mode active	
+SUMMING_ENABLE		=	00000010b	;Video Summing Enable
+ALL_MODE_ACTIVE		=	00000001b	;ALL video mode active
 
 ext_info_2	db	?		;Extended information 2
 
@@ -1405,7 +1405,7 @@ int08_ptr	label	dword		;Print Screen
 		org	10h*4
 int10_ptr	label	dword		;Video io
 
-		org	01dh*4		
+		org	01dh*4
 int1d_ptr	label	dword		;CRT parameter
 
 		org	01fh*4
@@ -1486,7 +1486,7 @@ HGC_PAGE1	equ	0b800h		;Hercules Graphic Card Segment page 1
 RMF_SEG		equ	0b400h		;Hercules RAM Font Segment
 
 
-; macro for generate include file 
+; macro for generate include file
 ; useage:	geninc	%FV,<ext.inc>	;FV is a defined variable
 geninc	macro	file,type
 IFDEF ??version		;Turbo Assembler

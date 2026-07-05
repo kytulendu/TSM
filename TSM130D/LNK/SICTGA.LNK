@@ -13,4 +13,3 @@ TSMOBJ\v-prtsc.obj   +TSMOBJ\v-data.obj   +
 TSMOBJ\tsm-i.obj     +TSMOBJ\sicmain.obj
 SICEXE\tsmtga.exe
 SICEXE\tsmtga.map/map;
-

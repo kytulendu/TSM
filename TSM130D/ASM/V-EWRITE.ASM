@@ -11,7 +11,7 @@ Title	V-EWRITE.ASM --- Video Write thai driver for EGA
 ;	Start date	: Nov 16, 1987
 ;	Last update	: July 14,1988
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -38,7 +38,7 @@ extrn	efnt_95			:BYTE
 
 extrn	thai_disp_seq_table	:BYTE
 extrn	video_offset_table	:WORD
-extrn	row_update_table	:BYTE	
+extrn	row_update_table	:BYTE
 extrn	pad_blank_table		:BYTE
 extrn	mask_spe_byte		:BYTE
 extrn	mask_atb_byte		:BYTE
@@ -110,17 +110,17 @@ code		segment	para public 'code'
 
 video_write_table_ega	label	word
 		dw	convert_attr_ega
-		dw	update_attr_ega	
+		dw	update_attr_ega
 		dw	recall_cursor_rf_ega
 		dw	recall_cursor_t25_ega
 		dw	write_cursor_rf_ega
 		dw	write_cursor_t25_ega
-		dw	write_thai_ega	
-		dw	write_blank_ega	
-		dw	write_vowel_ega	
-		dw	write_middle_ega		
+		dw	write_thai_ega
+		dw	write_blank_ega
+		dw	write_vowel_ega
+		dw	write_middle_ega
 		dw	write_bottom_ega
-		dw	read_screen_ega	
+		dw	read_screen_ega
 
 TOP_BLOCK_EGA_1		=	0*ROW_SIZE
 MIDDLE_BLOCK_EGA_1	=	1*ROW_SIZE
@@ -133,7 +133,7 @@ page
 ;
 ;	CONVERT DISPLAY ATTRIBUTE
 ;
-;	This procedure change display attribute 
+;	This procedure change display attribute
 ;	On entry  :-
 ;
 ;		AH = Input attribute
@@ -172,7 +172,7 @@ convert_attr_ega_1a:
 		pop	bx
 		ret
 
-convert_attr_ega_2:	
+convert_attr_ega_2:
 		;
 		;	For VGA LCD
 		;
@@ -187,7 +187,7 @@ convert_attr_ega_2:
 		mov	ah,cs:bw_attr_table[bx]
 		pop	bx
 
-convert_attr_ega_2x:	
+convert_attr_ega_2x:
 		;
 		;	No monochrome attach to EGA
 		;
@@ -203,7 +203,7 @@ page
 ;	MAKE CURSOR ATTRIBUTE
 ;	input	: AL = current attribute
 ;		  DL = select attribute
-;	Return    AH = output attribute 	
+;	Return    AH = output attribute
 ;
 ;==============================================================================
 make_cursor_attr_ega	proc	near
@@ -212,7 +212,7 @@ make_cursor_attr_ega	proc	near
 		mov	dh,dl
 		and	ah,77h			;Check back ground color
 		and	dh,77h			;
-		cmp	ah,dh			;with select background 
+		cmp	ah,dh			;with select background
 		je	make_cursor_attr_ega_1
 		;
 		;	Use select background attribute
@@ -227,7 +227,7 @@ make_cursor_attr_ega_1:
 		not	ah
 		and	ah,77h
 		ret
-		
+
 make_cursor_attr_ega	endp
 
 
@@ -237,7 +237,7 @@ page
 ;
 ;	MAP CURSOR POSITION
 ;
-;	This procedure map cursor position 
+;	This procedure map cursor position
 ;	On entry  :-
 ;
 ;		CL = Attribute
@@ -262,10 +262,10 @@ map_cursor_ega	proc	near
 
 		mov	bx,MIDDLE_BLOCK_EGA_2
 
-map_cursor_ega_x:		
+map_cursor_ega_x:
 		ret
 
-map_cursor_ega	endp	
+map_cursor_ega	endp
 
 
 subttl		write_cursor_rf_ega
@@ -283,12 +283,12 @@ write_cursor_rf_ega	proc	near
 		push	dx
 		push	cx
 		push	bx
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
 		mov	es,video_seg
-	
+
 		call	map_cursor_ega
 
 write_cursor_rf_ega_1:
@@ -300,7 +300,7 @@ write_cursor_rf_ega_1:
 
 		test	cursor_flag,CURSOR_VISIBLE
 		jz	write_cursor_rf_ega_x
-		
+
 		cmp	enable_real_cursor,ON
 		jne	write_cursor_rf_ega_2
 		add	di,bx
@@ -341,7 +341,7 @@ write_cursor_rf_ega_2:
 
 write_cursor_rf_ega_3:
 		;
-		;	Use Block cursor for vowel with attribute middle 
+		;	Use Block cursor for vowel with attribute middle
 		;
 		mov	cl,font_block
 		xor	ch,ch
@@ -375,13 +375,13 @@ subttl		recall_cursor_rf_ega
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
 ;==============================================================================
 recall_cursor_rf_ega	proc	near
-		
+
 		push	ds
 		push	es
 		push	si
@@ -472,11 +472,11 @@ write_cursor_t25_ega_0:
 		or	al,ah			;put attribute
 		mov	es:[di+1],al
 		jmp	write_cursor_t25_ega_x
-		
+
 write_cursor_t25_ega_1:
 		;
 		;	Write Block cursor
-		;		
+		;
 		mov	al,es:[di+1]		;Get attribute
 		mov	old_cursor_attr,al	;Save old attribute
 
@@ -494,7 +494,7 @@ write_cursor_t25_ega_2:
 
 		or	al,ah			;put attribute
 
-		mov	es:[di],al	
+		mov	es:[di],al
 		add	di,ROW_SIZE
 		loop	write_cursor_t25_ega_2
 
@@ -514,13 +514,13 @@ subttl		recall_cursor_t25
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
 ;==============================================================================
 recall_cursor_t25_ega	proc	near
-		
+
 		push	ds
 		push	es
 		push	di
@@ -544,9 +544,9 @@ recall_cursor_t25_ega_0:
 		jnz	recall_cursor_t25_ega_1
 
 		add	di,cursor_dash_position
-		mov	es:[di+1],al	
-		jmp	recall_cursor_t25_ega_x		
-		
+		mov	es:[di+1],al
+		jmp	recall_cursor_t25_ega_x
+
 recall_cursor_t25_ega_1:
 		;
 		;	BLOCK CURSOR
@@ -561,7 +561,7 @@ recall_cursor_t25_ega_2:
 		mov	al,es:[di]		;Get attribute
 		and	al,FONT2_ATTR		;Keep font select bit
 		or	al,ah
-		mov	es:[di],al	
+		mov	es:[di],al
 		add	di,ROW_SIZE
 		loop	recall_cursor_t25_ega_2
 
@@ -653,14 +653,14 @@ write_video_ega	proc	near
 		push	ds
 		push	es
 		push	di
-		
+
 		mov	es,video_seg
 		push	dx			;Save vc2 char
 		call	get_video_offset	;Convert offset in DI
 						;and return in DI
-		
+
 		xor	bh,bh			;Get char control attribute
-		mov	bl,al			
+		mov	bl,al
 		mov	dl,video_disp_table[bx]	;Get display attribute
 		push	ax			;keep attribute
 		call	write_middle_ega    	;Write vc 1 char
@@ -679,7 +679,7 @@ write_video_ega	proc	near
 		mov	ah,ch			;AH =attribute,AL=bottom char
 		call	write_bottom_ega
 		pop	ax
-		
+
 write_video_ega_1:
 		or	ah,ah			;Check top char
 		jz	write_video_ega_x   	;Exit
@@ -701,7 +701,7 @@ subttl		write_thai_ega
 page
 ;==============================================================================
 ;
-;	WRITE THAI CHARACTER 
+;	WRITE THAI CHARACTER
 ;
 ;	This procedure write ASCII character and its attribute on screen
 ;	On entry :-
@@ -766,7 +766,7 @@ write_vowel_ega	proc	near
 		and	ch,FONT1_ATTR		;Select font 1
 		and	dh,FONT1_ATTR		;Select font 1
 
-		xor	bh,bh	
+		xor	bh,bh
 		mov	bl,al			;get top character
 		mov	si,bx			;make base
 		shl	si,1			;word
@@ -788,7 +788,7 @@ write_vowel_ega	endp
 ;==============================================================================
 ;
 ;	WRITE MIDDLE
-;	Input 
+;	Input
 ;		AH = attribute
 ;		AL = character middle
 ;		DL = display attribute
@@ -818,13 +818,13 @@ write_middle_ega	proc	near
 		or	ah,ch			;Make attribute
 		mov	es:[di+TOP_BLOCK_EGA_1],ax	;write to video screen
 		lodsw
-		or	ah,ch			
+		or	ah,ch
 		mov	es:[di+MIDDLE_BLOCK_EGA_1],ax
 		lodsw
-		or	ah,ch			
+		or	ah,ch
 		mov	es:[di+MIDDLE_BLOCK_EGA_2],ax
 		lodsw
-		or	ah,ch			
+		or	ah,ch
 		mov	es:[di+BOTTOM_BLOCK_EGA],ax
 		ret
 
@@ -873,24 +873,24 @@ page
 ;
 ;==============================================================================
 thai_down_char_ega	label	byte
-		;	Ø    Ù	  Ú   
+		;	Ø    Ù	  Ú
 		db	0d8h,0d9h,0dah
 thai_down_char_ega_end	= $-thai_down_char_ega
 
 thai_up_char_ega	label	byte
-		;	Ñ    Ô	  Õ    ×    Ö	 ç    í	   
+		;	Ñ    Ô	  Õ    ×    Ö	 ç    í
 		db	0d1h,0d4h,0d5h,0d6h,0d7h,0e7h,0edh
 thai_up_char_ega_end	= $-thai_up_char_ega
 thai_up_char_ega_ext	label	byte
-		;	Ñ    Ô	  Õ    ×    Ö	 ç    í	   
+		;	Ñ    Ô	  Õ    ×    Ö	 ç    í
 		db	081h,082h,083h,084h,085h,086h,08dh
 
 thai_top_char_ega	label	byte
-		;	è    é	  ê    ë    ì	 
+		;	è    é	  ê    ë    ì
 		db	0e8h,0e9h,0eah,0ebh,0ech
 thai_top_char_ega_end	= $-thai_top_char_ega
 thai_top_char_ega_ext	label	byte
-		;	è    é	  ê    ë    ì	 
+		;	è    é	  ê    ë    ì
 		db	088h,089h,08ah,08bh,08ch
 
 thai_com_char_ega_1	label	byte
@@ -917,7 +917,7 @@ read_screen_ega	proc	near
 		push	dx
 		push	cx
 
-		cld 
+		cld
 		mov	es,video_seg
 		call	get_position_offset	;CONVERT DX TO OFFSET IN DI
 		xor	dx,dx			;Clear vc 2 char
@@ -985,7 +985,7 @@ read_screen_ega_comb:
 		mov	dl,cs:thai_com_char_ega_1[bx]
 		mov	dh,cs:thai_com_char_ega_2[bx]
 		jmp	read_screen_ega_mid
-		
+
 read_screen_ega_top:
 		;	SCAN TOP LINE - Top char
 		;
@@ -1025,7 +1025,7 @@ read_screen_ega_bot:
 		;
 		mov	ax,es:[di+BOTTOM_BLOCK_EGA]	;bottom char
 		cmp	al,0d8h			;start of bottom
-		jb	read_screen_ega_mid 	;not bottom 
+		jb	read_screen_ega_mid 	;not bottom
 		cmp	al,0dah			;end of bottom
 		ja	read_screen_ega_mid 	;not bottom
 		mov	dl,al
@@ -1036,7 +1036,7 @@ read_screen_ega_mid:;
 		;
 		mov	ax,es:[di+MIDDLE_BLOCK_EGA_1];middle char
 		test	ah,FONT2_ATTR		;keep font bot
-		jz	read_screen_ega_mid_1			
+		jz	read_screen_ega_mid_1
 		jmp	read_screen_ega_spc
 
 read_screen_ega_mid_1:
@@ -1044,20 +1044,20 @@ read_screen_ega_mid_1:
 		mov	bl,al
 		mov	al,cs:print_screen_table_ega[bx]
 		cmp	al,PSC_CASE_1		;Case Ò	(0D2h)
-		jne	read_screen_ega_mid_2		
-		jmp	read_screen_ega_mid_case_1		
+		jne	read_screen_ega_mid_2
+		jmp	read_screen_ega_mid_case_1
 
 read_screen_ega_mid_2:
 		cmp	al,PSC_CASE_2		;Case Þ	(0DEh)
-		jne	read_screen_ega_mid_3		
-		jmp	read_screen_ega_mid_case_2		
+		jne	read_screen_ega_mid_3
+		jmp	read_screen_ega_mid_case_2
 
 read_screen_ega_mid_3:
 		jmp	read_screen_ega_x	;al OK.
-		
+
 read_screen_ega_mid_case_1:
 		;
-		;	CASE Ò Ó å	
+		;	CASE Ò Ó å
 		;
 		cmp	byte ptr es:[di+BOTTOM_BLOCK_EGA],94h	;tail
 		jne	read_screen_ega_mid_case_1_1
@@ -1072,14 +1072,14 @@ read_screen_ega_mid_case_1_1:
 
 read_screen_ega_mid_case_1_2:	;check um char at previous not necessary
 read_screen_ega_mid_case_1_3:	;check um char with extended
-		
+
 read_screen_ega_mid_case_1_4:	;assume ua char
 		mov	al,0d2h
 		jmp	read_screen_ega_x
 
 read_screen_ega_mid_case_2:
 		;
-		;	CASE Þ â ã ä	
+		;	CASE Þ â ã ä
 		;
 		mov	ax,es:[di+TOP_BLOCK_EGA_1]
 		test	ah,FONT2_ATTR
@@ -1124,7 +1124,7 @@ read_screen_ega_spc_1:
 		cmp	byte ptr cs:[si+FONT_BLOCK_3],bh
 		jne	read_screen_ega_spc_2
 		mov	al,bl
-		jmp	read_screen_ega_x		
+		jmp	read_screen_ega_x
 
 read_screen_ega_spc_2:
 		add	si,FONT_BLOCK_5		;skip next
@@ -1132,7 +1132,7 @@ read_screen_ega_spc_2:
 		loop	read_screen_ega_spc_1
 
 		mov	al,020h			;* fix 0efh
-		jmp	read_screen_ega_x		
+		jmp	read_screen_ega_x
 
 read_screen_ega_x:
 		;	EXIT
@@ -1151,5 +1151,3 @@ read_screen_ega	endp
 code		ends
 ;
 end
-
-

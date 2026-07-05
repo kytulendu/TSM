@@ -115,7 +115,7 @@ page
 ;		DH = <video handle>
 ;
 ;	On return :-
-;		SI = <vcb offset>		
+;		SI = <vcb offset>
 ;		CY = 1 if video handle invalid
 ;
 ;
@@ -189,7 +189,7 @@ page
 ;		CX = <mode option>
 ;
 ;		     D0 - 0 TSM initialize mode
-;		          1 BIOS initialize mode 
+;		          1 BIOS initialize mode
 ;
 ;		     D1 - 0 Save current VCB before changing handle
 ;		          1 Unsave current VCB
@@ -200,9 +200,9 @@ page
 ;		     D3 - 0 Use emulated cursor type
 ;			  1 Use real cursor type
 ;
-;		     D4 - 0 Dash cursor 
+;		     D4 - 0 Dash cursor
 ;			  1 Block cursor
-;			
+;
 ;		     D5	- 0 Normal dash cursor
 ;			  1 Dash cursor but depending on a character
 ;
@@ -302,12 +302,12 @@ mask_pad_table	proc	near
 		pop	ax
 		jz	mask_pad_table_x
 
-		push	ax			
+		push	ax
 		push	bx
 		push	di
 		push	ds
 
-		push	cx			;save cx = count	
+		push	cx			;save cx = count
 		mov	cl,ah			;ah = shift value
 		shl	al,cl			;al = mask
 
@@ -364,7 +364,7 @@ set_vcb_1:	;
 
 		mov	ax,[si].vcb_mode_option
 		mov	es:[di].vcb_mode_option,ax
-		
+
 		;
 		;	Load special char & attribute
 		;	if user select refresh mode
@@ -428,13 +428,13 @@ set_vcb_2:	;
 
 		mov	al,[si].vcb_font_mode
 		mov	es:[di].vcb_font_mode,al
-		
+
 		mov	al,[si].vcb_check_blank
 		mov	es:[di].vcb_check_blank,al
-		
+
 		mov	al,[si].vcb_chk_blk_cnt
 		mov	es:[di].vcb_chk_blk_cnt,al
-		
+
 set_vcb_3:
 		mov	ax,vcb_disp_status
 		mov	cx,VCB_LEN
@@ -665,7 +665,7 @@ set_font_mode_3:
 		jbe	set_font_mode_4
 		call	beep
 		ret
-		
+
 set_font_mode_4:
 		cmp	video_mode,NORMAL_VIDEO
 		je	set_font_mode_5
@@ -856,7 +856,7 @@ set_check_blank_4:
 		call	control_pos_adj_parm
 
 		mov	al,dh			;also control at printer
-		call	control_sec_pos_adj	
+		call	control_sec_pos_adj
 
 set_check_blank_x:
 
@@ -1546,6 +1546,3 @@ deactivate_TVM	endp
 
 code	ends
 	end
-
-
-

@@ -57,7 +57,7 @@ CC_GR	equ	100			;control code group
 
 TRAILING_SPACE	equ	0
 EXPANSION_CHAR	equ	0A0H
-V_AO	equ	0D0H	
+V_AO	equ	0D0H
 V_UI	equ	0D1H
 V_E	equ	0D4H
 V_EE	equ	0D5H
@@ -190,7 +190,7 @@ KU1_CODE		equ	6	;(nec=KU-STD PW5300)
 KU2_CODE		equ	7	;(nec=KU-15)
 DTM_CODE		equ	8
 SANYO_CODE		equ	9
-MAX_CODE		equ	9	;Last code 
+MAX_CODE		equ	9	;Last code
 DEFAULT_CODE		=	TIS_SIC_CODE;overwrite by each driver
 
 ;---------------------	code option       -------------------------------
@@ -207,4 +207,3 @@ geninc	BETA,<msg.inc>
 ELSE
 geninc	%PD,<msg.inc>
 ENDIF
-

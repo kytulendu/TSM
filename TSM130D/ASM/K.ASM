@@ -59,7 +59,7 @@ PAGE	62, 80
 ;		ALT-PG DN	--- Reserved hot key
 ;		ALT-LEFT	--- Toggle Special Keypad Input mode.
 ;		ALT-HOME	--- TSM menu (Future plan. Not documented)
-;				    
+;
 ;
 ;	PRIORITY:
 ;
@@ -99,7 +99,7 @@ PAGE	62, 80
 ;		   ALT & LEFT SHIFT key when depressed at the same time will
 ;		   toggle the character font.
 ;
-;		4) RESERVED KEY CALL. 
+;		4) RESERVED KEY CALL.
 ;		   Pressing ALT then PG DN will result in a call to the
 ;		   reserved-key-call function. The function's address
 ;		   can be set up by a user through TKM.
@@ -133,7 +133,7 @@ PAGE	62, 80
 ;		3) RESERVED KEY CALL.
 ;		   Call address to be used for reserved-key-call hot key can
 ;		   be set by users.
-;		   
+;
 ;		4) SPECIAL KEYPAD MODE
 ;		   Keypad modes selectable are
 ;		   	- Normal mode
@@ -146,7 +146,7 @@ PAGE	62, 80
 ;			- a user supplied KB mappings.
 ;
 ;	OTHER FEATURES:
-;		1) WHEN SYSTEM RESET IS DETECTED (CTRL-ALT-DEL), 
+;		1) WHEN SYSTEM RESET IS DETECTED (CTRL-ALT-DEL),
 ;		   the video display mode will be normalized before entering
 ;		   system start up routine.
 ;		2) A bigger keyboard input buffer. (Extended Keyboard)
@@ -162,7 +162,7 @@ PAGE	62, 80
 ;			hang!!!!!
 ;
 ;	24/8/88	   add new option to enable_kb_feature flag:- ZERO_SCAN_CODE_ENABLE.
-;		If this option is enable. for all extened character code will			
+;		If this option is enable. for all extened character code will
 ;		be return scan code = 0 when keboard read occur.
 ;
 ;	01/11/88   add logic to correct bug when repete enchance keyboard
@@ -400,11 +400,11 @@ enabled_hot_keys	dw	0ffffh		;all hot keys enabled
 ; Second key to be pressed with ALT key.
 
 video_CG_font_key	db	LEFT_KEY	;Next video CG font
-toggle_refresh_mode_key	db	RIGHT_KEY	;Toggle between normal & 
+toggle_refresh_mode_key	db	RIGHT_KEY	;Toggle between normal &
 						;thai refresh modes
 check_blank_mode_key	db	KEYPAD_INS_KEY	;toggle check blank mode
 keypad_mode_key		db	KEYPAD_LEFT_KEY	;toggle spec. keypad input mode.
-toggle_video_mode_key	db	KEYPAD_END_KEY	;toggle between normal & 
+toggle_video_mode_key	db	KEYPAD_END_KEY	;toggle between normal &
 						;current video modes.
 reserved_key		db	KEYPAD_PGDN_KEY	;Reserved hot key
 TSM_menu_key		db	KEYPAD_HOME_KEY	;TSM menu hot key.
@@ -414,10 +414,10 @@ TSM_menu_call_addr      dw      ?;code
                         dw      ?;offset  Test_tsm_menu
 ;TSM_menu_call_addr      dd      ?               ; Store TSM menu call addr here.
 
-;-------- table for selecting alternate thai keyboard layout 
+;-------- table for selecting alternate thai keyboard layout
 
 current_kb_convert_tbl_no	db	0
-current_kb_convert_tbl		dw	offset kb_convert_table1	
+current_kb_convert_tbl		dw	offset kb_convert_table1
 						; addr of table to
 						; be used for assigning THAI ASCII
 						; code to scan codes.
@@ -634,7 +634,7 @@ thai_graphic_tbl	db	098h,09dh,099h
 ;		- the first 15 entries are stored in DOS keyboard buffer.
 ;		- the next n entries are stored in extended keyboard buffer.
 ;	* The two buffers together form an input queue.
-; When the extended keyboard buffer feature is disabled then entries are 
+; When the extended keyboard buffer feature is disabled then entries are
 ; stored as normally in DOS keyboard buffer.
 
 ext_buffer		dw	EXT_BUF_SZ dup(0)
@@ -757,7 +757,7 @@ match_thai_scroll_lock_state	proc	near
 	test	[enabled_select_thai_keys], ENABLE_ALT_KEY
 	jnz	match_thai_x
 	test	[enabled_select_thai_keys], ENABLE_SCROLL_LOCK_KEY
-	jz	match_thai_x		;Do so if SCROLL LOCK key is enabled as 
+	jz	match_thai_x		;Do so if SCROLL LOCK key is enabled as
 	mov	ax, bios_data  		; select-thai key.
 	mov	es, ax
 	mov	al, [thai_mode]		;if in thai input mode then
@@ -805,7 +805,7 @@ K_get_set_KB_input_status	proc	near
 	ja	K_is_err			;No, return error code
 	jne	K_get_thai_status
 
-	;---------- SET KB INPUT MODE 
+	;---------- SET KB INPUT MODE
 
 K_set_input_mode:				; SET KB INPUT MODE TO THAI/ENG
 	cmp	[kb_lock_mode], _UNLOCK
@@ -819,7 +819,7 @@ k_status_1:
 	;	Set scroll lock state to input mode if enabled as select-thai key
 
 	call	match_thai_scroll_lock_state
-	
+
 K_status_ret:
 	ret
 
@@ -961,7 +961,7 @@ Page
 ;============================================================================
 ;
 ;	Sound
-; 
+;
 ;	Purpose: Generate a speaker tone.
 ;	Input: AX <-- tone.
 ;============================================================================
@@ -1340,7 +1340,7 @@ Page
 ;				     (# entries, 1 to 128)
 ;				Return: AH = error code
 ;
-; Note:	If the specified buffer size (in CX) is not within the allowable range 
+; Note:	If the specified buffer size (in CX) is not within the allowable range
 ;	then the maximum buffer size will be used.
 ;
 ;============================================================================
@@ -1616,7 +1616,7 @@ init_from_KCB_6:
 	mov	ax, es:[di].k_spec_select_thai_key
 	mov	[spec_select_thai_key], ax
 	call	match_thai_scroll_lock_state
-	
+
 init_from_KCB_x:
 	ret
 init_from_KCB	endp
@@ -1639,7 +1639,7 @@ Page
 ;	case:	BL = 0	  -> Get TSM's keyboard control block
 ;			     To obtain current operational parameters of
 ;			     TSM keyboard driver.
-;			
+;
 ;			     Return: AH = error code
 ;				     ES = segment of TSM's KCB.
 ;				     DI = offset of TSM's KCB.
@@ -2005,7 +2005,7 @@ prep_kb_buf_for_input	proc	near
 	cmp	cx, DOS_BUF_SZ - 2
 	jl	pi_1
 	je	pi_ret
-	
+
 pi_0:
 	call	shift_one_to_ext_buf
 	pop	cx
@@ -2123,14 +2123,14 @@ convert_KB_entry_4:
 convert_KB_entry_x:
 	ret
 convert_KB_entry_z:
-	test	cs:[enabled_kb_features],ZERO_SCAN_CODE_ENABLE	
+	test	cs:[enabled_kb_features],ZERO_SCAN_CODE_ENABLE
 	jz	convert_KB_entry_x	;if option not available
 
 	test	al,80h			;use zero scan for extened character
 	jz	convert_KB_entry_x	;if it normal exit
 
-	cmp	al,0E0h			;check extended code	
-	je	convert_KB_entry_x	
+	cmp	al,0E0h			;check extended code
+	je	convert_KB_entry_x
 
 	xor	ah,ah			;zero scan code
 	ret
@@ -2165,7 +2165,7 @@ PAGE
 ;				AL <-- [KB_FLAG]
 ;				AH <-- 0 MEANS KB INPUT MODE IS ENGLISH
 ;				       not 0   KB INPUT MODE IS THAI).
-;			
+;
 ; Altered functions:
 ;	(AH) = 0	read the next character struck from the KB.
 ;			Return: AL <-- ASCII code
@@ -2203,9 +2203,9 @@ PAGE
 ;	     The code used for both is 080h. Steps to convert the
 ;	     assigned code back to their correct ASCII codes will be included
 ;	     in this new int 16h. (using the unchanged scan codes).
-;	 (2) Function 5 is modified so it will work with the larger TSM 
+;	 (2) Function 5 is modified so it will work with the larger TSM
 ;	     keyboard buffer.
-;		
+;
 ;============================================================================
 keyboard_io	proc	far
 	assume	cs:code
@@ -2255,7 +2255,7 @@ ki_w_1:
 	pop	es
 	pop	ds
 	iret
-	
+
 	;------- GET INPUT MODE STATUS
 
 ki_thai_status:				; RETURN CURRENT KEYBOARD INPUT MODE
@@ -3281,7 +3281,7 @@ Page
 ;
 ;	convert_kb_input
 ;
-;	Purpose: A scan code - ASCII code pair has just been added to keyboard 
+;	Purpose: A scan code - ASCII code pair has just been added to keyboard
 ;	 	 buffer
 ;		 For certain character codes:
 ;			If in THAI input mode then convert them to thai character.
@@ -3500,7 +3500,7 @@ ki_0:
 	mov	[alt_struck_alone],FALSE ; OTHERWISE SET FLAG TO INDICATE
 					; THAT IF IN ALT STATE THEN THE ALT
 					; KEY WAS NOT DEPRESSED ALONE.
-ki_1:	
+ki_1:
 	call	prep_kb_buf_for_input
 	mov	si,es:[buffer_tail]	; SAVE OLD BUFFER TAIL PTR.
 	pushf				; CALL OLD INT 9
@@ -3558,10 +3558,10 @@ ki_ret2:
 	and	ax,0303h
 	cmp	ah,al
 	je	ki_ret_x
-	
+
 	and	es:[kb_flag],NOT 3
-	or	es:[kb_flag],al		
-	
+	or	es:[kb_flag],al
+
 ki_ret_x:
 	mov	al,es:[kb_flag]		; RECORD OLD KB_FLAG VALUE.
 	mov	[prev_kb_flag],al
@@ -3580,9 +3580,3 @@ keyboard_interrupt	endp
 
 code	ends
 	end
-
-
-
-
-
-

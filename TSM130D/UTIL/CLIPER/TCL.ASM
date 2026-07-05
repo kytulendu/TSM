@@ -16,7 +16,7 @@
 ;
 ;	15 July 1990 	-	create by Supoat.
 ;	11 April 1991	-	add new function by Supoat.
-;					
+;
 ;
         INCLUDE EXTENDA.INC
 
@@ -234,5 +234,3 @@ CHKBLANK_1:
 ; end of assembly
                 END
 ; eof TCL.ASM
-
-

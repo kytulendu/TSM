@@ -121,4 +121,3 @@ C_BIT		equ	04h			;Condensed
 DW_BIT		equ	20h			;Enlarged (double-width)
 SS_BIT		equ	40h			;Super/Subscript
 DU_BIT		equ	80h			;Double-underscore
-

@@ -42,7 +42,7 @@ TITLE   TSM THAI PRINTER DRIVER : CONTROL CODE PROCESS MODULE
 ;	   The Following modes are also incompatible
 ;		1) Emphasized
 ;		2) Double-strike
-;	
+;
 ;**************************************************************************
 
 ;***************************** CONSTANTS SECTION **************************
@@ -264,7 +264,7 @@ start_request_master_style	label	byte
 start_request_print_style	dw	0
 effective_request_master_style	label	byte
 effective_request_print_style	dw	0
-				
+
 select_master_style_seq		db	3,_ESC,'!'
 master_style			db	0
 
@@ -784,7 +784,7 @@ SO_prep	proc	near
 ;		mov	al, SO
 		call	store_3_lines_ctrl_code
 		mov	[enlarged_mode_for_1_line], TRUE
-		
+
 SO_return:
 		ret
 SO_prep	endp
@@ -854,7 +854,7 @@ DC2_prep	proc	near
 	test	[effective_request_master_style], ELITE_BIT
 	jz	DC2_check_nlq
 	call	set_elite_prep
-	
+
 DC2_check_nlq:
 	;	condensed is on so neither NLQ nor sup/sub is on.
 
@@ -888,7 +888,7 @@ DC4_prep	proc	near
 ;		mov	al, DC4
 		call	store_3_lines_ctrl_code
 		mov	[enlarged_mode_for_1_line], FALSE
-DC4_return:	
+DC4_return:
 		ret
 DC4_prep	endp
 
@@ -947,7 +947,7 @@ set_emphasized_mode_prep	proc	near
 
 sem_store_code:
 	call	store_ctrl_seq_for_all_3_lines
-	ret	
+	ret
 set_emphasized_mode_prep	endp
 
 		;============ cancel_emphasized_mode_prep ====== ESC 'F'
@@ -1003,7 +1003,7 @@ sds_check_nlq:
 
 sds_store_code:
 	call	store_ctrl_seq_for_all_3_lines
-	ret	
+	ret
 set_double_strike_mode_prep	endp
 
 		;========= cancel_double_strike_mode_prep ====== ESC 'H'
@@ -1411,7 +1411,7 @@ set_7_72_line_spacing_prep	proc	near
 		mov	[line_spacing_data], al
 		call	compute_and_store_line_spacing
 		mov	bx, offset set_n_180_line_spacing_seq
-		call	store_ctrl_code_seq_for_line_0		
+		call	store_ctrl_code_seq_for_line_0
 		ret
 set_7_72_line_spacing_prep	endp
 
@@ -1873,7 +1873,7 @@ if_1:
 	call	compute_and_store_line_spacing
 	lea	si, set_n_180_line_spacing_seq
 	call	add_to_xmit_buff
-	
+
 	lea	si, [di].p_paper_len
 	call	set_page_length_prep
 	lea	si, set_page_length_inches_seq
@@ -2104,7 +2104,7 @@ set_perf_skip_prep	proc	near
 		mov	[bottom_margin_space], ax
 		sub	[remaining_page_space], ax
 		sub	[total_page_space], ax
-		
+
 sps_return:	ret
 set_perf_skip_prep	endp
 
@@ -2118,7 +2118,7 @@ set_perf_skip_prep	endp
 set_cut_sheet_feeder_prep	proc	near
 	lodsb
 	cmp	al, [cut_sheet_feeder_data]
-	jne	scs_start	
+	jne	scs_start
 	jmp	scs_return
 
 scs_start:
@@ -2267,7 +2267,7 @@ sp_4:
 
 sp_set_mode:
 	mov	bx, offset select_master_style_seq
-	call	store_ctrl_code_seq_for_line_0		
+	call	store_ctrl_code_seq_for_line_0
 	call	store_ctrl_code_seq_for_line_2
 	mov	[master_style], al
 	call	store_ctrl_code_seq_for_line_1
@@ -2310,7 +2310,7 @@ sp_check_DS:
 sp_set_mode3:			;nlq off, sup/sup off
 
 	mov	bx, offset select_master_style_seq
-	call	store_ctrl_code_seq_for_line_0		
+	call	store_ctrl_code_seq_for_line_0
 	call	store_ctrl_code_seq_for_line_2
 	mov	[master_style], al
 	call	store_ctrl_code_seq_for_line_1
@@ -2437,7 +2437,7 @@ spl_record_page_space2:
 		mov	[total_page_space], ax
 
 		call	store_ctrl_code_seq_for_line_0
-		
+
 spl_return:
 		ret
 set_page_length_prep	endp
@@ -2500,7 +2500,7 @@ calc_line_dot_space	proc	near
 		pop	ax
 		ret
 calc_line_dot_space	endp
-		
+
 ;===========================================================================
 ;
 ;	set_right_margin_prep					ESC 'Q' n
@@ -2664,7 +2664,7 @@ select_left_margin_prep	endp
 
 		;=========== select_print_direction_prep ====== ESC 'U' n
 		;
-		; Purpose: Setup so printing direction is uni or 
+		; Purpose: Setup so printing direction is uni or
 		;	bi-directional.
 		; INPUT: DS:SI <-- PTR TO BYTE CONTAINING DIRECTION DATA.
 		; OUTPUT: SI <-- INCREMENTED.
@@ -2997,7 +2997,7 @@ dl_try_UNDER:	cmp	[last_print_char_group], UNDER
 		ret
 
 dl_SPC_or_GND:	dec	[curr_print_col]	;discard last stored byte
-						
+
 		mov	al, line_0_flag_array[di + 1]	;fix flag buffers.
 		mov	line_0_flag_array[di], al
 		mov	al, line_1_flag_array[di + 1]
@@ -3019,7 +3019,7 @@ dl_SPC_or_GND:	dec	[curr_print_col]	;discard last stored byte
 		cmp	line_2_buff[di], ' '
 		jne	dl_return
 dl_was_GND:	mov	[last_print_char_group], GND
-		
+
 dl_return:	ret
 delete_last_char_prep	endp
 
@@ -3146,7 +3146,7 @@ mf_check_nlq:			;sup/sub is off currently.
 		mov	[effective_nlq], dh
 		mov	dh, TURN_OFF
 		jmp	mf_restore_style
-	
+
 mf_restore_sup_sub:
 	 	cmp	dl, [start_sup_sub]	;dl has current sup/sub state.
 		je	mf_restore_nlq
@@ -3182,12 +3182,12 @@ mf_restore_end_mode:
 		jnz	mf_restore_UL
 		test	[effective_print_style], DOUBLE_UNDERSCORE_BIT
 		jz	mf_ret
-		
+
 mf_restore_UL:
 		lea	bx, turn_off_underline_seq
 		call	store_ctrl_code_seq_for_line_1
 
-mf_ret:		
+mf_ret:
 		pop	dx
 		pop	bx
 		pop	ax
@@ -3201,7 +3201,7 @@ make_final_print_mode_prep	endp
 		;	indicate by the control code. (Do nothing
 		;	if code is not one of the expected)
 		; INPUT:	AL <-- CONTROL CODE DATA
-		
+
 process_ctrl_code_routine	proc	near
 		mov	cx, CTRL_CODE_TABLE_COUNT
 		mov	di, offset ctrl_code_table
@@ -3368,7 +3368,4 @@ cc_return2:	mov	di, [curr_print_col]
 		ret
 control_code_process	endp
 code		ends
-		end	
-
-
-
+		end

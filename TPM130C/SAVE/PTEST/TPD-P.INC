@@ -59,7 +59,7 @@ CUT_SHEET_TOP_MARGIN	equ	0		;as continuous paper is being used.
 ;CUT_SHEET_TOP_MARGIN	equ	650		;2.5 cm top margin +
 ;						;2.0 cm bottom margin
 ;						; = 4.5 cm = 1.8 inch
-;						; = 648/360 inch 
+;						; = 648/360 inch
 
 MAX_BOTTOM_MARGIN	equ	127
 MAX_PAGE_LENGTH_LINES	equ	127
@@ -134,5 +134,3 @@ DH_BIT		equ	10h			;Double-height
 DW_BIT		equ	20h			;Enlarged (double-width)
 P15_BIT		equ	40h			;15 pitch
 DU_BIT		equ	80h			;Double-underscore
-
-

@@ -71,5 +71,3 @@ column_width_vary	label	byte		; for SEIKOSHA BP-5420AI
 			db	100,0		;s & l & e
 			db	100,0		;s & l & c
 			db	100,0		;s & l & c & e
-
-

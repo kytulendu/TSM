@@ -11,7 +11,7 @@ Title	V-CWRITE.ASM --- Video Common Write thai driver
 ;	Start date	: Nov 16, 1987
 ;	Last update	:
 ;
-;				
+;
 ;	Tools		: MASM Version 4.0
 ;			: LINK Version 3.51
 ;
@@ -53,7 +53,7 @@ extrn	vc2_seg			:WORD
 extrn	video_disp_table	:BYTE
 extrn	thai_disp_seq_table	:BYTE
 extrn	video_offset_table	:WORD
-extrn	row_update_table	:BYTE	
+extrn	row_update_table	:BYTE
 extrn	pad_blank_table		:BYTE
 extrn	mask_spe_byte		:BYTE
 extrn	mask_atb_byte		:BYTE
@@ -120,7 +120,7 @@ subttl		get_video_offset
 page
 ;==============================================================================
 ;
-;	GET VIDEO OFFSET 
+;	GET VIDEO OFFSET
 ;
 ;	This procedure compute screen offset from given OFFSET vc ram
 ;	On entry  :-
@@ -133,21 +133,21 @@ page
 ;
 ;==============================================================================
 get_video_offset	proc    near
-		
+
 		push	bx			;save BX
 		xchg	ax,di			;save AX
 
 		mov	bl,ROW_SIZE		;Find row number
 		div	bl			;get AL = row
-						;get AH = column * 2 
-								
-		xor	bx,bx			;Clear base offset * 2 
+						;get AH = column * 2
+
+		xor	bx,bx			;Clear base offset * 2
 		xchg	al,ah			;make AL = column
 		xchg	ah,bl			;make AH = 0
 						;make BL = row
 		shl	bx,1			;make table offset
 		add	ax,cs:video_offset_table[bx]
-		
+
 		xchg	ax,di			;return offset in DI
 						;recall AX
 		pop	bx			;recall BX
@@ -159,7 +159,7 @@ subttl		get_position_offset
 page
 ;==============================================================================
 ;
-;	GET POSITION OFFSET 
+;	GET POSITION OFFSET
 ;
 ;	This procedure compute screen offset from given cursor position
 ;	On entry  :-
@@ -175,17 +175,17 @@ get_position_offset	proc    near
 		push	bx			;save BX
 		mov	di,ax			;save AX
 		mov	ax,dx			;get position
-								
-		xor	bx,bx			;Clear base offset * 2 
+
+		xor	bx,bx			;Clear base offset * 2
 		xchg	ah,bl			;make AL = column
 						;make AH = 0
 						;make BL = row
 		shl	bx,1			;make table offset
-		shl	ax,1			;column * 2	
+		shl	ax,1			;column * 2
 		add	ax,cs:video_offset_table[bx]
 
 		xchg	ax,di			;return value in DI
-						;recall AX		
+						;recall AX
 		pop	bx			;recall BX
 		ret
 
@@ -348,7 +348,7 @@ subttl		clear_row
 page
 ;==============================================================================
 ;
-;	CLEAR ROW 
+;	CLEAR ROW
 ;
 ;	This procedure called by CLEAR ROW to clear blank line on screen
 ;
@@ -502,7 +502,7 @@ move_col_1:	;
 		rep	movsw
 		mov	cx,bx
 		rep	stosw
-		
+
 		pop	cx
 		pop	si
 		pop	di
@@ -522,7 +522,7 @@ move_col_1:	;
 		rep	movsw
 		mov	cx,bx
 		rep	stosw
-		
+
 		pop	cx
 		pop	si
 		pop	di
@@ -542,7 +542,7 @@ move_col_1:	;
 		rep	movsw
 		mov	cx,bx
 		rep	stosw
-		
+
 		pop	cx
 		pop	si
 		pop	di
@@ -587,7 +587,7 @@ page
 ;
 ;==============================================================================
 combine_t25_tbl_1	label	byte
-		;	Ñ         Ó    Ô    Õ    ×    Ö    Ø    Ù    Ú    
+		;	Ñ         Ó    Ô    Õ    ×    Ö    Ø    Ù    Ú
 		db	0d1h,000h,07bh,0d4h,0d5h,0d6h,0d7h,000h,000h,000h
 		;
 		db	000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
@@ -595,7 +595,7 @@ combine_t25_tbl_1	label	byte
 		db	000h,000h,0e7h
 
 combine_t25_tbl_2	label	byte
-		;	Ñ         Ó    Ô    Õ    ×    Ö    Ø    Ù    Ú    
+		;	Ñ         Ó    Ô    Õ    ×    Ö    Ø    Ù    Ú
 		db	080h,000h,07ch,090h,084h,088h,08ch,000h,000h,000h
 		;
 		db	000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
@@ -607,18 +607,18 @@ combine_t25	proc	near
 		or	al,al
 		jnz	combine_t25_1
 		ret
-		
+
 combine_t25_1:	;
-		;	Check if AL = (Ø Ù Ú ) then return without check AH   
+		;	Check if AL = (Ø Ù Ú ) then return without check AH
 		;
-		xor	bh,bh	
-		mov	bl,al			;check bottom write	
+		xor	bh,bh
+		mov	bl,al			;check bottom write
 		test	byte ptr cs:video_disp_table[bx],ATTR_5
 		jz	combine_t25_2
 		ret
 
 combine_t25_2:	;
-		;	Now AL must be in ( Ñ Ó Ô Õ × Ö ç ) 
+		;	Now AL must be in ( Ñ Ó Ô Õ × Ö ç )
 		;
 		xor	al,al			;No bottom char
 		sub	bl,0d1h			;'Ñ'
@@ -638,5 +638,3 @@ combine_t25	endp
 code		ends
 ;
 end
-
-

@@ -11,7 +11,7 @@ Title	V-THAI25.ASM --- Video Thai 25 line driver
 ;	Start date	: Nov 16, 1987
 ;	Last update	:
 ;
-;				
+;
 ;	Tools		: MASM Version 4.0
 ;			: LINK Version 3.51
 ;
@@ -89,15 +89,15 @@ thai25_vector		label	word
 			dw	char_load_t25	;11 Char load
 			dw	alt_select_t25	;12 Alternate select
 			dw	write_string	;13 Write string
-			dw	video_ret	;14 Reserve	
-			dw	video_ret	;15 Reserve	
-			dw	video_ret	;16 Reserve	
-			dw	video_ret	;17 Reserve	
-			dw	video_ret	;18 Reserve	
-			dw	video_ret	;19 Reserve	
+			dw	video_ret	;14 Reserve
+			dw	video_ret	;15 Reserve
+			dw	video_ret	;16 Reserve
+			dw	video_ret	;17 Reserve
+			dw	video_ret	;18 Reserve
+			dw	video_ret	;19 Reserve
 			dw	video_ret	;1A Read/Write display code
-			dw	video_ret	;1B Return func. & info.	
-			dw	video_ret	;1C Save video state 
+			dw	video_ret	;1B Return func. & info.
+			dw	video_ret	;1C Save video state
 
 
 subttl		get_bios_seg
@@ -155,7 +155,7 @@ page
 ;	This procedure read current cursor position of current page from
 ;	from BIOS data area
 ;	On return :-
-;	
+;
 ;		DL = cursor column (0-79)
 ;		DH = cursor row (0-24)
 ;
@@ -192,7 +192,7 @@ page
 ;
 ;	On return :-
 ;		DX = new cursor	position
-;		CY = 1 if end of screen occurs 
+;		CY = 1 if end of screen occurs
 ;
 ;==============================================================================
 forward_cursor	proc	near
@@ -283,7 +283,7 @@ get_vc_offset	proc	near
 
 		xchg	ax,di			;Save AX
 
-		mov	al,MAX_COL		;Multiply row with 
+		mov	al,MAX_COL		;Multiply row with
 		mul	dh			; total column on screen
 
 		add	al,dl			;Add with current column
@@ -441,7 +441,7 @@ set_cposn_t25	proc	near
 		;
 		cmp	cs:enable_real_cursor,ON
 		je	set_cposn_t25_x		;do nothing
-		
+
 set_cposn_t25_1:;
 		;
 		;	SAVE SET VALUE TO BIOS DATA
@@ -964,7 +964,7 @@ page
 ;	On entry  :-
 ;		AL = ASCII Character
 ;
-;	On return :- 
+;	On return :-
 ;		CY = 1 if AL <> group middle
 ;
 ;==============================================================================
@@ -972,7 +972,7 @@ group_middle	proc	near
 
 		push	bx			;Save BX
 		xor	bx,bx			;Make char index
-		mov	bl,al				
+		mov	bl,al
 		mov	bl,cs:thai_disp_seq_table[bx]
 		test	bl,CHAR_T01+CHAR_T02+CHAR_T03+CHAR_T04
 		jz	group_middle_x
@@ -1000,7 +1000,7 @@ page
 ;		AL = Character
 ;		BL = Attribute
 ;		DI = Offset to vc ram
-;		SI = Zero use write ac  
+;		SI = Zero use write ac
 ;		     else use write c
 ;
 ;	output	: none
@@ -1034,8 +1034,8 @@ write_t25	proc	near
 		;	Read character's sequence control value
 		;
 		mov	bx,offset thai_disp_seq_table
-		xlat	cs:[bx]			
-			
+		xlat	cs:[bx]
+
 		;
 		;	Now character's sequence control value is in AL.
 		;	if result of TEST is zero,then input character must
@@ -1050,14 +1050,14 @@ write_t25	proc	near
 		;	and this must not underflow the segment limit
 		;
 		or	di,di			;Check offset
-		jnz	write_t25_a		
+		jnz	write_t25_a
 		jmp	write_t25_x		;Jump if it is unable to
 						;  skip back
 write_t25_a:
 		sub	di,2			;skip back one position
 
 		;
-		;	Now we will read previous characters and make 
+		;	Now we will read previous characters and make
 		;	sequence check with input character.
 		;
 		;	Remember ! DL = Character ( Ñ Ô Õ Ö × Ø Ù Ú ç )
@@ -1078,15 +1078,15 @@ write_t25_a:
 		;	Now it must be ( Ñ Ô Õ Ö × Ø Ù Ú ç )
 		;	Remember ! DL = Character ( Ñ Ô Õ Ö × Ø Ù Ú ç )
 		;                  DH = Character ( è é ê ë ì í )
-		;	
+		;
 		mov	dl,cl			;Save input char to its byte
-		or	dh,dh			;Is there a char to make 
+		or	dh,dh			;Is there a char to make
 						; sequence check ?
 		jz	write_t25_2		;No, go to save DX in
 						; virtual screen 2
 		;
 		;	Now we will make sequence check between previos char
-		;	and input char. To do this by TEST character's 
+		;	and input char. To do this by TEST character's
 		;	sequence control value of input char and previous
 		;	char
 		;
@@ -1097,14 +1097,14 @@ write_t25_a:
 		shr	al,1			;Now AH = forword seg. value
 		shr	al,1			;    AL = follow  seg. value
 		shr	al,1			;Shift AL 4 bit to get its
-		shr	al,1			;SEQ_Gxx 
+		shr	al,1			;SEQ_Gxx
 		;
 		;	if result of TEST is not zero ,sequence is OK
 		;	else we will destroy previous char
 		;
 		and	ah,al
-		jnz	write_t25_2		;Jump if sequence is OK		
-		
+		jnz	write_t25_2		;Jump if sequence is OK
+
 		xor	dh,dh			;Clear previous char
 		jmp	write_t25_2		;Go to save DX in
 						; virtual screen 2
@@ -1114,15 +1114,15 @@ write_t25_1:	;=========================================================
 		;	Now it must be ( è é ê ë ì í )
 		;	Remember ! DL = Character ( Ñ Ô Õ Ö × Ø Ù Ú ç )
 		;                  DH = Character ( è é ê ë ì í )
-		;	
+		;
 		mov	dh,cl			;Save input char to its byte
-		or	dl,dl			;Is there a char to make 
+		or	dl,dl			;Is there a char to make
 						; sequence check ?
 		jz	write_t25_2		;No, go to save DX in
 						; virtual screen 2
 		;
 		;	Now we will make sequence check between previos char
-		;	and input char. To do this by TEST character's 
+		;	and input char. To do this by TEST character's
 		;	sequence control value of input char and previous
 		;	char
 		;
@@ -1133,13 +1133,13 @@ write_t25_1:	;=========================================================
 		shr	ah,1			;Now AL = forword seg. value
 		shr	ah,1			;    AH = follow  seg. value
 		shr	ah,1			;Shift AH 4 bit to get its
-		shr	ah,1			;SEQ_Gxx 
+		shr	ah,1			;SEQ_Gxx
 		;
 		;	if result of TEST is not zero ,sequence is OK
 		;	else we will destroy previous char
 		;
 		and	al,ah
-		jnz	write_t25_2		;Jump if sequence is OK		
+		jnz	write_t25_2		;Jump if sequence is OK
 		xor	dl,dl			;Clear previous char
 
 write_t25_2:	;=========================================================
@@ -1248,7 +1248,7 @@ write_c 	proc	near
 
 		assume	ds:bios_data
 		mov	si,1			;Set flag write c
-		jmp	write_c_1		;Use write ac routine	
+		jmp	write_c_1		;Use write ac routine
 
 write_c 	endp
 
@@ -1701,7 +1701,3 @@ alt_select_t25	endp
 
 code		ends
 		end
-
-
-
-

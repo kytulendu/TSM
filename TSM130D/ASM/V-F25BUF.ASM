@@ -4,7 +4,7 @@ Title	Video Thai Font 25 buffer
 ;
 ;	Program 	: V-F25BUF.ASM
 ;	Module		: Vido Thai 8x16 Font
-;	Purpose 	: 
+;	Purpose 	:
 ;
 ;	Written by	: Supoat Satirapiputkun
 ;	Start date	: May 10, 1988
@@ -43,7 +43,4 @@ font25_thai_buf2	label	byte
 
 fontseg	ends
 ;
-end		
-
-
-
+end

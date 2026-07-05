@@ -58,4 +58,3 @@ typedef unsigned	FIELD;	/* for bitwise structure	*/
 #define until(x)	while(!(x))
 
 /**/
-

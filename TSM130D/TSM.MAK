@@ -8,7 +8,7 @@
 #	/N	display the commands from the make file
 #	/D	display modification date (debug)
 #	/P	display all macro definations
-#	
+#
 #
 
 !IF "$(PRODUCT)" == ""
@@ -44,7 +44,7 @@ FLNK_TGA	= $(PRODUCT)tga.lnk
 !IF "$(PRODUCT)" == "DEV"
 _ASM		= /i$(PINC)
 _DEF		= /dPD=$(PRODUCT)
-_LNK		= 
+_LNK		=
 _ASM_OBJ 	= tasm $(_ASM) $(_DEF) $(?R), $@;
 _ASM_OBJd 	= tasm /zi $(_ASM) $(_DEF) $(?R), $@;
 _OBJ_EXE	= tlink $(_LNK)
@@ -171,7 +171,7 @@ $(PEXE)\tsmega.exe	: \
 		$(POBJ)\tsm-i.obj	$(POBJ)\$(PRODUCT)main.obj \
 		$(POBJ)\v-ft25e.obj
 	$(_OBJ_EXE) @$(PLNK)\$(FLNK_EGA)
-	
+
 # note don't change link file order
 $(PEXE)\tsmlcd.exe	: \
 		$(POBJ)\v-ft8x16.obj	$(POBJ)\v-f25buf.obj \

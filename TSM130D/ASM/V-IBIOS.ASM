@@ -9,7 +9,7 @@ Title	V-IBIOS.ASM --- Video IRC BIOS
 ;	Written by	: Supoat Satirapiputkun
 ;	Written for	: ThaiSoft Co., Ltd.
 ;	Start date	: December 23, 1991
-;	Last update	: 
+;	Last update	:
 ;
 ;============================================================================
 
@@ -75,25 +75,25 @@ code		segment public para 'code'
 		assume	cs:code,ds:code
 
 video_entry_table_irc	label	word
-		dw	set_mode_irc		
-		dw	char_load_irc		
-		dw	alt_select_irc		
-		dw	turnoff_cursor_irc	
-		dw	turnoff_screen_irc	
-		dw	turnon_screen_irc	
-		dw	get_real_cursor_posn_irc	
-		dw	set_real_cursor_posn_irc	
-		dw	set_cursor_posn_irc	
-		dw	set_cursor_type_irc	
-		dw	set_crt_start_irc	
+		dw	set_mode_irc
+		dw	char_load_irc
+		dw	alt_select_irc
+		dw	turnoff_cursor_irc
+		dw	turnoff_screen_irc
+		dw	turnon_screen_irc
+		dw	get_real_cursor_posn_irc
+		dw	set_real_cursor_posn_irc
+		dw	set_cursor_posn_irc
+		dw	set_cursor_type_irc
+		dw	set_crt_start_irc
 		dw	select_video_parms_irc
 		dw	select_font_irc
 		dw	change_font_irc
 		dw	change_video_irc
 		dw	change_page_irc
-		dw	check_text_mode_irc	
-		dw	init_norm_screen_irc	
-		dw	init_thai_screen_irc	
+		dw	check_text_mode_irc
+		dw	init_norm_screen_irc
+		dw	init_thai_screen_irc
 		dw	correct_crt_start_irc
 		dw	change_screen_irc
 
@@ -124,11 +124,11 @@ irc_crtp_len		dw	?	; Page length
 					; IRC Sequencer Controller
 irc_crtp_crt_set	db	?	;6845 MODE PORT ENABLE	(CRT MODE SET)
 irc_crtp_config_1	db	?	;CONFIG. REG 1 INIT VALUE
-irc_crtp_config_2	db	?	;CONFIG. REG 2 INIT VALUE 
+irc_crtp_config_2	db	?	;CONFIG. REG 2 INIT VALUE
 irc_crtp_mode_cfg	db	?	;6845 CONFIG PORT DISABLE VALUE
 irc_crtp_crt_ctrl	db	IRC_CRT_CTRL_TOTAL dup (?)
 irc_crtp_econfig_1	db	?	;CONFIG. REG 1 Exit VALUE
-irc_crtp_econfig_2	db	?	;CONFIG. REG 2 Exit VALUE 
+irc_crtp_econfig_2	db	?	;CONFIG. REG 2 Exit VALUE
 irc_crtp_vdo_seg	dw	?	;Video segment
 irc_crtp_vdo_len	dw	?	;Video display length (Byte)
 irc_crtp_clear_value	dw	?	;Video clear screen value
@@ -169,7 +169,7 @@ mono_parm	label	byte
 		db	61h,50h,52h,0fh,19h,06h,19h,19h,02h,0dh
 		db	0bh,0ch		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	00h		;CONFIG. REG 1 Exit VALUE
 		db	03h		;CONFIG. REG 2 Exit VALUE (0=IBM,2,KU8,3=TIS8)
 		dw	MDA_SEG		;VIDEO SEGMENT
@@ -190,7 +190,7 @@ thai_text_mono_parm_irc	label	byte
 		db	61h,50h,52h,0fh,19h,06h,19h,19h,03h,1bh
 		db	18h,1ah		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	00h		;CONFIG. REG 1 Exit VALUE
 		db	01h		;CONFIG. REG 2 Exit VALUE (1=one font,41h=multi font)
 		dw	MDA_SEG		;VIDEO SEGMENT
@@ -211,7 +211,7 @@ thai9_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,58h,58h,03h,06h
 		db	11h,13h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	00h		;CONFIG. REG 1 Exit VALUE
 		db	03h		;CONFIG. REG 2 Exit VALUE (0=IBM,2,KU8,3=TIS8)
 		dw	MDA_SEG		;VIDEO SEGMENT
@@ -232,7 +232,7 @@ hgc0_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,57h,57h,02h,03h
 		db	00h,00h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	00h		;CONFIG. REG 1 Exit VALUE
 		db	03h		;CONFIG. REG 2 Exit VALUE (0=IBM,2,KU8,3=TIS8)
 		dw	MDA_SEG		;VIDEO SEGMENT
@@ -253,7 +253,7 @@ hgc1_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,57h,57h,02h,03h
 		db	00h,00h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	00h		;CONFIG. REG 1 Exit VALUE
 		db	03h		;CONFIG. REG 2 Exit VALUE (0=IBM,2,KU8,3=TIS8)
 		dw	0b800h		;VIDEO SEGMENT
@@ -281,7 +281,7 @@ init_irc	proc	near
 		out	dx,al
 		jmp	short $+2
 
-		push	bx 
+		push	bx
 		add	bx,irc_crtp_crt_ctrl
 		mov	cx,IRC_CRT_CTRL_TOTAL
 		mov	dx,MDA_INDEX
@@ -355,7 +355,7 @@ init_thai_irc	proc	near
 
 		call	dds_bios
 		assume	ds:bios_data
-		
+
 		mov	ax,cs
 		mov	es,ax
 		mov	bx,offset thai_text_mono_parm_irc
@@ -376,11 +376,11 @@ init_thai_irc	endp
 init_thai_text_irc	proc	near
 		assume	ds:bios_data
 		call	init_thai_irc	;set mode & font
-;		
+;
 ; * correct bug when program read cursor size and save it
 ; so we use emulate cursor size
-;		
-		mov	ax,0B0Ch	;standard monochrome cursor size	
+;
+		mov	ax,0B0Ch	;standard monochrome cursor size
 		mov	cursor_mode,ax
 
 		call	init_refresh
@@ -838,7 +838,7 @@ select_font_irc	proc	near
 		;	Select English font
 		;
 		mov	dx,CONFIG_IRC_1 	;SET CONFIG REG.1
-		mov	al,00h			
+		mov	al,00h
 		out	dx,al
 		jmp	short $+2
 
@@ -851,7 +851,7 @@ select_font_irc_1:
 		;	Select Thai font
 		;
 		mov	dx,CONFIG_IRC_1 	;SET CONFIG REG.1
-		mov	al,00h			
+		mov	al,00h
 		out	dx,al
 		jmp	short $+2
 
@@ -940,7 +940,7 @@ change_page_irc	proc	near
 
 		call	dds_bios
 		assume	ds:bios_data
-		
+
 		push	ax		;save page
 		cmp	dh,THAI_VIDEO
 		je	change_page_irc_1
@@ -950,34 +950,34 @@ change_page_irc	proc	near
 		;
 		call	init_norm_screen_irc
 		pop	ax
-		mov	active_page,al			
-		mov	cx,crt_len			
+		mov	active_page,al
+		mov	cx,crt_len
 
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	crt_start,ax			
-		mov	cx,ax				
-		sar	cx,1				
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	crt_start,ax
+		mov	cx,ax
+		sar	cx,1
 		call	set_crt_start_irc
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,cursor_posn[bx]
 		call	set_real_cursor_posn_irc
 		jmp	change_page_irc_x
 
 change_page_irc_1:
 		call	init_thai_screen_irc
 		pop	ax
-		mov	active_page,al			
-		mov	cx,crt_len			
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	crt_start,ax			
+		mov	active_page,al
+		mov	cx,crt_len
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	crt_start,ax
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,cursor_posn[bx]
 		call	set_real_cursor_posn_irc
 
 change_page_irc_x:
@@ -1033,7 +1033,7 @@ init_norm_screen_irc	proc	near
 		call	init_norm_irc
 
 		mov	cx,crt_start
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_irc
 
 		xor	bh,bh
@@ -1133,7 +1133,7 @@ vertical_retrace_irc	proc	near
 		push	ax
 		push	dx
 		mov	dx,MDA_STATUS
-		
+
 in_v_retrace_irc:
 		;	See if already in retrace
 		;
@@ -1163,7 +1163,7 @@ init_norm_mode_irc	proc	near
 		push	bp
 		push	ds
 
-		mov	al,00h			;turn off text screen 
+		mov	al,00h			;turn off text screen
 		mov	dx,MDA_MODE
 		out	dx,al
 
@@ -1181,7 +1181,7 @@ init_norm_mode_irc	proc	near
 		;	Select page 0
 		;
 		mov	cx,0
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_irc
 
 		mov	ax,cursor_posn
@@ -1189,7 +1189,7 @@ init_norm_mode_irc	proc	near
 
 		mov	cx,cursor_mode
 		call	set_cursor_type_irc
-		
+
 		call	vertical_retrace_irc
 
 		mov	al,29h				;turn on text screen
@@ -1214,7 +1214,7 @@ init_thai_gr_irc	proc	near
 		push	es
 		push	bx
 
-		mov	al,00h			;turn off text screen 
+		mov	al,00h			;turn off text screen
 		mov	dx,MDA_MODE
 		out	dx,al
 
@@ -1271,4 +1271,3 @@ change_screen_irc	endp
 
 code	ends
 end
-

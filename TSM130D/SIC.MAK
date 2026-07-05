@@ -13,4 +13,3 @@
 
 PRODUCT = SIC
 !INCLUDE tsm.mak
-

@@ -9,7 +9,7 @@ Title	V-IWRITE.ASM --- Video Write IRC thai driver for IRC
 ;	Written by	: Supoat Satirapiputkun
 ;	Written for	: ThaiSoft Co., Ltd.
 ;	Start date	: December 23, 1991
-;	Last update	: 
+;	Last update	:
 ;
 ;============================================================================
 
@@ -50,17 +50,17 @@ code		segment	para public 'code'
 
 video_write_table_irc	label	word
 		dw	convert_attr_irc
-		dw	update_attr_irc	
+		dw	update_attr_irc
 		dw	recall_cursor_rf_irc
 		dw	recall_cursor_t25_irc
 		dw	write_cursor_rf_irc
 		dw	write_cursor_t25_irc
-		dw	write_thai_irc	
-		dw	write_blank_irc	
-		dw	write_vowel_irc	
-		dw	write_middle_irc		
+		dw	write_thai_irc
+		dw	write_blank_irc
+		dw	write_vowel_irc
+		dw	write_middle_irc
 		dw	write_bottom_irc
-		dw	read_screen_irc	
+		dw	read_screen_irc
 
 TOP_BLOCK_IRC		=	0*PAGE_SIZE
 MIDDLE_BLOCK_IRC	=	1*PAGE_SIZE
@@ -72,7 +72,7 @@ page
 ;
 ;	CONVERT DISPLAY ATTRIBUTE
 ;
-;	This procedure change display attribute 
+;	This procedure change display attribute
 ;	On entry  :-
 ;
 ;		AH = Input attribute
@@ -88,7 +88,7 @@ convert_attr_irc	proc	near
 			jz	convert_attr_irc_1
 			cmp	ah,09h	;Is underline
 			jnz	convert_attr_irc_1
-			mov	ah,0f0h	;change to reverse			
+			mov	ah,0f0h	;change to reverse
 			mov	cs:save_attr,ah	;use for middle block 2 only
 			ret
 
@@ -104,8 +104,8 @@ convert_attr_irc_1:	;
 
 convert_attr_irc_2:
 			or	ah,00000110b	;change 01h to 07h
-			ret			
-			
+			ret
+
 convert_attr_irc	endp
 
 subttl		update_attr_irc
@@ -154,7 +154,7 @@ page
 ;
 ;	MAP CURSOR POSITION
 ;
-;	This procedure map cursor position 
+;	This procedure map cursor position
 ;	On entry  :-
 ;
 ;		CL = Attribute
@@ -163,7 +163,7 @@ page
 map_cursor_irc	proc	near
 		mov	bx,TOP_BLOCK_IRC
 		ret
-map_cursor_irc	endp	
+map_cursor_irc	endp
 
 ;==============================================================================
 ;
@@ -178,9 +178,9 @@ write_cursor_rf_irc	proc	near
 		push	dx
 		push	cx
 		push	bx
-		
+
 		;
-		;	Because DI is write-address which normally more 
+		;	Because DI is write-address which normally more
 		;	than 1000h in TGA PLUS
 		;
 		sub	di,CRT1_START_IRC
@@ -189,7 +189,7 @@ write_cursor_rf_irc	proc	near
 		mov	ds,ax
 		assume	ds:code
 		mov	es,video_seg
-	
+
 		call	map_cursor_irc
 
 write_cursor_irc_rf_1:
@@ -198,10 +198,10 @@ write_cursor_irc_rf_1:
 
 		test	cursor_flag,CURSOR_INPAGE
 		jz	write_cursor_rf_irc_x
-		
+
 		test	cursor_flag,CURSOR_VISIBLE
 		jz	write_cursor_rf_irc_x
-		
+
 ;		add	di,bx
 
 		shr	di,1			;DIVIDE BY 2
@@ -228,7 +228,7 @@ subttl		recall_cursor_rf_irc
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
@@ -256,7 +256,7 @@ subttl		recall_cursor_t25
 page
 ;==============================================================================
 ;
-;	RECALL CURSOR THAI 
+;	RECALL CURSOR THAI
 ;
 ;	This procedure clear emulated cursor
 ;
@@ -298,7 +298,7 @@ write_video_irc	proc	near
 		push	dx			;Save vc2 char
 		call	get_video_offset	;Convert offset in DI
 						;and return in DI
-		
+
 		push	ax			;keep attribute
 		call	write_middle_irc	;Write vc 1 char
 		pop	ax
@@ -316,7 +316,7 @@ write_video_irc	proc	near
 		mov	ah,ch			;AH =attribute,AL=bottom char
 		call	write_bottom_irc
 		pop	ax
-		
+
 write_video_irc_1:
 		or	ah,ah			;Check top char
 		jz	write_video_irc_x	;Exit
@@ -351,7 +351,7 @@ check_um	proc	near
 		xor	bx,bx
 		mov	bl,al			;Char 1
 		mov	bl,thai_disp_seq_table[bx]
-		cmp	bl,SEQ_G01		
+		cmp	bl,SEQ_G01
 		jne	check_um_x		;Can't combine
 
 		or	dl,dl
@@ -379,7 +379,7 @@ subttl		write_thai_irc
 page
 ;==============================================================================
 ;
-;	WRITE THAI CHARACTER 
+;	WRITE THAI CHARACTER
 ;
 ;	This procedure write ASCII character and its attribute on screen
 ;	On entry :-
@@ -402,7 +402,7 @@ write_thai_irc	proc	near
 		je	write_um_irc		;Yes,Go write UM
 
 		cmp	byte ptr es:[di+2],0d3h	;Has it a UM after?
-		je	write_um_irc_3		;Yes,Go write UM 
+		je	write_um_irc_3		;Yes,Go write UM
 
 write_nor_irc:	;
 		;	Write as normal char and exit
@@ -443,7 +443,7 @@ write_um_irc_4:
 		je	write_um_irc_5
 		ret
 write_um_irc_5:
-	      	jmp	write_nor_irc	
+	      	jmp	write_nor_irc
 
 ;	Write Sub UM char:- write current at [DI] and [DI+2]
 ;	Assume [DI] is not UM char
@@ -461,12 +461,12 @@ write_sub_um_irc_1:
 		mov	dx,es:[di]
 		mov	es,vc1_seg		;Get current vc 1 char
 		mov	ax,es:[di]
-		call	check_um       		
+		call	check_um
 		jnc	write_sub_um_irc_2  	;Can combine UM
 ;*
 ;* Supoat correct bug for TSM 1.3 1 July 1991
 ;*		jmp	write_video_irc		;Can't combine UM
-;* 
+;*
 		call	write_video_irc		;Write it normal
 		push	di
 		add	di,2			;Write next column with UA
@@ -499,7 +499,7 @@ write_sub_um_irc_2:
 write_sub_um_irc	endp
 
 
-write_thai_irc	endp	
+write_thai_irc	endp
 
 
 ;==============================================================================
@@ -544,10 +544,10 @@ write_vowel_irc	proc	near
 write_vowel_irc_1:
 		mov	ah,ch
 		call	convert_attr_irc
-	
+
 		;
 		;	Check UM
-		;	
+		;
 		cmp	al,7Bh			;is TSM UM char ?
 		jb	write_vowel_irc_3
 		ja	write_vowel_irc_2
@@ -577,10 +577,10 @@ write_vowel_irc_4:
 		sub	al,0E8h			;MI 1
 		add	al,bl
 		jmp	write_vowel_irc_x
-		
+
 write_vowel_irc_5:
 write_vowel_irc_norm:
-		xor	bh,bh	
+		xor	bh,bh
 		mov	bl,al			;get top character
 		shl	bx,1			;word
 		mov	al,byte ptr enchance_disp_table_irc[bx+1]
@@ -595,7 +595,7 @@ write_vowel_irc	endp
 ;==============================================================================
 ;
 ;	WRITE MIDDLE
-;	Input 
+;	Input
 ;		AH = attribute middle
 ;		AL = character middle
 ;		DL = display attribute
@@ -611,7 +611,7 @@ write_middle_irc	proc	near
 		;	Normal write char
 		;
 		call	convert_attr_irc
-		xor	bh,bh	
+		xor	bh,bh
 		mov	bl,al			;get top character
 		shl	bx,1			;word
 		mov	al,byte ptr enchance_disp_table_irc[bx]
@@ -630,7 +630,7 @@ write_middle_irc	endp
 ;==============================================================================
 write_bottom_irc	proc	near
 		call	convert_attr_irc
-		xor	bh,bh	
+		xor	bh,bh
 		mov	bl,al			;get top character
 		shl	bx,1			;word
 		mov	al,byte ptr enchance_disp_table_irc[bx+1]
@@ -671,19 +671,19 @@ page
 thai_up_char_irc_1	label	byte
 		;
 		;	IRC char
-		;	—    ‘	  ’    ◊    ÷	 Á    Ì	   
+		;	—    ‘	  ’    ◊    ÷	 Á    Ì
 		db	0ddh,0d9h,0dah,0dbh,0dch,0dfh,0deh
 thai_up_char_irc_end	= $-thai_up_char_irc_1
 thai_up_char_irc_2	label	byte
 		;
 		;	TSM char
-		;	—    ‘	  ’    ◊    ÷	 Á    Ì	   
+		;	—    ‘	  ’    ◊    ÷	 Á    Ì
 		db	0d1h,0d4h,0d5h,0d6h,0d7h,0e7h,0edh
 
 thai_top_char_irc	label	byte
 		;
 		;	IRC char
-		;	Ë    È	  Í    Î    Ï	 
+		;	Ë    È	  Í    Î    Ï
 		db	0e0h,0e1h,0e2h,0e3h,0e4h
 thai_top_char_irc_end	= $-thai_top_char_irc
 
@@ -691,7 +691,7 @@ thai_com_char_irc_1	label	byte
 		;
 		;	TSM char
 		;
-		db	000h,000h,000h,000h		; Ì base of 1 2 3 4 
+		db	000h,000h,000h,000h		; Ì base of 1 2 3 4
 		db	0d1h,0d1h,0d1h,0d1h		; — base of Ä Å Ç É
 		db	0d4h,0d4h,0d4h,0d4h,0d4h	; ‘ base of ê ë í ì î
 		db	0d5h,0d5h,0d5h,0d5h		; ’ base of Ñ Ö Ü á
@@ -731,7 +731,7 @@ read_screen_irc	proc	near
 		push	dx
 		push	cx
 
-		cld 
+		cld
 		mov	es,video_seg
 		call	get_position_offset	;CONVERT DX TO OFFSET IN DI
 		xor	dx,dx			;Clear vc 2 char
@@ -750,7 +750,7 @@ read_screen_irc	proc	near
 		mov	dl,cs:thai_com_char_irc_1[bx]
 		mov	dh,cs:thai_com_char_irc_2[bx]
 		jmp	read_screen_irc_mid
-		
+
 read_screen_irc_1:
 		;	SCAN TOP LINE - Top char
 		;
@@ -791,7 +791,7 @@ read_screen_irc_2:
 		jne	read_screen_irc_3
 		cmp	byte ptr es:[di+MIDDLE_BLOCK_IRC]+2,0ceh;IRC UA
 		je	read_screen_irc_mid	;else skip upper dot
-		
+
 read_screen_irc_3:
 		mov	dl,al
 		jmp	read_screen_irc_mid
@@ -801,7 +801,7 @@ read_screen_irc_bot:
 		;
 		mov	ax,es:[di+BOTTOM_BLOCK_IRC]	;bottom char
 		cmp	al,0d7h			;start of bottom
-		jb	read_screen_irc_botup 	;not bottom 
+		jb	read_screen_irc_botup 	;not bottom
 		cmp	al,0d8h			;end of bottom
 		ja	read_screen_irc_botup 	;not bottom
 		sub	al,0d7h			;IRC bottom char
@@ -833,17 +833,17 @@ read_screen_irc_mid_1:
 		mov	bl,al
 		mov	al,cs:print_screen_table_irc[bx]
 		cmp	al,PSC_CASE_1		;Case “	(0D2h)
-		jne	read_screen_irc_mid_2		
-		jmp	read_screen_irc_mid_case_1		
+		jne	read_screen_irc_mid_2
+		jmp	read_screen_irc_mid_case_1
 
 read_screen_irc_mid_2:
 		cmp	al,PSC_CASE_2		;Case ﬁ	(0DEh)
-		jne	read_screen_irc_mid_3		
-		jmp	read_screen_irc_mid_case_2		
+		jne	read_screen_irc_mid_3
+		jmp	read_screen_irc_mid_case_2
 
 read_screen_irc_mid_3:
 		jmp	read_screen_irc_x
-		
+
 read_screen_irc_mid_case_1:
 		;
 		;	CASE “ ” (no Â )
@@ -853,7 +853,7 @@ read_screen_irc_mid_case_1_2:
 		jne	read_screen_irc_mid_case_1_3
 		mov	al,0d3h
 		jmp	read_screen_irc_x
-		
+
 read_screen_irc_mid_case_1_3:
 		cmp	byte ptr es:[di+TOP_BLOCK_IRC],0e6h
 		jb	read_screen_irc_mid_case_1_4
@@ -861,14 +861,14 @@ read_screen_irc_mid_case_1_3:
 		ja	read_screen_irc_mid_case_1_4
 		mov	al,0d3h
 		jmp	read_screen_irc_x
-		
+
 read_screen_irc_mid_case_1_4:
 		mov	al,0d2h
 		jmp	read_screen_irc_x
 
 read_screen_irc_mid_case_2:
 		;
-		;	CASE ﬁ ‚ „ ‰	
+		;	CASE ﬁ ‚ „ ‰
 		;
 		mov	al,es:[di+TOP_BLOCK_IRC]
 		cmp	al,012h
@@ -910,5 +910,3 @@ read_screen_irc	endp
 code		ends
 ;
 end
-
-

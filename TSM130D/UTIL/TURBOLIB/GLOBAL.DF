@@ -104,4 +104,3 @@ var
   _DosReg        :_RegPack;
   _InpBuf        :_String;
   _InpLen        :byte absolute _InpBuf;
-

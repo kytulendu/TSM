@@ -30,4 +30,3 @@ goto exit
 ECHO	This video adapter is VGA.
 goto exit
 :exit
-

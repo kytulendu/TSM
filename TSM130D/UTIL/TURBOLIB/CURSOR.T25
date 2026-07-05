@@ -44,4 +44,3 @@ const
        _CursorTable[_ON] := _CursorTable[Code]; { in Cursor ON position }
 
   end; {__Cursor}
-

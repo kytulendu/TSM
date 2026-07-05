@@ -50,7 +50,7 @@ print_screen_table_irc	label	byte
 		db	20h		;0F SI
 		db	20h		;10 DLE
 		db	20h		;11 DC1
-		db	0dbh		;12 DC2 
+		db	0dbh		;12 DC2
 		db	0dch		;13 DC3
 		db	0ddh		;14 DC4
 		db	PSC_CASE_2	;15 NAK
@@ -1071,7 +1071,4 @@ ifnt_ff label	byte
 
 code		ends
 ;
-end	
-
-
-
+end

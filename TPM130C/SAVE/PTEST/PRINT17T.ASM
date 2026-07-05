@@ -16,7 +16,7 @@ TITLE   TSM THAI PRINTER DRIVER : INT 17h MODULE
 ;	written:	11/16/87
 ;
 ;	by     :	Chuchart Chaiboonruang
-;			
+;
 ;	For    :	Sahaviriya Infortech Company
 ;
 ;	Update :
@@ -97,7 +97,7 @@ TITLE   TSM THAI PRINTER DRIVER : INT 17h MODULE
 ;			===================================
 ;				   TSM's DRIVERS
 ;			===================================
-;		
+;
 ;			201h	LQ800T		;EPSON 24-PIN'S
 ;			202h	LQ1000T
 ;			203h	LQ1500T
@@ -108,7 +108,7 @@ TITLE   TSM THAI PRINTER DRIVER : INT 17h MODULE
 ;			208h	LQ500T
 ;
 ;			284h	LQ2500TB	;BAY's old SIC ASCII
-;		
+;
 ;			301H	LX80T		;EPSON 9-PIN'S
 ;			302H	LX800T
 ;			303H	FX80T
@@ -122,16 +122,16 @@ TITLE   TSM THAI PRINTER DRIVER : INT 17h MODULE
 ;			30BH	RX80T
 ;			30CH	RX80FTPT
 ;			30DH	RX100T
-;		
+;
 ;			389H	EX800TX
 ;			38AH	EX1000TX
 ;
 ;			;	NON EPSON PRINTERS
-;		
+;
 ;			401H	CI3500T (C. ITOH Model 20)
-;		
-;			;	LASER PRINTERS 
-;		
+;
+;			;	LASER PRINTERS
+;
 ;			501H	GQ3500T
 ;
 ;	 COMMAND TAIL SWITCHES
@@ -277,7 +277,7 @@ return_code		db	?
 reset_wait_count	dw	RESET_WAIT_VALUE
 status_retry_count	dw	STATUS_RETRY_VALUE
 wait_status_count	dw	WAIT_STATUS_VALUE
-active_handler		dw	offset normal_handler	;jmp addr to active 
+active_handler		dw	offset normal_handler	;jmp addr to active
 
 test_data	label	byte
 include	print17.db
@@ -329,7 +329,7 @@ test_loop:
 	pop	ax
 	ret
 test_print	endp
-		
+
 
 ;===========================================================================
 ;
@@ -652,7 +652,7 @@ p_set_def_line_spc	endp
 ;
 ;			     4	Reset horizontal tab settings
 ;				Entry:	None
-;				
+;
 ;			     5	Init from PCB
 ;				Entry:	DS:SI = Ptr to source PCB
 ;
@@ -853,7 +853,7 @@ check_printer_status	endp
 ;		* S T A N D A R D   F U N C T I O N S *
 ;		---------------------------------------
 ;
-; Case:	(AH)='I' ID 
+; Case:	(AH)='I' ID
 ;		Entry:	AH = 'I'
 ;			DX = Printer number (0, 1, 2)
 ;		Return:	AX = Driver's assigned ID number
@@ -883,7 +883,7 @@ check_printer_status	endp
 ;				    blanks are expanded to 2 + n blanks,
 ;				    where n is the total number of upper or
 ;				    lower vowels seen since the beginning of
-;				    the line or the last blank expansion 
+;				    the line or the last blank expansion
 ;				    whichever is the latest.
 ;				    This is done to align columnal thai texts.
 ;			DX = Printer number (0, 1, 2)
@@ -983,7 +983,7 @@ nh_2:
 	lea	di, dpcb
 	mov	ax, PRINTER_ID
 	iret
-	
+
 nh_3:
 	;	Return this driver's id number in AH.
 	;
@@ -1055,7 +1055,7 @@ nh_ret:
 	;--------------------------------------------------------------
 	;	bypass_handler
 	;
-	; In "BYPASS" mode all print calls to int 17h are sent through to 
+	; In "BYPASS" mode all print calls to int 17h are sent through to
 	;	original handler.
 	;--------------------------------------------------------------
 
@@ -1248,7 +1248,7 @@ init_and_TSR	proc	near
 	lea	sp,[temp_stack-2]	;use this area as stack
 	mov	ax,cs
 	mov	ss,ax
-	sti				
+	sti
 
 	;
 	;	Load printer driver at current directory
@@ -1256,7 +1256,7 @@ init_and_TSR	proc	near
 	mov	ax, word ptr cs:[PSP_ENV_SEG_OFFSET]
 	mov	child_env_seg,ax
 
-	mov	ax,cs			
+	mov	ax,cs
 	mov	[cmd_line_ptr]+2,ax
 	mov	[defa_fcb1_ptr]+2,ax
 	mov	[defa_fcb2_ptr]+2,ax
@@ -1274,7 +1274,7 @@ init_and_TSR	proc	near
 	lea	sp,[temp_stack-2] 	;use this area as stack
 	mov	bx,cs
 	mov	ss,bx
-	sti				
+	sti
 	mov	ds,bx
 	; if errror carry set
 	nop
@@ -1314,7 +1314,7 @@ pcb_right_marg		db	_DEF_RIGHT_MARGIN	;Right margin
 total_line_spacing	db	_DEF_LINE_SPACING	;Line spacing
 opt_intra_line_spacing	db	_OPT_INTRA_LINE_SPACING	;Intra-line spacing
 pcb_font		db	_DEF_CHR_FONT		;Font
-pcb_chr_tbl		db	_DEF_CHR_TBL		;Character table 
+pcb_chr_tbl		db	_DEF_CHR_TBL		;Character table
 pcb_intl_chr_set	db	_DEF_INTL_CHR_SET	;International character set
 effective_master_style	label	byte
 effective_print_style	dw	0			;Print style : Normal
@@ -1359,7 +1359,7 @@ dpcb		label	byte
 def_total_line_spacing	db	_DEF_LINE_SPACING	;Line spacing
 def_intra_line_spacing	db	_OPT_INTRA_LINE_SPACING	;Intra-line spacing
 			db	_DEF_CHR_FONT		;Font
-			db	_DEF_CHR_TBL		;Character table 
+			db	_DEF_CHR_TBL		;Character table
 			db	_DEF_INTL_CHR_SET	;International character set
 			dw	0			;Print style : Normal
 			db	_DEF_COLOR		;Color
@@ -1659,7 +1659,7 @@ cs_done:
 	clc
 	jmp	cs_ret
 
-cs_error:	
+cs_error:
 	pop	ax
 	pop	cx
 cs_error2:
@@ -1894,14 +1894,14 @@ dc_try_thai_spc:
 	call	process_thai_switch
 	jc	dc_cmmd_tail_err
 	jmp	dc_decode_next_para
-	
+
 dc_try_prn:
 	cmp	al, PRINTER_SWITCH	; Printer number switch?
 	jne	dc_try_status
 	call	process_printer_switch
 	jc	dc_cmmd_tail_err
 	jmp	dc_decode_next_para
-	
+
 dc_try_status:
 	cmp	al, STATUS_SWITCH	; Status switch?
 	jne	dc_try_adj
@@ -1922,7 +1922,7 @@ dc_decode_next_para:
 dc_ok_ret:
 	clc
 	jmp	dc_ret
-		
+
 dc_cmmd_tail_err:
 	lea	dx, installed_mssg
 	call	display_mssg
@@ -2201,7 +2201,7 @@ check_prn_port	endp
 ;
 ;	Deact_active_drv
 ;
-;	Purpose: A different TSM's printer driver of the same assigned printer 
+;	Purpose: A different TSM's printer driver of the same assigned printer
 ;		number is active. Must deactivate first.
 ;	Input:	[printer_number] <-- assigned printer number
 ;		[drv_PCB_ptr] <-- ptr to installed driver's PCB
@@ -2360,8 +2360,8 @@ new_entry2:
 
 	cmp	[installed_drv], MIN_TSM_PRN_ID
 	jl	new_entry3
-	
-	;	A different TSM's printer driver of the same assigned printer 
+
+	;	A different TSM's printer driver of the same assigned printer
 	;	number is active. Must deactivate first.
 
 	call	deact_active_drv
@@ -2395,4 +2395,3 @@ new_entry3:
 
 code    ends
         end
-

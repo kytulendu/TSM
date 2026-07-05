@@ -106,4 +106,3 @@ SIC_TO_GTIS	label	byte
 	    	db	0E8h,0E9h,0EAh,0EBh,0ECh,0EDh,UNDF,0EFh		;E8-EF
 	    	db	0F0h,0F1h,0F2h,0F3h,0F4h,0F5h,0F6h,0F7h		;F0-F7
 	    	db	0F8h,0F9h,UNDF,0FAh,08Ch,08Dh,08Eh,08Fh	        ;F8-FF
-

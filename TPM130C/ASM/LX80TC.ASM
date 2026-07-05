@@ -688,7 +688,7 @@ SO_prep	proc	near
 ;		mov	al, SO
 		call	store_3_lines_ctrl_code
 		mov	[enlarged_mode_for_1_line], TRUE
-		
+
 SO_return:
 		ret
 SO_prep	endp
@@ -746,7 +746,7 @@ DC4_prep	proc	near
 ;		mov	al, DC4
 		call	store_3_lines_ctrl_code
 		mov	[enlarged_mode_for_1_line], FALSE
-DC4_return:	
+DC4_return:
 		ret
 DC4_prep	endp
 
@@ -1074,7 +1074,7 @@ set_7_72_line_spacing_prep	proc	near
 		mov	al, 21			;7/72 = 21/216 inch
 		call	compute_and_store_line_spacing
 		mov	bx, offset set_7_72_line_spacing_seq
-		call	store_ctrl_code_seq_for_line_0		
+		call	store_ctrl_code_seq_for_line_0
 		ret
 set_7_72_line_spacing_prep	endp
 
@@ -1536,7 +1536,7 @@ if_1:
 	call	compute_and_store_line_spacing
 	lea	si, set_n_216_line_spacing_seq
 	call	add_to_xmit_buff
-	
+
 	lea	si, [di].p_paper_len
 	call	set_page_length_prep
 	lea	si, set_page_length_inches_seq
@@ -1760,7 +1760,7 @@ set_perf_skip_prep	proc	near
 		mov	[bottom_margin_space], ax
 		sub	[remaining_page_space], ax
 		sub	[total_page_space], ax
-		
+
 sps_return:	ret
 set_perf_skip_prep	endp
 
@@ -1850,7 +1850,7 @@ select_print_mode_prep	proc	near
 		mov	[master_style], al
 		and	[master_style], not UNDERLINE_BIT
 		mov	bx, offset select_master_style_seq
-		call	store_ctrl_code_seq_for_line_0		
+		call	store_ctrl_code_seq_for_line_0
 		call	store_ctrl_code_seq_for_line_2
 		mov	[master_style], al
 		call	store_ctrl_code_seq_for_line_1
@@ -1944,7 +1944,7 @@ spl_record_page_space2:
 
 		mov	bx, offset set_page_length_inches_seq
 		call	store_ctrl_code_seq_for_line_0
-		
+
 spl_return:
 		ret
 set_page_length_prep	endp
@@ -2116,7 +2116,7 @@ select_left_margin_prep	endp
 
 		;=========== select_print_direction_prep ====== ESC 'U' n
 		;
-		; Purpose: Setup so printing direction is uni or 
+		; Purpose: Setup so printing direction is uni or
 		;	bi-directional.
 		; INPUT: DS:SI <-- PTR TO BYTE CONTAINING DIRECTION DATA.
 		; OUTPUT: SI <-- INCREMENTED.
@@ -2471,7 +2471,7 @@ dl_try_UNDER:	cmp	[last_print_char_group], UNDER
 		ret
 
 dl_SPC_or_GND:	dec	[curr_print_col]	;discard last stored byte
-						
+
 		mov	al, line_0_flag_array[di + 1]	;fix flag buffers.
 		mov	line_0_flag_array[di], al
 		mov	al, line_1_flag_array[di + 1]
@@ -2493,7 +2493,7 @@ dl_SPC_or_GND:	dec	[curr_print_col]	;discard last stored byte
 		cmp	line_2_buff[di], ' '
 		jne	dl_return
 dl_was_GND:	mov	[last_print_char_group], GND
-		
+
 dl_return:	ret
 delete_last_char_prep	endp
 
@@ -2603,7 +2603,7 @@ mf_restore_end_mode:
 		jnz	mf_restore_UL
 		test	[effective_print_style], DOUBLE_UNDERSCORE_BIT
 		jz	mf_restore_font
-		
+
 mf_restore_UL:
 		lea	bx, turn_off_underline_seq
 		call	store_ctrl_code_seq_for_line_1
@@ -2617,7 +2617,7 @@ mf_restore_font:
 		lea	bx, select_old_font_seq
 		call	store_ctrl_code_seq_for_line_0
 		call	store_ctrl_code_seq_for_line_1
-mf_ret:		
+mf_ret:
 		pop	bx
 		pop	ax
 		ret
@@ -2630,7 +2630,7 @@ make_final_print_mode_prep	endp
 		;	indicate by the control code. (Do nothing
 		;	if code is not one of the expected)
 		; INPUT:	AL <-- CONTROL CODE DATA
-		
+
 
 process_ctrl_code_routine	proc	near
 		mov	cx, CTRL_CODE_TABLE_COUNT
@@ -2797,7 +2797,4 @@ cc_return2:	mov	di, [curr_print_col]
 		ret
 control_code_process	endp
 code		ends
-		end	
-
-
-
+		end

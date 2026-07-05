@@ -15,9 +15,9 @@ MDA_CONFIG	=	03BFh		;Configuration switch port
 MDA_SEG 	=	0b000h    	;Monochrome Display Adapter Segment
 
 TGA_DEVICE	=	1		;Thai card type TGA II,II,4
-MCGA_DEVICE	=	2	
+MCGA_DEVICE	=	2
 VGA_DEVICE	=	3
-EGA_DEVICE	=	4	
+EGA_DEVICE	=	4
 EGAP_DEVICE	=	5
 TGAP_DEVICE	=	6		;Thai card type TGA PLUS
 
@@ -51,7 +51,7 @@ start:
 		mov	al,00h
 		int	VIDEO_INT
 		xor	cx,cx
-		cmp	al,1ah		
+		cmp	al,1ah
 		je	check_video_type_1
 		jmp	check_video_type_3
 
@@ -87,13 +87,13 @@ check_video_type_4:
 ;		mov	cl,COLOR_MONITOR
 		mov	al,EGA_DEVICE
 		jmp	check_video_type_20
-				
+
 check_video_type_5:
 ;		mov	ch,EGA_DEVICE
 ;		mov	cl,MONO_MONITOR
 		mov	al,EGA_DEVICE
 		jmp	check_video_type_20
-		
+
 check_video_type_6:
 		;
 		;	Check TGA PLUS
@@ -104,7 +104,7 @@ check_video_type_6:
 ;		mov	cl,MONO_MONITOR
 		mov	al,TGAP_DEVICE
 		jmp	check_video_type_20
-		
+
 check_video_type_7:
 		;
 		;	ASSUME TGA DEVICE
@@ -182,9 +182,9 @@ check_p3f	proc	near
 		sti
 
 		pop	es
-		test	al,80h			;Is protect bit set?		
+		test	al,80h			;Is protect bit set?
 		jz	check_p3f_err
-		
+
 		pop	ax
 		call	out_p3f
 		clc
@@ -208,7 +208,7 @@ check_tgap	proc	near
 
 		mov	cx,8000h		;set counter
 check_tgap_1:
-		in	al,dx			;take another reading		
+		in	al,dx			;take another reading
 		and	al,80h			;again save bit 7
 		cmp	al,ah
 		jne	check_tgap_2
@@ -216,7 +216,7 @@ check_tgap_1:
 		jmp	check_tgap_3		;Not TGA PLUS
 
 check_tgap_2:	;
-		;	If bit 7 changes,then 
+		;	If bit 7 changes,then
 		;	It must be Normal Hercules Card
 		;
 		in	al,dx			;test for GB112
@@ -224,7 +224,7 @@ check_tgap_2:	;
 
 		cmp	al,ID_CODE		;test ID bit
 		jne	check_tgap_3		;Not TGA PLUS
-		
+
 		;
 		;	Set zero flag if TGA PLUS
 		;
@@ -232,7 +232,7 @@ check_tgap_2:	;
 		jc	check_tgap_3
 		xor	ax,ax
 		jmp	check_tgap_x
-		
+
 check_tgap_3:	;
 		;	Clear zero flag if not TGA PLUS
 		or	ax,-1
@@ -249,7 +249,7 @@ find_video_type	proc	near
 ;		mov	cl,MONO_MONITOR
 		mov	al,VGA_DEVICE
 		jmp	find_video_type_ok
-				
+
 find_video_type_1:
 		cmp	ah,8		;VGA + COLOR
 		jne	find_video_type_2
@@ -265,7 +265,7 @@ find_video_type_2:
 ;		mov	cl,MONO_MONITOR
 		mov	al,MCGA_DEVICE
 		jmp	find_video_type_ok
-				
+
 find_video_type_3:
 		cmp	ah,0ch		;MCGA + COLOR
 		jne	find_video_type_4
@@ -281,7 +281,7 @@ find_video_type_4:
 ;		mov	cl,MONO_MONITOR
 		mov	al,EGA_DEVICE
 		jmp	find_video_type_err
-				
+
 find_video_type_5:
 		cmp	ah,04h		;EGA + COLOR
 		jne	find_video_type_6
@@ -297,5 +297,3 @@ find_video_type	endp
 
 code		ends
 		end	start
-
-

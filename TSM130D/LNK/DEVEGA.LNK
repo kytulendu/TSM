@@ -15,4 +15,3 @@ DEVOBJ\tsm-i.obj     +DEVOBJ\devmain.obj  +
 DEVOBJ\v-ft25e.obj
 DEVEXE\tsmega.exe
 DEVEXE\tsmega.map/map;
-

@@ -55,4 +55,3 @@ begin {__GetKey}
   What     := Ii;
   __GetKey := Ii
 end;
-

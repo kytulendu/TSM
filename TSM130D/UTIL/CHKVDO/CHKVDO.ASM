@@ -30,7 +30,7 @@ TITLE	Check Video Adapter type program
 ; 		5	=	EGA Plus (no longer supported)
 ;		6	=	Thai card TGA Plus
 ; 		7	=	VGA LCD (Acer 1100 LX)
-;	
+;
 		PUBLIC	_CheckVideo
 _CheckVideo	PROC
 		push	bp
@@ -65,7 +65,7 @@ _CheckVideo	ENDP
 ; Return value:
 ;		0	=	Monochrome monitor
 ;		1	=	Color monitor
-;	
+;
 		PUBLIC	_CheckMonitor
 _CheckMonitor	PROC
 		push	bp
@@ -100,7 +100,7 @@ _CheckMonitor	ENDP
 ; C prototype:	int CheckTSM( void );
 ; Return value:
 ;		0	=	if TSM not present
-;		non-zero=	TSM version number 
+;		non-zero=	TSM version number
 ;
 		PUBLIC	_CheckTSM
 _CheckTSM	PROC
@@ -146,7 +146,7 @@ _CheckTSM	ENDP
 ;	video mode
 ;		0	=	select ENGLISH mode
 ;		1	=	select THAI 25 Line mode (Refresh)
-;	
+;
 		PUBLIC	_SetModeTSM
 _SetModeTSM	PROC
 		push	bp
@@ -180,7 +180,7 @@ _SetModeTSM	ENDP
 ;	video mode
 ;		0	=	select ENGLISH font
 ;		1	=	select THAI font (8 line)
-;	
+;
 		PUBLIC	_SetFontTSM
 _SetFontTSM	PROC
 		push	bp
@@ -213,9 +213,9 @@ _SetFontTSM	ENDP
 ; Video constants
 ;
 TGA_DEVICE	=	1		;Thai card type TGA II,II,4
-MCGA_DEVICE	=	2	
+MCGA_DEVICE	=	2
 VGA_DEVICE	=	3
-EGA_DEVICE	=	4	
+EGA_DEVICE	=	4
 ;EGAP_DEVICE	=	5		;no longer support
 TGAP_DEVICE	=	6		;Thai card type TGA PLUS
 LCD_DEVICE	=	7		;VGA LCD
@@ -299,9 +299,9 @@ check_p3f	proc	near
 		sti
 
 		pop	es
-		test	al,80h			;Is protect bit set?		
+		test	al,80h			;Is protect bit set?
 		jz	check_p3f_err
-		
+
 		pop	ax
 		call	out_p3f
 		clc
@@ -325,7 +325,7 @@ check_tgap	proc	near
 
 		mov	cx,8000h		;set counter
 check_tgap_1:
-		in	al,dx			;take another reading		
+		in	al,dx			;take another reading
 		and	al,80h			;again save bit 7
 		cmp	al,ah
 		jne	check_tgap_2
@@ -333,7 +333,7 @@ check_tgap_1:
 		jmp	check_tgap_3		;Not TGA PLUS
 
 check_tgap_2:	;
-		;	If bit 7 changes,then 
+		;	If bit 7 changes,then
 		;	It must be Normal Hercules Card
 		;
 		in	al,dx			;test for GB112
@@ -341,7 +341,7 @@ check_tgap_2:	;
 
 		cmp	al,ID_CODE		;test ID bit
 		jne	check_tgap_3		;Not TGA PLUS
-		
+
 		;
 		;	If found Hercules Plus, continue chekc for TGA PLUS
 		;	Set zero flag if TGA PLUS
@@ -350,7 +350,7 @@ check_tgap_2:	;
 		jc	check_tgap_3
 		xor	ax,ax
 		jmp	check_tgap_x
-		
+
 check_tgap_3:	;
 		;	Clear zero flag if not TGA PLUS
 		or	ax,-1
@@ -359,7 +359,7 @@ check_tgap_x:	;
 		pop	dx
 		ret
 check_tgap	endp
-		
+
 ;==============================================================================
 ;
 ;	Check VGA LCD :- Check VGA LCD adapter in system
@@ -383,7 +383,7 @@ check_lcd	proc	near
 		mov	al,01Fh			;Eagle VGA Identification reg
 		out	dx,al
 		jmp	short $+2		;DELAY
-		
+
 		inc	dx			;data port
 		in	al,dx			;read port
 		mov	cl,al			;save
@@ -392,7 +392,7 @@ check_lcd	proc	near
 		mov	al,0Ch			;Screen start high byte
 		out	dx,al
 		jmp	short $+2		;DELAY
-		
+
 		inc	dx			;data port
 		in	al,dx			;read port
 		xor	al,cl
@@ -420,7 +420,7 @@ check_lcd	proc	near
 		;	actual Acer LX (VGA LCD). so we continue to
 		;	check BIOS return value by call INT 10h with
 		;	AX = 1200h and BX = 0080h (we have seen from LCD.COM)
-		;	and BIOS will AX = 8003h. we hope that we can get 
+		;	and BIOS will AX = 8003h. we hope that we can get
 		;	more technical manuals.
 		;
 		mov	ax,1200h
@@ -435,7 +435,7 @@ check_lcd_x:
 		pop	dx
 		pop	cx
 		pop	bx
-		pop	ax		
+		pop	ax
 		ret
 check_lcd	endp
 
@@ -452,7 +452,7 @@ find_video_type	proc	near
 		mov	ch,VGA_DEVICE
 		mov	cl,MONO_MONITOR
 		jmp	find_video_type_ok
-				
+
 find_video_type_1:
 		cmp	ah,8		;VGA + COLOR
 		jne	find_video_type_2
@@ -466,7 +466,7 @@ find_video_type_2:
 		mov	ch,MCGA_DEVICE
 		mov	cl,MONO_MONITOR
 		jmp	find_video_type_ok
-				
+
 find_video_type_3:
 		cmp	ah,0ch		;MCGA + COLOR
 		jne	find_video_type_4
@@ -480,7 +480,7 @@ find_video_type_4:
 		mov	ch,EGA_DEVICE
 		mov	cl,MONO_MONITOR
 		jmp	find_video_type_err
-				
+
 find_video_type_5:
 		cmp	ah,04h		;EGA + COLOR
 		jne	find_video_type_6
@@ -515,7 +515,7 @@ check_video_type	proc	near
 		mov	al,00h
 		int	10h
 		xor	cx,cx
-		cmp	al,1ah		
+		cmp	al,1ah
 		je	check_video_type_1
 		jmp	check_video_type_3
 
@@ -561,13 +561,13 @@ check_video_type_4:
 		mov	cl,COLOR_MONITOR
 		mov	al,VIDEO_SUPPORT
 		jmp	check_video_type_20
-				
+
 check_video_type_5:
 		mov	ch,EGA_DEVICE
 		mov	cl,MONO_MONITOR
 		mov	al,VIDEO_NOT_SUPPORT
 		jmp	check_video_type_20
-		
+
 check_video_type_6:
 		;
 		;	Check TGA PLUS
@@ -578,7 +578,7 @@ check_video_type_6:
 		mov	cl,MONO_MONITOR
 		mov	al,VIDEO_SUPPORT
 		jmp	check_video_type_20
-		
+
 check_video_type_7:
 		;
 		;	ASSUME TGA DEVICE
@@ -604,7 +604,3 @@ check_video_type	endp
 
 ;* end of program *
 		END
-
-
-
-

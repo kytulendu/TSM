@@ -46,7 +46,7 @@ int cut_control(unsigned char *ip,unsigned char *op,unsigned int len)
 {
 	int i, count ;
 	unsigned char c;
-	
+
 	for (count = i = 0 ; i < len ; ip++,i++)
 	{
 		c = *ip;
@@ -87,46 +87,46 @@ int cut_control(unsigned char *ip,unsigned char *op,unsigned int len)
 
 unsigned int correct_table[] =
 {
-	PAIR(UM,M1),		
-	PAIR(UM,M2),		
-	PAIR(UM,M3),		
-	PAIR(UM,M4),		
+	PAIR(UM,M1),
+	PAIR(UM,M2),
+	PAIR(UM,M3),
+	PAIR(UM,M4),
 
-	PAIR(M1,MU1),		
-	PAIR(M1,MU2),		
-	PAIR(M1,MH),		
-	PAIR(M1,ME1),		
-	PAIR(M1,ME2),		
-	PAIR(M1,ME3),		
-	PAIR(M1,ME4),		
+	PAIR(M1,MU1),
+	PAIR(M1,MU2),
+	PAIR(M1,MH),
+	PAIR(M1,ME1),
+	PAIR(M1,ME2),
+	PAIR(M1,ME3),
+	PAIR(M1,ME4),
 
-	PAIR(M2,MU1),		
-	PAIR(M2,MU2),		
-	PAIR(M2,MH),		
-	PAIR(M2,ME1),		
-	PAIR(M2,ME2),		
-	PAIR(M2,ME3),		
-	PAIR(M2,ME4),		
+	PAIR(M2,MU1),
+	PAIR(M2,MU2),
+	PAIR(M2,MH),
+	PAIR(M2,ME1),
+	PAIR(M2,ME2),
+	PAIR(M2,ME3),
+	PAIR(M2,ME4),
 
-	PAIR(M3,MU1),		
-	PAIR(M3,MU2),		
-	PAIR(M3,MH),		
-	PAIR(M3,ME1),		
-	PAIR(M3,ME2),		
-	PAIR(M3,ME3),		
-	PAIR(M3,ME4),		
+	PAIR(M3,MU1),
+	PAIR(M3,MU2),
+	PAIR(M3,MH),
+	PAIR(M3,ME1),
+	PAIR(M3,ME2),
+	PAIR(M3,ME3),
+	PAIR(M3,ME4),
 
-	PAIR(M4,MU1),		
-	PAIR(M4,MU2),		
-	PAIR(M4,MH),		
-	PAIR(M4,ME1),		
-	PAIR(M4,ME2),		
-	PAIR(M4,ME3),		
-	PAIR(M4,ME4),		
+	PAIR(M4,MU1),
+	PAIR(M4,MU2),
+	PAIR(M4,MH),
+	PAIR(M4,ME1),
+	PAIR(M4,ME2),
+	PAIR(M4,ME3),
+	PAIR(M4,ME4),
 
-	PAIR(MK,MU1),		
-	PAIR(MK,MU2),		
-	PAIR(MK,ME1),		
+	PAIR(MK,MU1),
+	PAIR(MK,MU2),
+	PAIR(MK,ME1),
 
 	PAIR(0,0)			/* end correct table */
 };
@@ -148,7 +148,7 @@ int correct(unsigned char *p,unsigned int len)
 						swapb(p);
 						count++;
 						break;
-				}				
+				}
 		}
 	}
 	return(count);
@@ -157,76 +157,76 @@ int correct(unsigned char *p,unsigned int len)
 unsigned int cutdup1_table[] =
 {
 	/* dup pattern */
-	PAIR(M1,M1),	
-	PAIR(M2,M2),		
-	PAIR(M3,M3),		
-	PAIR(M4,M4),		
-	PAIR(MK,MK),		
-	PAIR(MH,MH),		
-	PAIR(ME1,ME1),		
-	PAIR(ME2,ME2),		
-	PAIR(ME3,ME3),		
-	PAIR(ME4,ME4),		
-	PAIR(MU1,MU1),		
-	PAIR(MU2,MU2),		
-	PAIR(MD,MD),		
-	
+	PAIR(M1,M1),
+	PAIR(M2,M2),
+	PAIR(M3,M3),
+	PAIR(M4,M4),
+	PAIR(MK,MK),
+	PAIR(MH,MH),
+	PAIR(ME1,ME1),
+	PAIR(ME2,ME2),
+	PAIR(ME3,ME3),
+	PAIR(ME4,ME4),
+	PAIR(MU1,MU1),
+	PAIR(MU2,MU2),
+	PAIR(MD,MD),
+
 	/* illegle pattern */
-	PAIR(M1,M2),	
-	PAIR(M1,M3),	
-	PAIR(M1,M4),	
-	PAIR(M1,MK),	
-	//PAIR(M1,MH),	
-	//PAIR(M1,ME1),	
-	//PAIR(M1,ME2),	
-	//PAIR(M1,ME3),	
-	//PAIR(M1,ME4),	
+	PAIR(M1,M2),
+	PAIR(M1,M3),
+	PAIR(M1,M4),
+	PAIR(M1,MK),
+	//PAIR(M1,MH),
+	//PAIR(M1,ME1),
+	//PAIR(M1,ME2),
+	//PAIR(M1,ME3),
+	//PAIR(M1,ME4),
 
-	PAIR(M2,M1),	
-	PAIR(M2,M3),	
-	PAIR(M2,M4),	
-	PAIR(M2,MK),	
-	//PAIR(M2,MH),	
-	//PAIR(M2,ME1),	
-	//PAIR(M2,ME2),	
-	//PAIR(M2,ME3),	
-	//PAIR(M2,ME4),	
+	PAIR(M2,M1),
+	PAIR(M2,M3),
+	PAIR(M2,M4),
+	PAIR(M2,MK),
+	//PAIR(M2,MH),
+	//PAIR(M2,ME1),
+	//PAIR(M2,ME2),
+	//PAIR(M2,ME3),
+	//PAIR(M2,ME4),
 
-	PAIR(M3,M1),	
-	PAIR(M3,M2),	
-	PAIR(M3,M4),	
-	PAIR(M3,MK),	
-	//PAIR(M3,MH),	
-	//PAIR(M3,ME1),	
-	//PAIR(M3,ME2),	
-	//PAIR(M3,ME3),	
-	//PAIR(M3,ME4),	
+	PAIR(M3,M1),
+	PAIR(M3,M2),
+	PAIR(M3,M4),
+	PAIR(M3,MK),
+	//PAIR(M3,MH),
+	//PAIR(M3,ME1),
+	//PAIR(M3,ME2),
+	//PAIR(M3,ME3),
+	//PAIR(M3,ME4),
 
-	PAIR(M4,M1),	
-	PAIR(M4,M2),	
-	PAIR(M4,M3),	
-	PAIR(M4,MK),	
-	//PAIR(M4,MH),	
-	//PAIR(M4,ME1),	
-	//PAIR(M4,ME2),	
-	//PAIR(M4,ME3),	
-	//PAIR(M4,ME4),	
+	PAIR(M4,M1),
+	PAIR(M4,M2),
+	PAIR(M4,M3),
+	PAIR(M4,MK),
+	//PAIR(M4,MH),
+	//PAIR(M4,ME1),
+	//PAIR(M4,ME2),
+	//PAIR(M4,ME3),
+	//PAIR(M4,ME4),
 
-	PAIR(ME1,ME2),	
-	PAIR(ME1,ME3),	
-	PAIR(ME1,ME4),	
+	PAIR(ME1,ME2),
+	PAIR(ME1,ME3),
+	PAIR(ME1,ME4),
 
-	PAIR(ME2,ME1),	
-	PAIR(ME2,ME3),	
-	PAIR(ME2,ME4),	
+	PAIR(ME2,ME1),
+	PAIR(ME2,ME3),
+	PAIR(ME2,ME4),
 
-	PAIR(ME3,ME1),	
-	PAIR(ME3,ME2),	
-	PAIR(ME3,ME4),	
+	PAIR(ME3,ME1),
+	PAIR(ME3,ME2),
+	PAIR(ME3,ME4),
 
-	PAIR(ME4,ME1),	
-	PAIR(ME4,ME2),	
-	PAIR(ME4,ME3),	
+	PAIR(ME4,ME1),
+	PAIR(ME4,ME2),
+	PAIR(ME4,ME3),
 
 	PAIR(0,0)			/* end cutdup 1 table */
 };
@@ -252,7 +252,7 @@ int cutdup1(unsigned char *p,unsigned int len,unsigned char fill)
 						*last = fill;
 						count++;
 						break;
-				}				
+				}
 		}
 	}
 	return(count);
@@ -261,76 +261,76 @@ int cutdup1(unsigned char *p,unsigned int len,unsigned char fill)
 unsigned int cutdup2_table[] =
 {
 	/* dup pattern */
-	PAIR(M1,M1),	
-	PAIR(M2,M2),		
-	PAIR(M3,M3),		
-	PAIR(M4,M4),		
-	PAIR(MK,MK),		
-	PAIR(MH,MH),		
-	PAIR(ME1,ME1),		
-	PAIR(ME2,ME2),		
-	PAIR(ME3,ME3),		
-	PAIR(ME4,ME4),		
-	PAIR(MU1,MU1),		
-	PAIR(MU2,MU2),		
-	PAIR(MD,MD),		
-	
+	PAIR(M1,M1),
+	PAIR(M2,M2),
+	PAIR(M3,M3),
+	PAIR(M4,M4),
+	PAIR(MK,MK),
+	PAIR(MH,MH),
+	PAIR(ME1,ME1),
+	PAIR(ME2,ME2),
+	PAIR(ME3,ME3),
+	PAIR(ME4,ME4),
+	PAIR(MU1,MU1),
+	PAIR(MU2,MU2),
+	PAIR(MD,MD),
+
 	/* more illegle pattern */
-	PAIR(M1,M2),	
-	PAIR(M1,M3),	
-	PAIR(M1,M4),	
-	PAIR(M1,MK),	
-	PAIR(M1,MH),	
-	PAIR(M1,ME1),	
-	PAIR(M1,ME2),	
-	PAIR(M1,ME3),	
-	PAIR(M1,ME4),	
+	PAIR(M1,M2),
+	PAIR(M1,M3),
+	PAIR(M1,M4),
+	PAIR(M1,MK),
+	PAIR(M1,MH),
+	PAIR(M1,ME1),
+	PAIR(M1,ME2),
+	PAIR(M1,ME3),
+	PAIR(M1,ME4),
 
-	PAIR(M2,M1),	
-	PAIR(M2,M3),	
-	PAIR(M2,M4),	
-	PAIR(M2,MK),	
-	PAIR(M2,MH),	
-	PAIR(M2,ME1),	
-	PAIR(M2,ME2),	
-	PAIR(M2,ME3),	
-	PAIR(M2,ME4),	
+	PAIR(M2,M1),
+	PAIR(M2,M3),
+	PAIR(M2,M4),
+	PAIR(M2,MK),
+	PAIR(M2,MH),
+	PAIR(M2,ME1),
+	PAIR(M2,ME2),
+	PAIR(M2,ME3),
+	PAIR(M2,ME4),
 
-	PAIR(M3,M1),	
-	PAIR(M3,M2),	
-	PAIR(M3,M4),	
-	PAIR(M3,MK),	
-	PAIR(M3,MH),	
-	PAIR(M3,ME1),	
-	PAIR(M3,ME2),	
-	PAIR(M3,ME3),	
-	PAIR(M3,ME4),	
+	PAIR(M3,M1),
+	PAIR(M3,M2),
+	PAIR(M3,M4),
+	PAIR(M3,MK),
+	PAIR(M3,MH),
+	PAIR(M3,ME1),
+	PAIR(M3,ME2),
+	PAIR(M3,ME3),
+	PAIR(M3,ME4),
 
-	PAIR(M4,M1),	
-	PAIR(M4,M2),	
-	PAIR(M4,M3),	
-	PAIR(M4,MK),	
-	PAIR(M4,MH),	
-	PAIR(M4,ME1),	
-	PAIR(M4,ME2),	
-	PAIR(M4,ME3),	
-	PAIR(M4,ME4),	
+	PAIR(M4,M1),
+	PAIR(M4,M2),
+	PAIR(M4,M3),
+	PAIR(M4,MK),
+	PAIR(M4,MH),
+	PAIR(M4,ME1),
+	PAIR(M4,ME2),
+	PAIR(M4,ME3),
+	PAIR(M4,ME4),
 
-	PAIR(ME1,ME2),	
-	PAIR(ME1,ME3),	
-	PAIR(ME1,ME4),	
+	PAIR(ME1,ME2),
+	PAIR(ME1,ME3),
+	PAIR(ME1,ME4),
 
-	PAIR(ME2,ME1),	
-	PAIR(ME2,ME3),	
-	PAIR(ME2,ME4),	
+	PAIR(ME2,ME1),
+	PAIR(ME2,ME3),
+	PAIR(ME2,ME4),
 
-	PAIR(ME3,ME1),	
-	PAIR(ME3,ME2),	
-	PAIR(ME3,ME4),	
+	PAIR(ME3,ME1),
+	PAIR(ME3,ME2),
+	PAIR(ME3,ME4),
 
-	PAIR(ME4,ME1),	
-	PAIR(ME4,ME2),	
-	PAIR(ME4,ME3),	
+	PAIR(ME4,ME1),
+	PAIR(ME4,ME2),
+	PAIR(ME4,ME3),
 
 	PAIR(0,0)			/* end cutdup 2 table */
 };
@@ -356,7 +356,7 @@ int cutdup2(unsigned char *p,unsigned int len,unsigned char fill)
 						*last = fill;
 						count++;
 						break;
-				}				
+				}
 		}
 	}
 	return(count);
@@ -364,20 +364,20 @@ int cutdup2(unsigned char *p,unsigned int len,unsigned char fill)
 
 unsigned int expand_table[] =
 {
-	PAIR(MH,M1),		
-	PAIR(MH,M2),		
+	PAIR(MH,M1),
+	PAIR(MH,M2),
 	PAIR(MH,M3),
-	PAIR(MH,M4),		
+	PAIR(MH,M4),
 
-	PAIR(ME2,M1),		
-	PAIR(ME2,M2),		
-	PAIR(ME2,M3),		
-	PAIR(ME2,M4),		
+	PAIR(ME2,M1),
+	PAIR(ME2,M2),
+	PAIR(ME2,M3),
+	PAIR(ME2,M4),
 
-	PAIR(ME3,M1),		
-	PAIR(ME3,M2),		
-	PAIR(ME3,M3),		
-	PAIR(ME3,M4),		
+	PAIR(ME3,M1),
+	PAIR(ME3,M2),
+	PAIR(ME3,M3),
+	PAIR(ME3,M4),
 
 	PAIR(ME1,M1),
 	PAIR(ME1,M2),
@@ -413,6 +413,3 @@ int expand(unsigned char *ip,unsigned char *op,unsigned int len)
 	}
 	return(count);
 }
-
-
-

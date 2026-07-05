@@ -13,5 +13,3 @@
 
 PRODUCT = TSM
 !INCLUDE tpm.mak
-
-

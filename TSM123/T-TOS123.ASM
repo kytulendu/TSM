@@ -77,7 +77,7 @@ TOS_CHR_END	= ($ - offset TOS_CHR_table)/2 + TOS_CHR_START
 ;****************************************************************************
 ; This function is waked by Multiplexer interupt.
 ; Input
-;   AH    TSM Multiplexer 
+;   AH    TSM Multiplexer
 ;   AL    Function service
 ; Return
 ;   Function 0
@@ -85,7 +85,7 @@ TOS_CHR_END	= ($ - offset TOS_CHR_table)/2 + TOS_CHR_START
 ;****************************************************************************
 
 TSMEntry  proc  far
-    
+
     assume cs:Codesg, ds:Codesg
 
     cmp   ah, TSM_MUX_NUM_E8
@@ -94,9 +94,9 @@ TSMEntry  proc  far
     cmp   ah, TSM_MUX_NUM_E7
     jne   JmpOldMUX
 
-    call  TSM_E7_Entry    
+    call  TSM_E7_Entry
     iret
-    
+
 TSM_MUX_E8:
     call  TSM_E8_Entry
     iret
@@ -108,11 +108,11 @@ TSMEntry  endp
 
 ;****************************************************************************
 ; TOS E7 severvice
-; Input   
+; Input
 ;   AH     E7h
-;   BL     function number 
-; Return 
-;   none  
+;   BL     function number
+; Return
+;   none
 ;****************************************************************************
 
 TSM_E7_Entry  proc  near
@@ -137,7 +137,7 @@ TSM_E7_Entry  endp
 TSM_E8_Entry  proc  near
     cmp   al, 1
     jne   ExitTSM_E8_Entry
-    
+
     call  TOS_control_manager
 
 ExitTSM_E8_Entry:
@@ -147,7 +147,7 @@ TSM_E8_Entry  endp
 ;****************************************************************************
 ; TOS Control Manager
 ;
-; Input   
+; Input
 ;   AL     TSM2 function number (01h)
 ;   BH     TOS ID number = 5
 ;   BL     sub function
@@ -157,7 +157,7 @@ TSM_E8_Entry  endp
 ;   DL     application sub  code number
 ;   DX     0200h for Lotus 1-2-3 Release 2.2
 ;
-;   Return 
+;   Return
 ;   AH     Error code
 ;               00h = TOS is not available
 ;               FFh = TOS available
@@ -185,7 +185,7 @@ TOS_control_manager  proc  near
 ;
 toscm_exit:
     mov   cs:[bvdo_mode], 0
-    jmp   toscm_ok    
+    jmp   toscm_ok
 
 ;
 ; Return Lotus 1-2-3 TOS address
@@ -196,7 +196,7 @@ tos123_init:
 
     mov   ah, 0fh
     int   10h
-    mov   cs:[bvdo_mode], al           ; Get previous video mode                          
+    mov   cs:[bvdo_mode], al           ; Get previous video mode
 
 not_get_mode:
     mov   ax, offset TOS123_entry
@@ -232,7 +232,7 @@ tCheckTSMModule  proc  near
     ret
 tCheckTSMModule  endp
 
-                        
+
 ;==============================================================================
 ;
 ;	TOS (Thai OS Interface) is a set of Thai library functions for control
@@ -367,7 +367,7 @@ vdo_set_mode_tos	proc	near
           jne  vdo_set_mode_x
 
           push ax
-              
+
           mov  ah, 0
           mov  al, cs:[bvdo_mode]
           int  10h
@@ -437,7 +437,7 @@ kbd_get_mode_tos	proc	near
 		assume  ds:bios_data
 
               call  _kGetInputMode
-              xor   ah, ah 
+              xor   ah, ah
 		mov	 [bp].p_ax,ax
 		ret
 kbd_get_mode_tos	endp
@@ -546,7 +546,7 @@ kbd_lock_mode_tos	endp
 ;	input	: (DX) = printing port number
 ;
 ;	output	: none
-;			
+;
 ;==============================================================================
 prt_open_par_tos	proc	near
 		ret
@@ -562,7 +562,7 @@ prt_open_par_tos	endp
 ;	input	: (DX) = printing port number
 ;
 ;	output	: none
-;			
+;
 ;==============================================================================
 prt_close_par_tos	proc	near
 		ret
@@ -578,7 +578,7 @@ prt_close_par_tos	endp
 ;	input	: (DX) = printing port number
 ;
 ;	output	: (AX) = printer status
-;			
+;
 ;==============================================================================
 prt_reset_par_tos	proc	near
 		assume	ds:bios_data
@@ -601,7 +601,7 @@ prt_reset_par_tos	endp
 ;	input	: (DX) = printing port number
 ;
 ;	output	: (AX) = return status
-;			
+;
 ;==============================================================================
 prt_port_stat_tos	proc	near
 		assume	ds:bios_data
@@ -651,7 +651,7 @@ prt_open_graph_tos  proc  near
               int  17h
 
               ret
-prt_open_graph_tos  endp  
+prt_open_graph_tos  endp
 
 ;==============================================================================
 ;        RECALL THAI PRINTER DRIVER
@@ -677,4 +677,3 @@ dummy_function  endp
 
 Codesg	ends
 		end
-

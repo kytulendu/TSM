@@ -13,4 +13,3 @@ DEVOBJ\v-prtsc.obj   +DEVOBJ\v-data.obj   +
 DEVOBJ\tsm-i.obj     +DEVOBJ\devmain.obj
 DEVEXE\tsmirc.exe
 DEVEXE\tsmirc.map/map;
-

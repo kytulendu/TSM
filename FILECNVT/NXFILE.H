@@ -28,4 +28,3 @@ int	xfrbuff( char *name, int index, void *buffer, unsigned int count  );
 
 #endif	/* NXFILE_H */
 /* end-of-file */
-

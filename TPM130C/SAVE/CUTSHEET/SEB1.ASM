@@ -14,7 +14,7 @@ code		segment para public 'code'
 		org	100h
 start		proc	far
 		jmp	begin
-				
+
 ;==============================================================================
 ;
 ;	PRINT CHAR
@@ -136,4 +136,3 @@ begin		endp
 start		endp
 code		ends
 		end	start
-

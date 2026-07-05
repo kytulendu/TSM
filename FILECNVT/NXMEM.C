@@ -5,7 +5,7 @@
 ; SYSTEM		DOS
 ; USE			Borland C++ 2.0
 ; CREATE		Feb 1991 -- Supoat
-; UPDATE		
+; UPDATE
 ;
 */
 #include	<stdio.h>
@@ -26,7 +26,7 @@ void	*xmalloc( unsigned int size )
 	void	*mp;
 
 	if ( ( mp = malloc( size ) ) == NULL )
-	{ 
+	{
 		fprintf( stderr,"Error: can't allocate near heap memory %05XH\n", size );
 		xexit( 1 );
 	}
@@ -43,7 +43,7 @@ void	*xcalloc( unsigned int size )
 	void	*mp;
 
 	if ( ( mp = calloc( size,1 ) ) == NULL )
-	{ 
+	{
 		fprintf( stderr,"Error: can't allocate near heap memory %05XH\n", size );
 		xexit( 1 );
 	}
@@ -68,7 +68,7 @@ void far	*xfmalloc( unsigned long size )
 	void far *mp;
 
 	if ( ( mp = farmalloc( size ) ) == NULL )
-	{ 
+	{
 		fprintf( stderr,"Error: can't allocate far heap memory %05LXH\n", size );
 		xexit( 1 );
 	}
@@ -85,7 +85,7 @@ void far *xfcalloc( unsigned long size )
 	void far	*mp;
 
 	if ( ( mp = farcalloc( size,1 ) ) == NULL )
-	{ 
+	{
 		fprintf( stderr,"Error: can't allocate far heap memory %05LXH\n", size );
 		xexit( 1 );
 	}
@@ -133,9 +133,8 @@ void	show_memory( void )
 		printf( "Heap is corrupted.\n");
 	else
 		printf( "Heap is OK.\n");
-		
+
 	printf( "Total memory available       = %luk\n", mem_avail/1024);
 	printf( "Toatl memory left            = %luk\n", used/1024);
 
-}	
-
+}

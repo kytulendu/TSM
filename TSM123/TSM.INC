@@ -30,7 +30,7 @@ stack_frame_2     ends
 DOS_BUF_SZ	equ	  16	               ;DOS keyboard buffer size.
 
 ;============================================================================
-bios_data     segment at 40h 
+bios_data     segment at 40h
                org   10h
 equip_flag     dw    ?                 ;Installed hardware
 COLOR_CRT      =     00100000b         ;Color card connected
@@ -59,11 +59,11 @@ active_page    db    ?                 ;Current page being displayed
 addr_6845      dw    ?                 ;Base address for active display card
 crt_mode_set   db    ?                 ;Current setting of 3x8 register
 crt_palette    db    ?                 ;Current palette setting of color card
-                                      
+
                org   71h
 bios_break     db    ?                 ;Break Key state
 reset_flag     db    ?                 ;Reset flag value
-                                      
+
                org   80h
 buffer_start   dw    ?                 ;Keyboard Buffer Start Offset Pointer
 buffer_end     dw    ?                 ;Keyboard Buffer End Offset Pointer
@@ -106,8 +106,8 @@ USE_BLANK_BG         =     00100000b   ;Select blink background
 USE_FONT_8X16        =     00010000b   ;Select 8 x 16 font text mode
 DISABLE_LOAD_PAL     =     00001000b   ;Default Palette Loading
 MONO_ANALOG_ATTACHED =     00000100b   ;Monochrome attached
-SUMMING_ENABLE       =     00000010b   ;Video Summing Enable     
-ALL_MODE_ACTIVE      =     00000001b   ;ALL video mode active     
+SUMMING_ENABLE       =     00000010b   ;Video Summing Enable
+ALL_MODE_ACTIVE      =     00000001b   ;ALL video mode active
 
 ext_info_2     db    ?                 ;Extended information 2
 
@@ -135,7 +135,7 @@ PRTSC_ERROR    =     255               ;Print screen fail
 bios_data     ends
 
 ;============================================================================
-; Miscellaneous  
+; Miscellaneous
 NULL                    equ            0
 TRUE                    equ            1
 FALSE                   equ            0
@@ -153,19 +153,19 @@ ALLOCATE_MEM            equ            1
 SPACE                   equ            20h
 BS                      equ            08h
 CR                      equ            0dh
-LF                      equ            0ah  
+LF                      equ            0ah
 BEL                     equ            07h
 
 
 ;============================================================================
 ; BIOS interrupts
-PRTSC_INT               equ            05h            ; Print screen 
-TIMER_INT               equ            08h            ; Timer    
+PRTSC_INT               equ            05h            ; Print screen
+TIMER_INT               equ            08h            ; Timer
 TIMER_CALL              equ            1ch            ;
-KB_INT                  equ            09h            ; Keyboard 
-VIDEO_INT               equ            10h            ; Video    
-KB_IO                   equ            16h            ; Keyboard 
-PRINTER_INT             equ            17h            ; Printer  
+KB_INT                  equ            09h            ; Keyboard
+VIDEO_INT               equ            10h            ; Video
+KB_IO                   equ            16h            ; Keyboard
+PRINTER_INT             equ            17h            ; Printer
 
 ;============================================================================
 ; Keyboard BIOS interrupt services

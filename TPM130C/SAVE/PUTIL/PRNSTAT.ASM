@@ -222,7 +222,7 @@ cs_done:
 	clc
 	jmp	cs_ret
 
-cs_error:	
+cs_error:
 	pop	ax
 	pop	cx
 cs_error2:
@@ -358,7 +358,7 @@ dc_decode_next_para:
 dc_ok_ret:
 	clc
 	jmp	dc_ret
-		
+
 dc_cmmd_tail_err:
 	lea	dx, cmmd_tail_err_mssg
 	call	display_error_mssg
@@ -394,4 +394,3 @@ s_2:
 
 code	ends
 	end	begin
-

@@ -55,7 +55,7 @@ void cell_name(char *str, unsigned int col,unsigned int row)
 	unsigned char c1,c2;
 
 	if (col > 26)
-	{	
+	{
 			i = (col / 26);
 			col -= i*26;
 			c1 = 'A'+i;
@@ -227,4 +227,3 @@ char *argv[];
 	xfcloseall();
 
 }
-

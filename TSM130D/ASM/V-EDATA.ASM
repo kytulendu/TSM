@@ -61,7 +61,7 @@ print_screen_table_ega	label	byte
 		db	20h		;0F SI
 		db	20h		;10 DLE
 		db	20h		;11 DC1
-		db	20h		;12 DC2 
+		db	20h		;12 DC2
 		db	20h		;13 DC3
 		db	20h		;14 DC4
 		db	20h		;15 NAK
@@ -677,7 +677,7 @@ efnt_93 label	byte
 	db	020h,FONT1_PAGE
 	db	093h,FONT1_PAGE
 	db	093h,FONT1_PAGE
-     
+
 efnt_94 label	byte
 	db	020h,FONT1_PAGE
 	db	094h,FONT1_PAGE
@@ -1134,7 +1134,4 @@ efnt_ff label	byte
 
 	code		ends
 ;
-end	
-
-
-
+end

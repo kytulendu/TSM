@@ -11,7 +11,7 @@ Title	V-TRFTM.ASM --- Video Thai refresh timer interrupt
 ;	Start date	: Oct 16, 1987
 ;	Last update	: Feb 22, 1989
 ;
-;				
+;
 ;	Tools		: MASM Version 5.1
 ;			: LINK Version 3.65
 ;
@@ -231,7 +231,7 @@ init_refresh	proc	near
 
 		;
 		;	Use Monochrome
-		;		
+		;
 		mov	[select_cursor_attr],CURSOR_MONO
 		mov	[cursor_dash_attr],CURSOR_MONO
 		mov	[cursor_block_attr],CURSOR_MONO
@@ -239,12 +239,12 @@ init_refresh	proc	near
 
 init_refresh_1:
 		mov	dx,0000h
-		mov	[old_cursor_attr],07h		
+		mov	[old_cursor_attr],07h
 		mov	[old_cursor_position],dx
 		call	get_position_offset
 		mov	[old_cursor_offset],di
 		mov	[cursor_last_set],di
-		
+
 		mov	[cursor_flag],CURSOR_VISIBLE+CURSOR_INPAGE
 		mov	[delay_update_count],0
 		mov	[message_status],0
@@ -338,7 +338,7 @@ mark_cursor_clear	proc	 near
 		and	cs:[cursor_flag],CURSOR_CLEAR
 		xor	bx,bx
 		mov	bl,cs:[old_cursor_row]
-		and	byte ptr cs:row_update_table[bx],NOT HAS_CURSOR		
+		and	byte ptr cs:row_update_table[bx],NOT HAS_CURSOR
 		or	cs:[refresh_flag],UPDATE_CURSOR
 		pop	bx
 		ret
@@ -347,7 +347,7 @@ mark_cursor_clear	endp
 
 ;==============================================================================
 ;
-;	SHOW CURSOR 
+;	SHOW CURSOR
 ;
 ;	Recall cursor after cursor has been hide
 ;
@@ -358,7 +358,7 @@ show_cursor_rf	endp
 
 ;==============================================================================
 ;
-;	HIDE CURSOR 
+;	HIDE CURSOR
 ;
 ;	Temperary hide cursor on screen for rapid update screen
 ;
@@ -382,7 +382,7 @@ hide_cursor_rf	endp
 
 ;==============================================================================
 ;
-;	HIDE STATUS 
+;	HIDE STATUS
 ;
 ;	Temperary hide status on screen for rapid update screen
 ;
@@ -409,7 +409,7 @@ hide_status_rf_1:
 		cmp	byte ptr row_update_table[bx],0
 		jz	hide_status_rf_2
 		call	refresh_row
-		
+
 hide_status_rf_2:
 		inc	bx
 		cmp	bx,MAX_ROW
@@ -436,7 +436,7 @@ page
 ;
 ;	CLEAN SCREEN
 ;
-;	This procedure will make screen temperary no cursor & status 
+;	This procedure will make screen temperary no cursor & status
 ;
 ;==============================================================================
 clean_screen_rf	proc	near
@@ -448,7 +448,7 @@ clean_screen_rf	proc	near
 ;		jz	clean_screen_rf_1
 ;		call	valid_screen_rf
 ;		jmp	clean_screen_rf_2
-;		
+;
 clean_screen_rf_1:
 		call	hide_cursor_rf
 		call	hide_status_rf
@@ -481,7 +481,7 @@ pad_blank	proc	near
 
 		cmp	si,bp			;Is it end of row ?
 		jne	pad_blank_1
-		
+
 		;
 		;	End of row condition
 		;
@@ -501,24 +501,24 @@ pad_blank_2:	xchg	cx,di			;Recall current write address
 		ret				;No more to write
 
 pad_blank_3:	;
-		;	Start write blank char 
-		;		
+		;	Start write blank char
+		;
 		test	[cursor_flag],CURSOR_UPDATE
 		jnz	pad_blank_5
-		
+
 		push	ax
 		shr	cx,1			;/2 correct count
 
 pad_blank_4:	;
 		;	Write blank char loop
-		;		
+		;
 		mov	ah,dh
 		call	write_blank
 		add	di,2			;next column
 		loop	pad_blank_4
 
 		pop	ax
-		ret	
+		ret
 
 pad_blank_5:	;
 		;	Check for end of cursor
@@ -540,7 +540,7 @@ pad_blank_6:	;
 		add	di,cx
 pad_blank_7:	ret
 
-pad_blank	endp	
+pad_blank	endp
 
 
 ;==============================================================================
@@ -563,7 +563,7 @@ pad_blank	endp
 ;
 ;==============================================================================
 combine_rf	proc	near
-		
+
 		assume	ds:code
 		xor	bx,bx
 		mov	bl,[char_up]
@@ -597,12 +597,12 @@ combine_rf	endp
 ;
 ;==============================================================================
 combine_um	proc	near
-		
+
 		assume	ds:code
 		xor	bx,bx
 		mov	bl,(0d3h - 0d1h)	;UM - 'Ñ'
 		test	cl,HAS_TOP
-		jz	combine_um_1		
+		jz	combine_um_1
 
 		mov	al,[char_top]
 		sub	al,0e8h		     	;'è'
@@ -640,7 +640,7 @@ write_charf	proc	near
 
 		test	cl,HAS_UP+HAS_TOP+HAS_BOTTOM+HAS_UM
 		jz	write_charf_x
-		
+
 		;
 		;	Write char combine
 		;
@@ -663,7 +663,7 @@ write_charf_1:	;
 		mov	dh,ch
 		call	write_vowel
 		jmp	write_charf_x
-		
+
 write_charf_2:	;
 		;	Write Char bottom
 		;
@@ -697,7 +697,7 @@ write_charf_3:	;
 		mov	ah,[attr_next]		;Write UA
 		mov	al,[um_char]
 		mov	dl,0			;display attribute
-		call	write_middle		
+		call	write_middle
 		jmp	write_charf_x
 
 write_charf_4:	;
@@ -753,7 +753,7 @@ get_char	proc	near
 		;	So, Check group 1 before next tests
 		;
 		mov	al,thai_disp_seq_table[bx]
-		cmp	al,SEQ_G01		
+		cmp	al,SEQ_G01
 		je	get_char_1		;Go to next check
 		ret	;jmp	get_char_x	;   else exit
 
@@ -774,7 +774,7 @@ get_char_1a:	;
 		cmp	ah,[si+1]
 		je	get_char_1b
 		ret	;jmp	get_char_x	;   else exit
-		
+
 get_char_1b:	;
 		;	Sequence checking between char_mid and char no.2
 		;
@@ -788,7 +788,7 @@ get_char_1b:	;
 		and	dh,al
 		jnz	get_char_2		;Combine OK, save it
 		jmp	get_char_4		;Go to check SALA UM
-		
+
 get_char_2:	;------------------------------------------------------------
 		;	Put character no.2 to correct position
 		;------------------------------------------------------------
@@ -801,7 +801,7 @@ get_char_2:	;------------------------------------------------------------
 		;	Put character no.2 to top position if it ok
 		;
 		test	bl,ATTR_2+ATTR_3+ATTR_4	;attribute í è é ê ë ì
-		jz	get_char_2a		;Check char up		
+		jz	get_char_2a		;Check char up
 		mov	[character_top],ax
 		mov	[disp_attr_top],bl
 		or	cl,HAS_TOP
@@ -809,7 +809,7 @@ get_char_2:	;------------------------------------------------------------
 
 get_char_2a:	;
 		;	Put character no.2 to up position if it ok
-		;	
+		;
 		test	bl,ATTR_1+ATTR_0	;check Ñ Ô Õ Ö × ç
 		jz	get_char_2b		;check char bottom
 		mov	[character_up],ax
@@ -854,7 +854,7 @@ get_char_3b:	;
 		and	dh,al
 		jnz	get_char_3c		;Combine OK, save it
 		jmp	get_char_4		;Go to check SALA UM
-		
+
 get_char_3c:	;
 		;	Put character no.3 to top position only
 		;
@@ -889,7 +889,7 @@ get_char_4a:	;
 		ret	;jmp	get_char_x	;   else exit
 
 get_char_4b:	;
-		;	Check SALA UM	
+		;	Check SALA UM
 		;
 		cmp	byte ptr [si],0d3h
 		je	get_char_4c
@@ -899,11 +899,11 @@ get_char_4c:	;
 		;	Allow SALA UM if no up ,top or bottom char
 		;
 		cmp	[um_char],0d3h
-		je	get_char_x		
+		je	get_char_x
 
 		test	cl,HAS_COMBINE+HAS_TOP+HAS_UP+HAS_BOTTOM
 		jz	get_char_4d		;Go to get SALA UM
-		
+
 		;
 		;	Allow SALA UM if no up or bottom char
 		;	and has top char with attr_3
@@ -951,7 +951,7 @@ check_chg_attr	proc	near
 
 check_chg_attr_1:
 		test	[mode_option_2],ATTR_ADJUST
-		jnz	check_chg_attr_2	
+		jnz	check_chg_attr_2
 		ret				;Return option not allow
 
 check_chg_attr_2:
@@ -976,7 +976,7 @@ check_chg_attr_x:
 		ret
 
 check_chg_attr	endp
-		   
+
 ;==============================================================================
 ;
 ;	CHECK DEFINE BLANK
@@ -1005,7 +1005,7 @@ check_def_blank	proc	near
 		mov	bl,al
 		mov	bl,pad_blank_table[bx]	;Get display attribute
 		test	bl,[mask_dbc_byte]
-		jnz	check_def_blank_1			
+		jnz	check_def_blank_1
 		ret
 
 check_def_blank_1:
@@ -1025,7 +1025,7 @@ check_def_blank_2:
 		;
 		;	Change the character to blank
 		;
-		mov	al,SPACE 		
+		mov	al,SPACE
 check_def_blank_x:
 		ret
 
@@ -1067,13 +1067,13 @@ check_pad_blank_1:
 
 check_pad_blank_2:
 		test	[mode_option_2],SPECHAR_ADJUST
-		jnz	check_pad_blank_3	
+		jnz	check_pad_blank_3
 		ret				;Return option not allow
 
 check_pad_blank_3:
 		cmp	[check_blank],ACTIVE_MODE
 		je	check_pad_blank_4
-		ret	
+		ret
 
 check_pad_blank_4:
 		jmp	pad_blank		;Write with attribute in DH
@@ -1097,23 +1097,23 @@ check_count_blank	proc	near
 		mov	[seq_blank_count],0	;Clear count
 		ret
 
-check_count_blank_1:	
+check_count_blank_1:
 		;
-		;	Count blank 
+		;	Count blank
 		;
 		inc	[seq_blank_count]
 		mov	cl,[chk_blk_cnt]		;Get blank count
 		cmp	cl,[seq_blank_count]
 		je	check_count_blank_2
-		ret	
+		ret
 
-check_count_blank_2:	
+check_count_blank_2:
 		;
 		;	Mark blank
 		;
 		cmp	[check_blank],ACTIVE_MODE
 		je	check_count_blank_3
-		ret	
+		ret
 
 check_count_blank_3:
 		mov	[seq_blank_count],1
@@ -1152,7 +1152,7 @@ refresh_col	proc	near
 
 		call	check_pad_blank		;Check pad blank conditions
 		call	check_count_blank	;check count blank condition
-		
+
 		call	get_char		;Get combine
 						;Return CL = column info
 		call	write_charf
@@ -1189,11 +1189,11 @@ refresh_row	proc	near
 		;
 		;	Find offset for row number
 		;
-		mov	al,ROW_SIZE	
+		mov	al,ROW_SIZE
 		mul	bl
 		mov	di,ax			;Get write address
 
-		add	ax,offset vc_3rd	
+		add	ax,offset vc_3rd
 		mov	si,ax			;start row offset
 		mov	bp,ax
 		add	bp,ROW_SIZE		;end row offset
@@ -1203,7 +1203,7 @@ refresh_row	proc	near
 		;
 		mov	es,[video_seg]
 		call	get_video_offset	;Return on DI
-		
+
 		mov	seq_blank_count,0
 		mov	byte ptr row_update_table[bx],0		;mark clear
 		call	refresh_col
@@ -1232,13 +1232,13 @@ refresh_screen	proc	near
 		assume	ds:code
 		mov	ax,cs
 		mov	es,ax
-		
+
 		mov	ds,cs:[vc3_seg]
 		xor	bx,bx			;Start at top row
 		xor	si,si			;Start at begining segment
 		mov	di,offset vc_3rd
 
-		
+
 		;
 		;	Test refesh mode
 		;
@@ -1267,8 +1267,8 @@ refresh_screen_1:;******************************
 		;	(compare rows, update rows, rewrite rows)
 		;
 		mov	cx,MAX_COL		;Row size
-		repe	cmpsw		
-		je	refresh_screen_1a		
+		repe	cmpsw
+		je	refresh_screen_1a
 
 		inc	cx		     	;Adjust count by 1
 		sub	si,2			;Adjust source by 1 word
@@ -1278,11 +1278,11 @@ refresh_screen_1:;******************************
 		call	refresh_row		;Rewrite this row
 
 refresh_screen_1a:
-		inc	bx			;Next row	
+		inc	bx			;Next row
 		cmp	bx,MAX_ROW
 		jb	refresh_screen_1
 		jmp	refresh_screen_x	;exit
-				
+
 refresh_screen_2:;*******************************
 		;
 		;	UPDATE SCREEN
@@ -1290,7 +1290,7 @@ refresh_screen_2:;*******************************
 		;
 		call	refresh_row		;Rewrite this row
 
-		inc	bx			;Next row	
+		inc	bx			;Next row
 		cmp	bx,MAX_ROW
 		jb	refresh_screen_2
 
@@ -1307,7 +1307,7 @@ refresh_screen_3:;*******************************
 
 		call	refresh_row		;Rewrite this row
 
-		inc	bx			;Next row	
+		inc	bx			;Next row
 		cmp	bx,MAX_ROW
 		jb	refresh_screen_3
 
@@ -1328,8 +1328,8 @@ refresh_screen_4:;*******************************
 
 refresh_screen_4a:
 		mov	cx,MAX_COL		;Row size
-		repe	cmpsw		
-		je	refresh_screen_4b		
+		repe	cmpsw
+		je	refresh_screen_4b
 
 		inc	cx		     	;Adjust count by 1
 		sub	si,2			;Adjust source by 1 word
@@ -1338,11 +1338,11 @@ refresh_screen_4a:
 		call	refresh_row		;Rewrite this row
 
 refresh_screen_4b:
-		inc	bx			;Next row	
+		inc	bx			;Next row
 		cmp	bx,MAX_ROW
 		jb	refresh_screen_4
 		jmp	refresh_screen_x	;exit
-				
+
 refresh_screen_5:;*******************************
 		;
 		;	UPDATE REQUEST ROW
@@ -1359,8 +1359,8 @@ refresh_screen_5:;*******************************
 
 refresh_screen_5a:
 		mov	cx,MAX_COL		;Row size
-		repe	cmpsw		
-		je	refresh_screen_5b		
+		repe	cmpsw
+		je	refresh_screen_5b
 
 		inc	cx		     	;Adjust count by 1
 		sub	si,2			;Adjust source by 1 word
@@ -1370,11 +1370,11 @@ refresh_screen_5a:
 
 refresh_screen_5b:
 		and	cs:select_row_update_table[bx],NOT NEED_UPDATE
-		inc	bx			;Next row	
+		inc	bx			;Next row
 		cmp	bx,MAX_ROW
 		jb	refresh_screen_5
 		jmp	refresh_screen_x	;exit
-				
+
 refresh_screen_x:;*******************************
 		;
 		;	Exit
@@ -1461,7 +1461,7 @@ find_cursor	proc	near
 		call	get_char		;Get combine
 						;Return CL = column info
 
-		cmp	si,bp			;if position found 
+		cmp	si,bp			;if position found
 		jae	find_cursor_1		;then write cursor
 
 		add	di,2			;skip write address
@@ -1514,8 +1514,8 @@ refresh_cursor_rf	proc	near
 
 		cmp	dx,[old_cursor_position]
 		jne	refresh_cursor_rf_1
-		
-		test	[refresh_flag],UPDATE_CURSOR		
+
+		test	[refresh_flag],UPDATE_CURSOR
 		jz	refresh_cursor_rf_x
 
 		test	[cursor_flag],CURSOR_SET
@@ -1584,7 +1584,7 @@ show_msg_rf_1:
 		pop	dx
 		pop	cx
 		pop	ax
-		loop	show_msg_rf_1		
+		loop	show_msg_rf_1
 
 		ret
 show_msg_rf	endp
@@ -1620,15 +1620,15 @@ show_thaik_rf	proc	near
 		;	Check for necessary to clear status
 		;
 		cmp	[previous_thai_mode],FALSE	;Thai off ?
-		je	show_thaik_rf_1		
-		
+		je	show_thaik_rf_1
+
 		;
 		;	Now has been status on screen
 		;
 		cmp	[thai_mode],FALSE		;Thai off ?
 		jne	show_thaik_rf_1
 		call	refresh_row		;So,clear status
-		
+
 show_thaik_rf_1:;
 		;	Old status has been clear ,so write it if necessary
 		;
@@ -1666,7 +1666,7 @@ refresh_status_rf	proc	near
 		assume	es:bios_data
 		mov	al,es:[kb_flag]
 		mov	[current_kb_flag],al
-		
+
 		test	[disp_status],THAI_STATUS
 		jz	refresh_status_rf_1
 		call	show_thaik_rf
@@ -1720,7 +1720,7 @@ subttl		thai_refresh
 page
 ;==============================================================================
 ;
-;	THAI REFRESH MODE 
+;	THAI REFRESH MODE
 ;
 ;	This procedure control write screen in Thai refresh mode
 ;
@@ -1858,7 +1858,7 @@ int_timer	proc	far
 
 		call	check_kdisable
 		jnz	int_timer_exit 		;exit if disable
-		
+
 		call	check_kbusy
 		jz	int_timer_0 		;not busy
 
@@ -1870,7 +1870,7 @@ int_timer_exit:	;
 
 
 int_timer_0:	;
-		;	Check gate data 
+		;	Check gate data
 		;
 		cmp	[program_busy],0
 		jne	int_timer_exit 		;exit
@@ -1916,14 +1916,14 @@ int_timer_1a:	;
 
 		;
 		;	Set interval for next times
-		;		
+		;
 		push	ax
 		mov	al,[timer_delay]
 		mov	[delay_update_count],al
 		pop	ax
 
 int_timer_2:	;
-		;	Prevent from reentrance 
+		;	Prevent from reentrance
 		;
 		cli
 		or	[refresh_flag],REFRESH_WORKING
@@ -1937,7 +1937,7 @@ int_timer_2a:	;
 		cmp	[enable_correct_crt_start],ON
 		jne	int_timer_2b
 		call	correct_crt_start
-		
+
 int_timer_2b:	;
 		cmp	[video_handle],HANDLE_3
 		jne	int_timer_3
@@ -1952,7 +1952,7 @@ int_timer_3:	;
 		;	Thai refresh mode
 		;
 		call	thai_refresh
-int_timer_4: 
+int_timer_4:
 		cli
 		and	[refresh_flag],NOT REFRESH_WORKING
 		sti
@@ -1978,7 +1978,7 @@ int_timer	endp
 ;		mov	ah,70h		;rev attr
 ;		mov	es:[di],ax
 ;		add	di,2
-;		ret		
+;		ret
 ;show_1		endp
 ;
 ;show_2		proc	near
@@ -2003,7 +2003,7 @@ int_timer	endp
 ;
 ;		mov	dx,di	;hex
 ;		mov	di,ax	;addr
-;		
+;
 ;		mov	ax,cs:[vc3_seg]
 ;		mov	es,ax
 ;		call	show_2	;clear
@@ -2014,16 +2014,16 @@ int_timer	endp
 ;		mov	al,dh
 ;		shr	al,cl
 ;		call	show_1
-;				
+;
 ;		; 2 nibble
 ;		mov	al,dh
 ;		call	show_1
-;		
+;
 ;		; 3 nibble
 ;		mov	al,dl
 ;		shr	al,cl
 ;		call	show_1
-;				
+;
 ;		; 4 nibble
 ;		mov	al,dl
 ;		call	show_1
@@ -2040,7 +2040,3 @@ int_timer	endp
 
 code		ends
 end
-
-
-
-

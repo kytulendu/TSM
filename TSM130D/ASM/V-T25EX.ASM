@@ -9,9 +9,9 @@ Title	V-T25EX.ASM --- Video Thai 25 line driver extended function
 ;	Written by	: Supoat Satirapiputkun
 ;	Written for	: SAHAVIRIYA OA GROUP
 ;	Start date	: Feb 2, 1988
-;	Last update	: June 28, 1991 
+;	Last update	: June 28, 1991
 ;			   - Remove Lotus Set function to TOS
-;				
+;
 ;	Tools		: MASM Version 4.0
 ;			: LINK Version 3.51
 ;
@@ -471,7 +471,7 @@ move_col_t25_2:	;
 		rep	movsw
 		mov	cx,bx
 		rep	stosw
-		
+
 		pop	cx
 		pop	si
 		pop	di
@@ -489,7 +489,7 @@ move_col_t25_2:	;
 		rep	movsw
 		mov	cx,bx
 		rep	stosw
-		
+
 		pop	cx
 		pop	si
 		pop	di
@@ -513,7 +513,7 @@ subttl		setup_scroll_lf_t25
 page
 ;==============================================================================
 ;
-;	SET UP SCROLL LEFT-RIGHT 
+;	SET UP SCROLL LEFT-RIGHT
 ;
 ;	This procedure is common routine for scroll left and scroll right
 ;	it will prepare new parameter from given parameter
@@ -605,7 +605,7 @@ scroll_left_t25	proc	near
 		;
 		;	COMPUTE PARAMETER FOR SCROLL
 		;
-		call	setup_scroll_lt_t25	
+		call	setup_scroll_lt_t25
 
 		;
 		;	DO SCROLL LEFT
@@ -672,7 +672,7 @@ scroll_right_t25	proc	near
 		;
 		;	COMPUTE PARAMETER FOR SCROLL
 		;
-		call	setup_scroll_lt_t25	
+		call	setup_scroll_lt_t25
 
 		;
 		;	DO SCROLL RIGHT
@@ -758,28 +758,28 @@ lotus_set	proc	near
 		;
 		cmp	di,CRT_BUF_SIZE
 		ja	lotus_set_x
-		
+
 		cmp	bl,0
 		je	lotus_set_0		;Write function 0
 		jcxz	lotus_set_x
 
 		cmp	bl,1
 		je	lotus_set_1		;Write function 1
-		cmp	bl,2 		
+		cmp	bl,2
 		je	lotus_set_2		;Write function 2
-		cmp	bl,3 		
+		cmp	bl,3
 		je	lotus_set_3		;Write function 3
 		cmp	bl,4
 		je	lotus_set_4		;Write function 4
 		cmp	bl,5
 		je	lotus_set_5		;Write function 5
-		cmp	bl,6 		
+		cmp	bl,6
 		je	lotus_set_6		;Write function 6
-		cmp	bl,7 		
+		cmp	bl,7
 		je	lotus_set_7		;Write function 7
-		cmp	bl,8 		
+		cmp	bl,8
 		je	lotus_set_8		;Read  function 8
-		cmp	bl,9 		
+		cmp	bl,9
 		je	lotus_set_9		;Write function 9
 		ret
 
@@ -811,7 +811,7 @@ lotus_set	endp
 
 attr_L_to_I	proc	near
 		;
-		;	Input  : AH = Lotus attribute	
+		;	Input  : AH = Lotus attribute
 		;	Output : AH = Standard attribute
 		;
 		push	es
@@ -819,7 +819,7 @@ attr_L_to_I	proc	near
 
 		xor	bh,bh
 		mov	bl,ah
-		
+
 		add	bx,[bp].p_bp
 		mov	es,[bp].p_es
 
@@ -834,7 +834,7 @@ ATTR_TABLE_SIZE		=	10h	;Lotus attribute table size
 attr_I_to_L	proc	near
 		;
 		;	Input  : AH = Standard attribute
-		;	Output : AH = Lotus attribute	
+		;	Output : AH = Lotus attribute
 		;
 		push	es
 		push	di
@@ -860,7 +860,7 @@ attr_I_to_L_x:	mov	ah,bl
 		ret
 
 attr_I_to_L	endp
-		
+
 
 NO_OF_GROUP	=	15			;Number of Lotus group
 char_L_to_I	proc	near
@@ -873,7 +873,7 @@ char_L_to_I	proc	near
 
 		xor	bh,bh
 		mov	bl,al
-		
+
 		add	bx,[bp].p_dx
 		mov	es,[bp].p_es
 
@@ -895,14 +895,14 @@ write_func_0	proc	near
 		;	Write 1 character
 		;	AL = character
 		;	BH = attribute
-		;	ES:DX = group display table	
-		;	ES:BP = attribute table	
+		;	ES:DX = group display table
+		;	ES:BP = attribute table
 		;
 		call	hide_cursor_t25
 		call	char_L_to_I	;Convert character
-		mov	ah,bh		;Convert attribute				
+		mov	ah,bh		;Convert attribute
 		call	attr_L_to_I
-		mov	bl,ah		
+		mov	bl,ah
 		xor	si,si		;use write ac
 		jmp	write_t25
 
@@ -913,15 +913,15 @@ write_func_1	proc	near
 		;	Write string with the same attribute
 		;	BH = attribute
 		;	CX = column count
-		;	DS:SI = character string	
-		;	ES:DX = group display table	
-		;	ES:BP = attribute table	
+		;	DS:SI = character string
+		;	ES:DX = group display table
+		;	ES:BP = attribute table
 		;
 		call	hide_cursor_t25
 		mov	ds,[bp].p_ds
 		mov	si,[bp].p_si
-		
-		mov	ah,bh		;Convert attribute				
+
+		mov	ah,bh		;Convert attribute
 		call	attr_L_to_I
 		xor	bx,bx
 
@@ -999,11 +999,11 @@ write_func_1_7:
 write_func_1_8:
 		mov	di,[bp].p_di
 		mov	ax,[bp].p_cx
-		sub	ax,cx	
+		sub	ax,cx
 		mov	cx,ax
 		call	update_char
 write_func_1_x:
-		ret		
+		ret
 
 write_func_1	endp
 
@@ -1011,14 +1011,14 @@ write_func_2	proc	near
 		;
 		;	Write string with control attribute
 		;	CX = column count
-		;	DS:SI = character string	
-		;	ES:DX = group display table	
-		;	ES:BP = attribute table	
+		;	DS:SI = character string
+		;	ES:DX = group display table
+		;	ES:BP = attribute table
 		;
 		call	hide_cursor_t25
 		mov	ds,[bp].p_ds
 		mov	si,[bp].p_si
-		
+
 		xor	bx,bx
 
 write_func_2_1:
@@ -1096,11 +1096,11 @@ write_func_2_7:
 write_func_2_8:
 		mov	di,[bp].p_di
 		mov	ax,[bp].p_cx
-		sub	ax,cx	
+		sub	ax,cx
 		mov	cx,ax
 		call	update_char
 write_func_2_x:
-		ret		
+		ret
 
 write_func_2	endp
 
@@ -1111,12 +1111,12 @@ write_func_3	proc	near
 		;	AL = character
 		;	BH = attribute
 		;	CX = count
-		;	ES:DX = group display table	
-		;	ES:BP = attribute table	
+		;	ES:DX = group display table
+		;	ES:BP = attribute table
 		;
 		call	hide_cursor_t25
 		call	char_L_to_I	;Convert character
-		mov	ah,bh		;Convert attribute				
+		mov	ah,bh		;Convert attribute
 		call	attr_L_to_I
 
 		xor	bx,bx
@@ -1140,11 +1140,11 @@ write_func_3_1:
 write_func_3_2:
 		mov	di,[bp].p_di
 		mov	ax,[bp].p_cx
-		sub	ax,cx	
+		sub	ax,cx
 		mov	cx,ax
 		call	update_char
 write_func_3_x:
-		ret		
+		ret
 
 write_func_3	endp
 
@@ -1153,11 +1153,11 @@ write_func_4	proc	near
 		;	Change Attribute
 		;	BH = attribute
 		;	CX = count
-		;	ES:DX = group display table	
-		;	ES:BP = attribute table	
+		;	ES:DX = group display table
+		;	ES:BP = attribute table
 		;
 		call	hide_cursor_t25
-		mov	ah,bh				
+		mov	ah,bh
 		call	attr_L_to_I		;Convert attribute
 
 		mov	ds,cs:vc1_seg
@@ -1173,7 +1173,7 @@ write_func_4_1:
 write_func_4_2:
 		mov	di,[bp].p_di
 		mov	ax,[bp].p_cx
-		sub	ax,cx	
+		sub	ax,cx
 		mov	cx,ax
 		call	update_attr
 		ret
@@ -1185,8 +1185,8 @@ write_func_5	proc	near
 		;	Set Attribute
 		;	BH = attribute
 		;	CX = count
-		;	ES:DX = group display table	
-		;	ES:BP = attribute table	
+		;	ES:DX = group display table
+		;	ES:BP = attribute table
 		;
 		call	hide_cursor_t25
 		mov	ds,cs:vc1_seg
@@ -1206,7 +1206,7 @@ write_func_5_1:
 write_func_5_2:
 		mov	di,[bp].p_di
 		mov	ax,[bp].p_cx
-		sub	ax,cx	
+		sub	ax,cx
 		mov	cx,ax
 		call	update_attr
 		ret
@@ -1218,8 +1218,8 @@ write_func_6	proc	near
 		;	Reset Attribute
 		;	BH = attribute
 		;	CX = count
-		;	ES:DX = group display table	
-		;	ES:BP = attribute table	
+		;	ES:DX = group display table
+		;	ES:BP = attribute table
 		;
 		call	hide_cursor_t25
 		mov	ds,cs:vc1_seg
@@ -1240,7 +1240,7 @@ write_func_6_1:
 write_func_6_2:
 		mov	di,[bp].p_di
 		mov	ax,[bp].p_cx
-		sub	ax,cx	
+		sub	ax,cx
 		mov	cx,ax
 		call	update_attr
 		ret
@@ -1252,8 +1252,8 @@ write_func_7	proc	near
 		;	Invert Attribute
 		;	BH = attribute
 		;	CX = count
-		;	ES:DX = group display table	
-		;	ES:BP = attribute table	
+		;	ES:DX = group display table
+		;	ES:BP = attribute table
 		;
 		call	hide_cursor_t25
 		mov	ds,cs:vc1_seg
@@ -1273,7 +1273,7 @@ write_func_7_1:
 write_func_7_2:
 		mov	di,[bp].p_di
 		mov	ax,[bp].p_cx
-		sub	ax,cx	
+		sub	ax,cx
 		mov	cx,ax
 		call	update_attr
 		ret
@@ -1292,13 +1292,13 @@ read_func_8	proc	near
 
 read_func_8_1:
 		mov	ds,cs:vc1_seg
-		mov	ax,[si]			
+		mov	ax,[si]
 		stosb				;put char vc 1
 		dec	cx
 		jz	read_func_8_x
 
 		mov	ds,cs:vc2_seg
-		mov	ax,[si]			
+		mov	ax,[si]
 		or	al,al
 		jz	read_func_8_2
 		stosb				;put char vc 2
@@ -1328,21 +1328,21 @@ read_func_9	proc	near
 		;	CX = count
 		;	SI = read offset
 		;	DS:DI = read buffer
-		;	ES:BP = attribute table	
+		;	ES:BP = attribute table
 		;
 		mov	es,[bp].p_ds
 		mov	si,[bp].p_si
 
 read_func_9_1:
 		mov	ds,cs:vc1_seg
-		mov	ax,[si]			
+		mov	ax,[si]
 		call	attr_I_to_L
 		stosw				;put char vc 1
 		dec	cx
 		jz	read_func_9_x
 
 		mov	ds,cs:vc2_seg
-		mov	bx,[si]			
+		mov	bx,[si]
 		or	bl,bl
 		jz	read_func_9_2
 		mov	al,bl
@@ -1370,4 +1370,3 @@ read_func_9	endp
 	*
 code		ends
 		end
-

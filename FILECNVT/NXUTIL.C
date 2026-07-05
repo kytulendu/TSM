@@ -5,7 +5,7 @@
 ; SYSTEM		DOS
 ; USE			Borland C++ 2.0
 ; CREATE		6 Jun 1991 -- Supoat
-; UPDATE		
+; UPDATE
 */
 #include	<stdio.h>
 #include	<stdarg.h>
@@ -72,4 +72,3 @@ void write_status(char *fmt, ... )
 	savecount = count;							/* save for next use			*/
 	va_end( argptr );								/* Close va_ functions		*/
 }
-

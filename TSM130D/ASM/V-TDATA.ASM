@@ -55,7 +55,7 @@ print_screen_table_tga	label	byte
 		db	20h		;0F SI
 		db	20h		;10 DLE
 		db	20h		;11 DC1
-		db	20h		;12 DC2 
+		db	20h		;12 DC2
 		db	20h		;13 DC3
 		db	20h		;14 DC4
 		db	20h		;15 NAK
@@ -295,7 +295,4 @@ print_screen_table_tga	label	byte
 		db	0FFh		;FF
 code		ends
 ;
-end	
-
-
-
+end

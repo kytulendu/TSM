@@ -1,5 +1,5 @@
 PAGE	55,132
-TITLE	TERMTH - dBASE III IBM PC Terminal OS (TOS) Interface 
+TITLE	TERMTH - dBASE III IBM PC Terminal OS (TOS) Interface
 SUBTTL	TERMTH - Main Code
 ;
 ;=======================================================================;
@@ -7,50 +7,50 @@ SUBTTL	TERMTH - Main Code
 ;	$Log:	termpc.asm,v $
 ; Revision 2.12  85/11/15  08:32:17  jsg
 ; 	dev	skip unnecessary border color changes
-; 
+;
 ; Revision 2.11  85/10/24  14:58:05  jsg
 ; 	3169	change conout() to skip scroll check on output of bell char
-; 
+;
 ; Revision 2.10  85/10/07  22:19:20  jebl
 ; 	????   Fix  erabox() so that first row and last row can be equal.
-; 
+;
 ; Revision 2.9  85/10/04  09:42:54  paulca
 ; Remove definitions and variables already
 ; existing in TERMEURO.ASM
-; 
+;
 ; Revision 2.8  85/08/20  17:07:43  jsg
 ; 	dev	HIC  chg seg DATA to seg DGROUP
-; 
+;
 ; Revision 2.7  85/08/15  23:14:47  jebl
 ; 	PTR 2193  Fix B/W cursor shape.
-; 
+;
 ; Revision 2.6  85/08/12  22:48:47  jebl
 ; ;	dev	See NOTE 1 below.
-; 
+;
 ;
 ; Revision 2.5  85/07/07  23:48:27  jebl
 ; 	dev	Finally, curon value is fetched in xcinit and used to
 ; 		restore cursor after it is turned off.
-; 
+;
 ; Revision 2.4  85/07/07  22:52:03  jebl
 ; 	dev	Change "curon" back to block because B/W and color have
 ; 		different code. curon = 607 for color; = 0c0b for B/W
 ; 		and it may be different for Herc. EGA, etc.
-; 
+;
 ; Revision 2.3  85/07/07  22:21:00  jebl
 ; 	dev	Change cursor from block to underline (curon = 607h)
-; 
+;
 ; Revision 2.2  85/06/13  09:35:38  nelson
 ; 	dev	took out LSTOUT LISTER PRTCOL PRTROW and transfer them to iout.c
-; 
+;
 ; Revision 2.1  85/06/12  21:59:02  jsg
 ; 	dev	fix erabox() to erase box
 ; 		add scursor(), region(), setscrl(), swcolor(),
 ; 		schilit(), numlock()
-; 
+;
 ; Revision 2.0  85/06/03  22:21:51  dbase
 ; 		Initial version under RCS
-; 
+;
 ; NOTE 1: Changes made by mdt on 85/08/05  12:00:00
 ;
 ;		Seperated code and data into different segments.
@@ -115,7 +115,7 @@ KBDIO	equ	16H		; IBM Keyboard Input interrupt
 STDCLR	 equ	0001H		; Default standard attribute  ***
 ENHCLR	 equ	0201H		; Default enhanced attribute  ***
 GLBCLR	 equ	0000H		; Default global attribute    ***
-CLRINTEN equ	0100H		; High intensity	      ***		
+CLRINTEN equ	0100H		; High intensity	      ***
 
 CUROFF	 equ	0F00H		; Cursor off
 LOWR	 equ	184FH		; Lower right address;
@@ -138,7 +138,7 @@ LOWR	 equ	184FH		; Lower right address;
 
 	DSEG
 
-curon	 dw	0		; Cursor on mode 
+curon	 dw	0		; Cursor on mode
 color	 dw	STDCLR		; Current attribute
 colorstd dw	STDCLR		; Standard attribute
 colorenh dw	ENHCLR		; Enhanced attribute
@@ -212,14 +212,14 @@ extrn	xlatip:near, xlatop:near
 ;	Now read current break state and strore, then set break off
 
 	mov	ah,33h		;Read break state
-	mov	al,0		
+	mov	al,0
 	int 	MSDOS
 	mov	[brstate],dl	;Save current break state - restore on exit
 	mov	ah,33h
 	mov	al,1		;Set break state
 	mov	dl,0		;off
 	int	MSDOS
- 
+
 	mov	ah,3
 	mov	bh,[active]
 	int	VIDEO
@@ -318,7 +318,7 @@ IROUT	Endp
 	xor	ax,ax			; Return FALSE
 
 contst1:
-	Fexit	CONTST	
+	Fexit	CONTST
 
 ;=======================================================================;
 ;									;
@@ -399,7 +399,7 @@ conin2:
 	xor	ah,ah
 	cmp	al,59			; < F1 key?
 	jc	conin1
-	je	coninf1				
+	je	coninf1
 	cmp	al,69			; > F10 key?
 	jnc	conin2a
 	sub	ax,59			; Return -1 to -9 for function keys
@@ -488,7 +488,7 @@ conout4:
 	call	convrt
 	mov	bl,ah
 	pop	ax
-	mov	ah,9			
+	mov	ah,9
 	mov	bh,[active]
 	mov	cx,1
 	int	VIDEO
@@ -940,7 +940,7 @@ erabox1:
 ;									;
 	Fentry	SETSCRL
 	mov	al,[bp+TARG1]		;TOP line
-	mov	byte Ptr [upleft+1],al		 
+	mov	byte Ptr [upleft+1],al
 	mov	al,[bp+TARG2]		;BOTTOM line
 	mov	byte Ptr [lowright+1],al
 	inc	al
@@ -1487,7 +1487,7 @@ FAST1	Proc	NEAR
 	mul	cl		; Address =  80*ROW + 2*COL
 	mov	cl,dl
 	add	ax,cx
-	add	ax,cx		;  
+	add	ax,cx		;
 	mov	di,ax		; Relative address to stuff message
 	mov	ax,es
 	jmp	fast1c		; Don't check for VGA
@@ -1567,6 +1567,3 @@ SETBRD	Endp
 	ENDTPS
 
 	END
-
-
-

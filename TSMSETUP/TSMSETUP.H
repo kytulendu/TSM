@@ -65,4 +65,3 @@ struct entry_list {
 #define ENTLST	struct entry_list
 
 /**/
-

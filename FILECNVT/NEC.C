@@ -15,7 +15,7 @@ unsigned char DTMSIC_table[128] =
 
 	UNDF,UNDF,UNDF,UNDF,UNDF,UNDF,UNDF,UNDF,	/* 080H */
 	UNDF,UNDF,UNDF,UNDF,UNDF,UNDF,UNDF,0x97
-   
+
    0xF0,0xF1,0xF2,0xF3,0xF4,0xF5,0xF6,0xF7   /* 090H */
    0xF8,0xF9,0xA3,0xA5,UNDF,UNDF,UNDF,UNDF
 
@@ -131,4 +131,3 @@ unsigned char SICSMO_table[128] =
    0xF8,0xF9,UNDF,0xFA,UNDF,UNDF,UNDF,UNDF,
 
 };
-

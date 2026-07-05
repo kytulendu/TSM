@@ -218,7 +218,7 @@ right_justify_process	proc	near
 	mov	cx,[line_1_num]
 	jcxz	right_justify_exit
 	call	find_number_column_print
-	mov	ax,[effective_right_margin]	
+	mov	ax,[effective_right_margin]
 	cmp	ax,[number_column_print]
 	jl	right_justify_exit
 	sub	ax,[number_column_print]
@@ -292,7 +292,7 @@ full_justify_start:
 	mov	cx,[line_1_num]
 	jcxz	full_justify_end
 	call	find_number_column_print
-	mov	ax,[effective_right_margin]	
+	mov	ax,[effective_right_margin]
 	cmp	ax,[number_column_print]
 	jle	full_justify_end
 	sub	ax,[number_column_print]
@@ -954,4 +954,3 @@ find_total_space_column	endp
 
 code	ends
 	end
-

@@ -87,25 +87,25 @@ code		segment public para 'code'
 		assume	cs:code,ds:code
 
 video_entry_table_tgap	label	word
-		dw	set_mode_tgap		
-		dw	char_load_tgap		
-		dw	alt_select_tgap		
-		dw	turnoff_cursor_tgap	
-		dw	turnoff_screen_tgap	
-		dw	turnon_screen_tgap	
-		dw	get_real_cursor_posn_tgap	
-		dw	set_real_cursor_posn_tgap	
-		dw	set_cursor_posn_tgap	
-		dw	set_cursor_type_tgap	
-		dw	set_crt_start_tgap	
+		dw	set_mode_tgap
+		dw	char_load_tgap
+		dw	alt_select_tgap
+		dw	turnoff_cursor_tgap
+		dw	turnoff_screen_tgap
+		dw	turnon_screen_tgap
+		dw	get_real_cursor_posn_tgap
+		dw	set_real_cursor_posn_tgap
+		dw	set_cursor_posn_tgap
+		dw	set_cursor_type_tgap
+		dw	set_crt_start_tgap
 		dw	select_video_parms_tgap
 		dw	select_font_tgap
 		dw	change_font_tgap
 		dw	change_video_tgap
 		dw	change_page_tgap
-		dw	check_text_mode_tgap	
-		dw	init_norm_screen_tgap	
-		dw	init_thai_screen_tgap	
+		dw	check_text_mode_tgap
+		dw	init_norm_screen_tgap
+		dw	init_thai_screen_tgap
 		dw	correct_crt_start_tgap
 		dw	change_screen_tgap
 
@@ -213,7 +213,7 @@ thai_text_mono_parm_tgap	label	byte
 		db	61h,50h,52h,0fh,19h,06h,19h,19h,03h,(24-1)	;(28-1)
 		db	16h,17h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	05h		;xMode
 		db	0Ch		;Underscore
 		db	07h		;Overstrite
@@ -234,7 +234,7 @@ thai9_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,58h,58h,03h,07h
 		db	11h,13h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	00h		;xMode
 		db	00h		;Underscore
 		db	00h		;Overstrite
@@ -255,7 +255,7 @@ hgc0_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,57h,57h,02h,03h
 		db	00h,00h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	00h		;xMode
 		db	00h		;Underscore
 		db	00h		;Overstrite
@@ -276,7 +276,7 @@ hgc1_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,57h,57h,02h,03h
 		db	00h,00h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		db	00h		;xMode
 		db	00h		;Underscore
 		db	00h		;Overstrite
@@ -301,7 +301,7 @@ init_tgap	proc	near
 		out	dx,al
 		jmp	short $+2
 
-		push	bx 
+		push	bx
 		add	bx,tgap_crtp_crt_ctrl
 		mov	cx,TGAP_CRT_CTRL_TOTAL
 		mov	dx,MDA_INDEX
@@ -322,7 +322,7 @@ init_tgap_1:	;
 		loop	init_tgap_1
 		pop	bx
 
-		push	bx 
+		push	bx
 		add	bx,tgap_crtp_rmf_ctrl
 		mov	cx,3
 		mov	dx,MDA_INDEX
@@ -350,7 +350,7 @@ init_tgap_2:	;
 		inc	dx
 		mov	al,es:[bx]
 		out	dx,al			;SET IT
-		
+
 		pop	bx
 		ret
 
@@ -400,7 +400,7 @@ init_thai_tgap	proc	near
 		call	dds_bios
 		assume	ds:bios_data
 ;		or	crt_mode_set,80h	;select page 1
-		
+
 		mov	ax,cs
 		mov	es,ax
 		mov	bx,offset thai_text_mono_parm_tgap
@@ -424,11 +424,11 @@ init_thai_text_tgap	proc	near
 		call	init_thai_tgap	;set mode & font
 		call	init_refresh
 
-;		
+;
 ; * correct bug when program read cursor size and save it
 ; so we use emulate cursor size
-;		
-		mov	ax,0B0Ch	;standard monochrome cursor size	
+;
+		mov	ax,0B0Ch	;standard monochrome cursor size
 		mov	cursor_mode,ax
 
 ;		or	crt_mode_set,80h	;select page 1
@@ -485,10 +485,10 @@ load_ramfont_1:
 		mov	cl,16
 		sub	cl,bh
 		rep	stosb			;pad zreo byte
-				
+
 		dec	dx
 		jnz	load_ramfont_1
-		
+
 		ret
 load_ramfont	endp
 
@@ -507,7 +507,7 @@ load_font_4k	proc	near
 		push	di
 		push	es
 		push	ds
-		
+
 		mov	cs:font_load,TRUE
 
 		mov	ax,SEG font8x14_thai
@@ -552,7 +552,7 @@ load_font_48k	proc	near
 		push	di
 		push	es
 		push	ds
-		
+
 		; fix snow problem on EPSON PC/e
 		; enable 64k video ram before write font
 		;
@@ -1121,7 +1121,7 @@ select_font_tgap_2:
 		inc	dx
 		mov	al,ah
 		out	dx,al
-		
+
 select_font_tgap_x:
 
 		pop	ax
@@ -1202,7 +1202,7 @@ change_page_tgap	proc	near
 
 		call	dds_bios
 		assume	ds:bios_data
-		
+
 		push	ax		;save page
 		cmp	dh,THAI_VIDEO
 		je	change_page_tgap_1
@@ -1212,34 +1212,34 @@ change_page_tgap	proc	near
 		;
 		call	init_norm_screen_tgap
 		pop	ax
-		mov	active_page,al			
-		mov	cx,crt_len			
+		mov	active_page,al
+		mov	cx,crt_len
 
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	crt_start,ax			
-		mov	cx,ax				
-		sar	cx,1				
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	crt_start,ax
+		mov	cx,ax
+		sar	cx,1
 		call	set_crt_start_tgap
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,cursor_posn[bx]
 		call	set_real_cursor_posn_tgap
 		jmp	change_page_tgap_x
 
 change_page_tgap_1:
 		call	init_thai_screen_tgap
 		pop	ax
-		mov	active_page,al			
-		mov	cx,crt_len			
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	crt_start,ax			
+		mov	active_page,al
+		mov	cx,crt_len
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	crt_start,ax
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,cursor_posn[bx]
 		call	set_real_cursor_posn_tgap
 
 change_page_tgap_x:
@@ -1295,7 +1295,7 @@ init_norm_screen_tgap	proc	near
 		call	init_norm_tgap
 
 		mov	cx,crt_start
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_tgap
 
 		xor	bh,bh
@@ -1390,7 +1390,7 @@ vertical_retrace_tgap	proc	near
 		push	ax
 		push	dx
 		mov	dx,MDA_STATUS
-		
+
 in_v_retrace_tgap:
 		;	See if already in retrace
 		;
@@ -1420,7 +1420,7 @@ init_norm_mode_tgap	proc	near
 		push	bp
 		push	ds
 
-		mov	al,00h			;turn off text screen 
+		mov	al,00h			;turn off text screen
 		mov	dx,MDA_MODE
 		out	dx,al
 
@@ -1438,7 +1438,7 @@ init_norm_mode_tgap	proc	near
 		;	Select page 0
 		;
 		mov	cx,0
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_tgap
 
 		mov	ax,cursor_posn
@@ -1446,7 +1446,7 @@ init_norm_mode_tgap	proc	near
 
 		mov	cx,cursor_mode
 		call	set_cursor_type_tgap
-		
+
 		call	vertical_retrace_tgap
 
 		mov	al,09h				;turn on text screen
@@ -1471,7 +1471,7 @@ init_thai_gr_tgap	proc	near
 		push	es
 		push	bx
 
-		mov	al,00h			;turn off text screen 
+		mov	al,00h			;turn off text screen
 		mov	dx,MDA_MODE
 		out	dx,al
 
@@ -1528,7 +1528,3 @@ change_screen_tgap	endp
 
 code	ends
 end
-
-
-
-

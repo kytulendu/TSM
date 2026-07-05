@@ -84,25 +84,25 @@ code		segment public para 'code'
 		assume	cs:code,ds:code
 
 video_entry_table_tga	label	word
-		dw	set_mode_tga		
-		dw	char_load_tga		
-		dw	alt_select_tga		
-		dw	turnoff_cursor_tga	
-		dw	turnoff_screen_tga	
-		dw	turnon_screen_tga	
-		dw	get_real_cursor_posn_tga	
-		dw	set_real_cursor_posn_tga	
-		dw	set_cursor_posn_tga	
-		dw	set_cursor_type_tga	
-		dw	set_crt_start_tga	
+		dw	set_mode_tga
+		dw	char_load_tga
+		dw	alt_select_tga
+		dw	turnoff_cursor_tga
+		dw	turnoff_screen_tga
+		dw	turnon_screen_tga
+		dw	get_real_cursor_posn_tga
+		dw	set_real_cursor_posn_tga
+		dw	set_cursor_posn_tga
+		dw	set_cursor_type_tga
+		dw	set_crt_start_tga
 		dw	select_video_parms_tga
 		dw	select_font_tga
 		dw	change_font_tga
 		dw	change_video_tga
 		dw	change_page_tga
-		dw	check_text_mode_tga	
-		dw	init_norm_screen_tga	
-		dw	init_thai_screen_tga	
+		dw	check_text_mode_tga
+		dw	init_norm_screen_tga
+		dw	init_thai_screen_tga
 		dw	correct_crt_start_tga
 		dw	change_screen_tga
 
@@ -133,7 +133,7 @@ tga_crtp_len		dw	?	; Page length
 					; TGA Sequencer Controller
 tga_crtp_crt_set	db	?	;6845 MODE PORT ENABLE	(CRT MODE SET)
 tga_crtp_config_1	db	?	;CONFIG. REG 1 INIT VALUE
-tga_crtp_config_2	db	?	;CONFIG. REG 2 INIT VALUE 
+tga_crtp_config_2	db	?	;CONFIG. REG 2 INIT VALUE
 tga_crtp_mode_cfg	db	?	;6845 CONFIG PORT DISABLE VALUE
 tga_crtp_config_4	db	?	;CONFIG. TGA4 1&2
 tga_crtp_crt_ctrl	db	TGA_CRT_CTRL_TOTAL dup (?)
@@ -178,7 +178,7 @@ mono_parm	label	byte
 		db	61h,50h,52h,0fh,19h,06h,19h,19h,02h,0dh
 		db	0bh,0ch		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		dw	MDA_SEG		;VIDEO SEGMENT
 		dw	1000h		;CLEAR SCREEN LENGTH (WORD)
 		dw	0720h		;CLEAR SCREEN VALUE
@@ -198,7 +198,7 @@ thai_text_mono_parm_tga	label	byte
 		db	61h,50h,52h,0fh,65h,09h,64h,64h,03h,04h
 		db	03h,05h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		dw	CGA_SEG		;VIDEO SEGMENT
 		dw	4000h		;CLEAR SCREEN LENGTH (WORD)
 		dw	0720h		;CLEAR SCREEN VALUE
@@ -218,7 +218,7 @@ thai9_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,58h,58h,03h,06h
 		db	11h,13h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		dw	MDA_SEG		;VIDEO SEGMENT
 		dw	0ffffh		;CLEAR SCREEN LENGTH (WORD)
 		dw	0000h		;CLEAR SCREEN VALUE
@@ -238,7 +238,7 @@ hgc0_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,57h,57h,02h,03h
 		db	00h,00h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		dw	MDA_SEG		;VIDEO SEGMENT
 		dw	8000h		;CLEAR SCREEN LENGTH (WORD)
 		dw	0000h		;CLEAR SCREEN VALUE
@@ -258,7 +258,7 @@ hgc1_parm	label	byte
 		db	35h,2dh,2eh,07h,5bh,02h,57h,57h,02h,03h
 		db	00h,00h		;Cursor type
 		db	00h,00h		;CRT start
-		db	00h,00h		;Cursor position		
+		db	00h,00h		;Cursor position
 		dw	0b800h		;VIDEO SEGMENT
 		dw	8000h		;CLEAR SCREEN LENGTH (WORD)
 		dw	0000h		;CLEAR SCREEN VALUE
@@ -293,7 +293,7 @@ init_tga	proc	near
 		out	dx,al
 		jmp	short $+2
 
-		push	bx 
+		push	bx
 		add	bx,tga_crtp_crt_ctrl
 		mov	cx,TGA_CRT_CTRL_TOTAL
 		mov	dx,MDA_INDEX
@@ -358,7 +358,7 @@ init_thai_tga	proc	near
 		call	dds_bios
 		assume	ds:bios_data
 		or	crt_mode_set,80h	;select page 1
-		
+
 		mov	ax,cs
 		mov	es,ax
 		mov	bx,offset thai_text_mono_parm_tga
@@ -379,11 +379,11 @@ init_thai_tga	endp
 init_thai_text_tga	proc	near
 		assume	ds:bios_data
 		call	init_thai_tga	;set mode & font
-;		
+;
 ; * correct bug when program read cursor size and save it
 ; so we use emulate cursor size
-;		
-		mov	ax,0B0Ch	;standard monochrome cursor size	
+;
+		mov	ax,0B0Ch	;standard monochrome cursor size
 		mov	cursor_mode,ax
 
 		call	init_refresh
@@ -847,7 +847,7 @@ select_font_tga	proc	near
 		;	Select English font
 		;
 		mov	dx,CONFIG_REG_2 	;SET CONFIG REG.2
-		mov	al,00h			
+		mov	al,00h
 		out	dx,al
 		jmp	short $+2
 
@@ -864,7 +864,7 @@ select_font_tga_1:
 		;	Select Thai font
 		;
 		mov	dx,CONFIG_REG_2 	;SET CONFIG REG.2
-		mov	al,20h			
+		mov	al,20h
 		out	dx,al
 		jmp	short $+2
 
@@ -956,7 +956,7 @@ change_page_tga	proc	near
 
 		call	dds_bios
 		assume	ds:bios_data
-		
+
 		push	ax		;save page
 		cmp	dh,THAI_VIDEO
 		je	change_page_tga_1
@@ -966,34 +966,34 @@ change_page_tga	proc	near
 		;
 		call	init_norm_screen_tga
 		pop	ax
-		mov	active_page,al			
-		mov	cx,crt_len			
+		mov	active_page,al
+		mov	cx,crt_len
 
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	crt_start,ax			
-		mov	cx,ax				
-		sar	cx,1				
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	crt_start,ax
+		mov	cx,ax
+		sar	cx,1
 		call	set_crt_start_tga
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,cursor_posn[bx]
 		call	set_real_cursor_posn_tga
 		jmp	change_page_tga_x
 
 change_page_tga_1:
 		call	init_thai_screen_tga
 		pop	ax
-		mov	active_page,al			
-		mov	cx,crt_len			
-		cbw					
-		mov	bx,ax			;save page				
-		mul	cx				
-		mov	crt_start,ax			
+		mov	active_page,al
+		mov	cx,crt_len
+		cbw
+		mov	bx,ax			;save page
+		mul	cx
+		mov	crt_start,ax
 
-		shl	bx,1			;get cursor from page				
-		mov	ax,cursor_posn[bx]		
+		shl	bx,1			;get cursor from page
+		mov	ax,cursor_posn[bx]
 		call	set_real_cursor_posn_tga
 
 change_page_tga_x:
@@ -1049,7 +1049,7 @@ init_norm_screen_tga	proc	near
 		call	init_norm_tga
 
 		mov	cx,crt_start
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_tga
 
 		xor	bh,bh
@@ -1149,7 +1149,7 @@ vertical_retrace_tga	proc	near
 		push	ax
 		push	dx
 		mov	dx,MDA_STATUS
-		
+
 in_v_retrace_tga:
 		;	See if already in retrace
 		;
@@ -1179,7 +1179,7 @@ init_norm_mode_tga	proc	near
 		push	bp
 		push	ds
 
-		mov	al,00h			;turn off text screen 
+		mov	al,00h			;turn off text screen
 		mov	dx,MDA_MODE
 		out	dx,al
 
@@ -1197,7 +1197,7 @@ init_norm_mode_tga	proc	near
 		;	Select page 0
 		;
 		mov	cx,0
-		sar	cx,1				
+		sar	cx,1
 		call	set_crt_start_tga
 
 		mov	ax,cursor_posn
@@ -1205,7 +1205,7 @@ init_norm_mode_tga	proc	near
 
 		mov	cx,cursor_mode
 		call	set_cursor_type_tga
-		
+
 		call	vertical_retrace_tga
 
 		mov	al,29h				;turn on text screen
@@ -1230,7 +1230,7 @@ init_thai_gr_tga	proc	near
 		push	es
 		push	bx
 
-		mov	al,00h			;turn off text screen 
+		mov	al,00h			;turn off text screen
 		mov	dx,MDA_MODE
 		out	dx,al
 
@@ -1287,4 +1287,3 @@ change_screen_tga	endp
 
 code	ends
 end
-

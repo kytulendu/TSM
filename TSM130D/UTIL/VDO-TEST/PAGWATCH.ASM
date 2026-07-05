@@ -1,7 +1,7 @@
 POST1		=	( 0*80 + 70 )*2
 POST2		=	POST1 + 10
 
-bios_data	segment at 40h 
+bios_data	segment at 40h
 		org	49h
 crt_mode	db	?		;Current crt mode
 crt_cols	dw	?		;Number of column on screen
@@ -50,7 +50,7 @@ test_page	proc	near
 		push	bp
 		push	ds
 		push	es
-		
+
 		mov	ax,cs
 		mov	ds,ax
 		assume	ds:code
@@ -67,7 +67,7 @@ test_page	proc	near
 		mov	di,ax
 		mov	ax,POST1		;at
 		call	show_hex
-		
+
 		mov	di,cs:real_page_offset	;show offset
 		mov	ax,POST2		;at
 		call	show_hex
@@ -128,7 +128,7 @@ show_1		proc	near
 		mov	ah,70h		;rev attr
 		mov	es:[di],ax
 		add	di,2
-		ret		
+		ret
 show_1		endp
 
 show_2		proc	near
@@ -155,7 +155,7 @@ show_hex	proc	near
 		mov	dx,di	;hex
 		mov	di,ax	;addr
 		add	di,cs:real_page_offset
-		
+
 		mov	ax,cs:crt_seg
 		mov	es,ax
 		call	show_2	;clear
@@ -166,16 +166,16 @@ show_hex	proc	near
 		mov	al,dh
 		shr	al,cl
 		call	show_1
-				
+
 		; 2 nibble
 		mov	al,dh
 		call	show_1
-		
+
 		; 3 nibble
 		mov	al,dl
 		shr	al,cl
 		call	show_1
-				
+
 		; 4 nibble
 		mov	al,dl
 		call	show_1
@@ -230,5 +230,3 @@ set_port:
 start		endp
 code		ends
 		end	start
-
-

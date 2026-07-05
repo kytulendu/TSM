@@ -38,4 +38,3 @@ struct tgets_arg {
 #define OA2	18		/* overaccent, TUNTKHAT		*1*/
 
 /**/
-

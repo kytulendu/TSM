@@ -4,7 +4,7 @@ Title	Video Thai Font 8x14
 ;
 ;	Program 	: V-FP8X14.ASM
 ;	Module		: Vido Thai 8x14 Font for TGA PLUS
-;	Purpose 	: 
+;	Purpose 	:
 ;
 ;	Written by	: Supoat Satirapiputkun
 ;	Start date	: November 24, 1989
@@ -3870,5 +3870,4 @@ font8x14_thai	label	byte
 	db	00000000b	; ........ 13
 fontseg	ends
 ;
-end		
-
+end

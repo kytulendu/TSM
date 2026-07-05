@@ -55,7 +55,7 @@ subttl		Get_TSM2_protection_number
 ;		 Check_TSM2_proction_number. these two functions are undocumented
 ;		 in TSM functions call reference.
 ;
-;	Input  : AH = _TSM_MUX_NUM2 (0E8h)	
+;	Input  : AH = _TSM_MUX_NUM2 (0E8h)
 ;	 	 AL = TSM2 function number (01h)
 ;
 ;	Return : AH = ERR_NONE
@@ -69,7 +69,7 @@ check_ret_DX	dw	0
 Get_TSM2_protection_number	proc	near
 		assume	ds:code
 		;
-		;	Make protection number	
+		;	Make protection number
 		;
 		mov	ax,check_ret_BX
 		mov	[bp].p_bx,ax
@@ -225,7 +225,7 @@ tsm2_entry_1:	;
 		;
 		cmp	al,01h			;AL = subfunction
 		jne	tsm2_entry_e		;bad channel
-		call	Get_TSM2_protection_number	
+		call	Get_TSM2_protection_number
 		jmp	tsm2_entry_w
 
 tsm2_tos_1:	;
@@ -267,6 +267,3 @@ tsm2_entry	endp
 
 code	ends
 	end
-
-
-

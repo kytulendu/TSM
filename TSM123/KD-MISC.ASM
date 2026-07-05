@@ -71,7 +71,7 @@ ccDelay1  proc  near
 
 	mov    cx,00eeh
 
-d1_1:	
+d1_1:
     loop   d1_1
 
 	pop    cx
@@ -138,7 +138,7 @@ ccMakeSound  proc  near
     mov    ax,dx
     call   ccSound
     mov    ax,cx
-    call   ccDelay               
+    call   ccDelay
     call   ccNoSound
     pop    ax
 
@@ -169,7 +169,7 @@ ccSoundError endp
 
 ;****************************************************************************
 ; Set Interrupts Vector :- Hook interrupt to DOS
-; Input 
+; Input
 ;   DS:DX	new interrupt vector
 ;   AL    interrupt number
 ; Return
@@ -188,7 +188,7 @@ ccSetVectorInt  endp
 
 ;****************************************************************************
 ; Get Interrupts Vector :- Read interrupt vector from DOS
-; Input   
+; Input
 ;   AL    interrupt number to get
 ; Return
 ;   ES:BX	interrupt vector
@@ -205,6 +205,4 @@ ccGetVectorInt  proc  near
 ccGetVectorInt  endp
 
 Codesg  ends
-        end  
-
-
+        end

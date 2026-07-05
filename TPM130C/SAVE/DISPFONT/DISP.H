@@ -1,5 +1,5 @@
 /* ------------------------------------;
- *                                     ;            
+ *                                     ;
  *-------------------------------------*/
 typedef  unsigned int   USHORT;
 typedef  unsigned char  UCHAR;
@@ -22,11 +22,10 @@ typedef  struct   _HD_CHARSET  {
  *=================*/
 typedef  struct  _NDX_TBL  {
          UCHAR    lft_spac;            /*  left space          */
-		 UCHAR    body_wid;            /*  body width          */                               
+		 UCHAR    body_wid;            /*  body width          */
 		 UCHAR    right_spac;          /*  right space         */
 		 USHORT   pattn_addr;          /*  pattern address LSB */
 		 }NDX_TBL;
 
 /*  DATA AREA  *
  *=============*/
-

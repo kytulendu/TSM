@@ -75,7 +75,7 @@ char *argv[];
 			read_size = stream_size - foffset;
 		else
 			read_size = BUFSIZE;
-			
+
 		write_status("Converting bytes = %ld ",foffset);
 		xfread(input_stream,inbufptr,read_size);
 		output_size = cut_control(inbufptr, outbufptr, read_size);
@@ -93,4 +93,3 @@ char *argv[];
 	printf("Wrong duplicate vowel found = %ld\n",sum_dup_error);
 
 }
-

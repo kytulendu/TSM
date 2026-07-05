@@ -6,7 +6,7 @@
 ;	By	: Chuchart Chaiboonruang
 ;
 ;	Usage   : DELAY  [/C=nnnn] [/D]
-;	
+;
 ;		  Switches
 ;			/C=nnnn	Set delay count
 ;				where nnnn is an integer between 1 and 9999
@@ -62,10 +62,10 @@ GET_VECTOR		equ	35h	;Get interrupt vector
 MEM_DEALLOC		equ	49h	;Free alocated memory
 TERMINATE		equ	4Ch	;Terminate process
 
-TIMER_INT		equ	08h	;Timer    
-KB_IO			equ	16h	;Keyboard 
+TIMER_INT		equ	08h	;Timer
+KB_IO			equ	16h	;Keyboard
 KB_READ			equ	0
-PRINTER_INT		equ	17h	;Printer  
+PRINTER_INT		equ	17h	;Printer
 MUX_INT			equ	2fh
 
 old_int_timer	dd	?
@@ -417,7 +417,7 @@ cs_done:
 	clc
 	jmp	cs_ret
 
-cs_error:	
+cs_error:
 	pop	ax
 	pop	cx
 cs_error2:
@@ -558,7 +558,7 @@ dc_have_cmmd_tail:
 	call	uppercase_string
 	call	get_key_char
 	pop	si
-	jc	dc_cmmd_tail_err	      	
+	jc	dc_cmmd_tail_err
 
 	cmp	al, DEACTIVATE_SWITCH	; DEACTIVATION SWITCH?
 	jne	dc_try_delay_count
@@ -579,7 +579,7 @@ dc_decode_next_para:
 dc_ok_ret:
 	clc
 	jmp	dc_ret
-		
+
 dc_cmmd_tail_err:
 	lea	dx, installed_mssg
 	call	display_mssg
@@ -772,7 +772,3 @@ init_install_2:
 
 code		ends
 		end	begin
-
-
-	     	
-

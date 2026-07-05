@@ -70,7 +70,7 @@ SUMMARY OF EXTEND FUNCTIONS
 
 Summary of Extend Functions
 
-Clipper Type	C Prototype				 		ASM 
+Clipper Type	C Prototype				 		ASM
 -----------------------------------------------------
 character     	char	*_parc(int [,int]) 		__PARC
 date			char	*_pards(int [,int])		__PARDS
@@ -191,7 +191,7 @@ CLIPPER arrfunc() 		/* specify CLIPPER */
 
 Note: The use of cprintf() above is for demonstration purposes
 only.  We recommend that all terminal I/O be done through
-Clipper. 
+Clipper.
 
 
 Compiling and Linking Your C Code
@@ -244,7 +244,7 @@ array			=	ARRAY
 
 Predefined C Interface Macros
 
-EXTEND.H Macro		Defined as 
+EXTEND.H Macro		Defined as
 -------------------------------
 PCOUNT				(_parinfo(0))
 ISCHAR(order)		(_parinfo(order) & CHARACTER)
@@ -281,11 +281,11 @@ void 		*_exmback(pointer, bytes)
 unsigned char	*pointer;		Pointer from _exmgrab()
 unsigned int	bytes;		Size passed to _exmgrab()
 
-Description: 
+Description:
 
-_exmback() releases the memory allocated by _exmgrab(). 
+_exmback() releases the memory allocated by _exmgrab().
 Note that the same pointer and size used in _exmgrab must be
-passed as parameters.  
+passed as parameters.
 
 Example:
 
@@ -313,7 +313,7 @@ unsigned char	*_exmgrab(bytes)
 
 unsigned int	bytes;	Requested amount of memory
 
-Description: 
+Description:
 
 _exmgrab() allocates an amount of memory in bytes.  If
 successful, it returns a char pointer to the allocated space in
@@ -341,7 +341,7 @@ char		*_parc(order, index)
 int		order;	Placement in actual parameter list
 int		index;	Array element index
 
-Description: 
+Description:
 
 _parc() is used for getting a character parameter from Clipper.
 If passed by value the copy is char *.  If passed by reference,
@@ -361,7 +361,7 @@ int		_parclen(order, index)
 int		order;	Placement in actual parameter list
 int		index;	Array element index
 
-Description: 
+Description:
 
 _parclen() returns the length of a given string.  It is used
 primarily with respect to CHR(0).  This has two uses:
@@ -384,7 +384,7 @@ Syntax Usage:
 
 int		_parcsiz(order, index)
 
-int		order;	Placement in actual parameter list 
+int		order;	Placement in actual parameter list
 int		index;	Array element index
 
 Description:
@@ -405,10 +405,10 @@ Syntax Usage:
 
 char		*_pards(order, index)
 
-int		order;	Placement in actual parameter list 
+int		order;	Placement in actual parameter list
 int		index;	Array element index
 
-Description: 
+Description:
 
 _pards() gets a date parameter from Clipper and returns a char *
 in the form YYYYMMDD.  Note that there is only one _pards()
@@ -428,9 +428,9 @@ int		_parinfa(order, index)
 
 int		order;		Placement of the array in parameter
 list
-int		index;		Array element index 
+int		index;		Array element index
 
-Description: 
+Description:
 
 _parinfa() returns type of an array element and is used for
 parameter type-checking.  Since Clipper arrays can have mixed
@@ -472,7 +472,7 @@ for (x = 1; x <= _parinfa(1, 0); ++x)
 
 _parinfo()
 
-Parameter type checking 
+Parameter type checking
 
 Syntax Usage:
 
@@ -482,8 +482,8 @@ int		_parinfo(order)
 
 int		order; 	Placement in list of
 				parameters to type-check
-						 
-Description:  
+
+Description:
 
 _parinfo() is used to test the type of a passed parameter.
 _parinfo(0) returns the number of parameters passed and
@@ -503,7 +503,7 @@ following:
 #define WORD		128
 #define ARRAY		512
 
-Example: 
+Example:
 
 The following user-defined C function, cfunc(), recieves four
 parameters from Clipper, a character type, a numeric, a logical,
@@ -544,7 +544,7 @@ int		_parl(order, index)
 int		order;	Placement in actual parameter list
 int		index;	Array element index
 
-Description: 
+Description:
 
 _parl() gets a logical parameter from Clipper and converts it to
 int where (1 = .T. and 2 = .F.).
@@ -561,10 +561,10 @@ Syntax Usage:
 
 double	_parnd(order, index)
 
-int		order;	Placement in actual parameter list 
+int		order;	Placement in actual parameter list
 int		index;	Array element index
 
-Description: 
+Description:
 
 _parnd() gets a numeric parameter from Clipper and converting it
 to double.
@@ -580,10 +580,10 @@ Syntax Usage:
 
 int		_parni(order, index)
 
-int		order;	Placement in actual parameter list 
+int		order;	Placement in actual parameter list
 int		index;	Array element index
 
-Description: 
+Description:
 
 _parni() gets a numeric parameter from Clipper converting it to
 int.
@@ -599,10 +599,10 @@ Syntax Usage:
 
 long		_parnl(order, index)
 
-int		order;	Placement in actual parameter list 
+int		order;	Placement in actual parameter list
 int		index;	Array element index
 
-Description: 
+Description:
 
 _parnl() gets a numeric parameter from Clipper converting it to
 long.
@@ -619,7 +619,7 @@ Syntax Usage:
 
 void		_ret(void)
 
-Description: 
+Description:
 
 _ret() has no Clipper return value.  This is useful so you can
 execute a C function using the DO command as if it were a
@@ -709,7 +709,7 @@ Syntax Usage:
 
 void		_retnd(x);
 
-double	x;		Numeric expression 
+double	x;		Numeric expression
 
 Description:
 
@@ -822,7 +822,7 @@ The following is a shell of a typical Clipper user-defined
 function written in assembly language that demonstrates these
 rules:
 
-PUBLIC 	<func_name>		
+PUBLIC 	<func_name>
 ;
 EXTRN	<extend_func>:FAR
 ;
@@ -831,10 +831,10 @@ DGROUP GROUP	<data_seg>
 ;
 ;	<your data declarations>
 ;
-<data_seg>	ENDS				
+<data_seg>	ENDS
 ;
 ;
-<code_seg>	SEGMENT 'CODE'	
+<code_seg>	SEGMENT 'CODE'
 			ASSUME cs:<code_seg>, ds:DGROUP
 
 <func_name>	PROC FAR
@@ -866,7 +866,7 @@ clears a region of the screen.
 In Clipper:
 
 Clearit(10, 10, 20, 60)
-	
+
 In assembly language:
 
 PUBLIC Clearit	; Declare as public.
@@ -905,7 +905,7 @@ CLEARIT	PROC	FAR		; Start of process.
 	call __PARNI		; Call Clipper.
 	add	sp,2			; Restore stack.
 	mov	top, al		; Assign parameter to top.
-	
+
 	mov	ax,2		; Repeat process for next parameter.
 	push	ax
 	call __PARNI
@@ -923,11 +923,11 @@ CLEARIT	PROC	FAR		; Start of process.
 	call __PARNI
 	add	sp,2
 	mov	right,al		; Assign to right.
-	
+
 	mov	ch,top		; Place coordinates in CX:DX.
-	mov	cl,left		
-	mov	dh,bottom		
-	mov	dl,right		
+	mov	cl,left
+	mov	dh,bottom
+	mov	dl,right
 
 	mov	ax,0600h		; Request roll up service.
 	mov	bh,07		; Normal attribute.
@@ -1634,7 +1634,7 @@ Argument:
 <expN> is the value to return to a Clipper logical value where 0
 is false (.F.) and 1 is true (.T.).
 
-Description: 
+Description:
 
 Passes back to Clipper a word value as a logical value.
 
@@ -1714,94 +1714,92 @@ SUMMARY OF CHANGES FROM AUTUMN '86
 This section briefly summarizes the differences between the
 Autumn '86 version of Clipper and the Summer '87 version for
 both the C and Assembler Extend System interfaces.
- 
+
 The C Interface
- 
+
 1. C extend functions must now be defined using the CLIPPER macro
    or declaring the function "void pascal."  For example:
- 
+
 Autumn '86:
-	
+
 	c_routine() {
- 
+
  			   }
- 
- Summer '87:
+
+Summer '87:
 
 	CLIPPER c_routine() {
- 
+
  			   }
- 
- 2. Extend functions must all now be preceded with an underscore
-    (_) character.  For example:
- 
- 
+
+2. Extend functions must all now be preceded with an underscore
+   (_) character.  For example:
+
+
  	Autumn '86:
 				parni(1)
                 parinfa(2, 1)
                 ret()
- 	
- 
+
+
  	Summer '87:
 				_parni(1)
                 _parinfa(2, 1)
                 _ret()
- 
- The Assembler Interface
- 
- 1. Refernces to Extend functions must now be preceded with an
-    extra underscore (_) character.
- 
- 
+
+The Assembler Interface
+
+1. Refernces to Extend functions must now be preceded with an
+   extra underscore (_) character.
+
+
  	Autumn '86:   call _PARNI
                   call _PARC
                   call _RETNI
                   call _RET
- 
+
  	Summer '87:  call __PARNI
                  call __PARC
                  call __RETNI
                  call __RET
- 
- 
- 2. For some of the __PAR functions, the receiving registers have
-    changed and how they're received have also changed.
- 
+
+
+2. For some of the __PAR functions, the receiving registers have
+   changed and how they're received have also changed.
+
     __PARC
- 
+
     	Autumn '86: Received parameter in AX:BX (segment:offset) by
        reference.
- 
+
     	Summer '87: Receives the pased parameter in DX:AX
        (segment:offset) by reference.
- 
- 
+
+
     __PARNL
- 
+
     	Autumn '86: Received parameter in AX:BX passed by value.
- 
+
     	Summer '87: Receives parameter in DX:AX passed by value.
- 
- 
+
+
     __PARND
- 
+
     	Autumn '86: Received parameter in AX:BX:CX:DX passed by
        value.
- 
+
     	Summer '87: Receives parameter in DX:AX (segment:offset)
        passed by reference.
- 
- 
+
+
     __PARDS
- 
+
     	Autumn '86: Received parameter in AX:BX (segment:offset)
        passed by reference.
- 
+
     	Summer '87: Receives parameter in DX:AX (segment:offset)
        passed by reference.
- 
- 
- Note: Some of the macros in EXTENDA.MAC have also changed.  If
- you INCLUDE this file, please examine the changes first.
- 
-
+
+
+Note: Some of the macros in EXTENDA.MAC have also changed.  If
+you INCLUDE this file, please examine the changes first.

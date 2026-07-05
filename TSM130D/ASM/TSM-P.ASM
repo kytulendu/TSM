@@ -5,13 +5,13 @@ TITLE	TSM-P.ASM --- THAI PRINTER DRIVER MANAGER MODULE OF THAI SYSTEM MANAGER.
 ;	PROGRAM : TSM-P.ASM
 ;	PURPOSE : A Thai printer manager for TSM.
 ;
-;	WRITTEN BY	:	
+;	WRITTEN BY	:
 ;	WRITTEN FOR	: 	SAHAVIRIYA OA GROUP
 ;	DATE STARTED	:	SEPT 14, 1987
 ;	LAST UPDATED	:	April 19,1990
 ;	ENVIRONMENT	:	DOS 3.XX
-;	INTERRUPTS CHANGED:	
-;				
+;	INTERRUPTS CHANGED:
+;
 ;	RELATED INTERRUPT:	INT 2FH
 ;	OTHER MODULES	:	TSM-S.ASM --- SYSTEM FUNCTIONS MODULE
 ;				TSM-V.ASM --- THAI VIDEO MANAGER MODULE.
@@ -74,7 +74,7 @@ pcb	label	byte
 	db	?		;Line spacing
 	db	?		;Inter-line spacing
 	db	0		;Font : Roman
-	db	?		;Character table 
+	db	?		;Character table
 	db	0		;International character set : USA
 	dw	0		;Print style : Normal
 	db	0		;Color : black
@@ -123,7 +123,7 @@ dpcb	label	byte
 	db	?		;Line spacing
 	db	?		;Inter-line spacing
 	db	0		;Font : Roman
-	db	?		;Character table 
+	db	?		;Character table
 	db	0		;International character set : USA
 	dw	0		;Print style : Normal
 	db	0		;Color : black
@@ -211,7 +211,7 @@ deactivate_TPM	proc	near
 dt_0:
 	xor	di, di			;index to PCB table.
 	mov	cx, 3			;loop counter.
-	xor	al, al			;Used al to indicate # drivers 
+	xor	al, al			;Used al to indicate # drivers
 					;deactivated in a pass
 dt_1:
 	push	ax
@@ -405,7 +405,7 @@ check_driver_status	endp
 ;	Purpose: Copy operating parameters of a src PCB to a dst PCB
 ;	Input:	DS:SI <-- ptr to source PCB
 ;		ES:DI <-- ptr to destination PCB
-;	Note:	A value of -1 in source PCB indicate that the entry is to be 
+;	Note:	A value of -1 in source PCB indicate that the entry is to be
 ;		skipped.
 ;===========================================================================
 copy_PCB_para	proc	near
@@ -702,7 +702,7 @@ Page
 ;	12AH	RX80L
 ;	12BH	RX80FTPL
 ;	12CH	RX100L
-;	
+;
 ;	141H	LX80
 ;	142H	FX80
 ;	143H	FX85
@@ -715,9 +715,9 @@ Page
 ;	14AH	RX80
 ;	14BH	RX80FTP
 ;	14CH	RX100
-;	
+;
 ;	;	NON EPSON PRINTERS
-;	
+;
 ;	161H	C. ITOH CI3500 (Model 20)
 ;	162H	COMPUPRINTER
 ;	163H	KIENZLE PASSBOOK PRINTER
@@ -732,7 +732,7 @@ Page
 ;	186H	GENICOM
 ;	187H	LQ1500B		; BAY'S 15 CPI
 ;	188h	LQ1500P		; PTT's (sup/sub)
-;	
+;
 ;	===================================
 ;		   TSM's DRIVERS
 ;	===================================
@@ -743,7 +743,7 @@ Page
 ;	204h	LQ2500T
 ;	205h	SEIKO_T
 ;	206h	LQ1050T
-;	
+;
 ;	301H	LX80T		;EPSON 9-PIN'S
 ;	302H	LX800T
 ;	303H	FX80T
@@ -757,13 +757,13 @@ Page
 ;	30BH	RX80T
 ;	30CH	RX80FTPT
 ;	30DH	RX100T
-;	
+;
 ;	;	NON EPSON PRINTERS
-;	
+;
 ;	401H	CI3500T (C. ITOH Model 20)
-;	
-;	;	LASER PRINTERS 
-;	
+;
+;	;	LASER PRINTERS
+;
 ;	501H	GQ3500T
 ;============================================================================
 
@@ -791,7 +791,7 @@ Page
 ;		 identify itself to TSM so that TSM will know of its existence.
 ;		 Initialize the driver's printer control blocks and operating parameters
 ;		 from TSM's printer control blocks and operating parameters.
-;		 A printer driver has 2 control blocks --- printer control block (PCB) 
+;		 A printer driver has 2 control blocks --- printer control block (PCB)
 ;		 and default printer control block (DPCB).
 ;
 ;	Input:	AH = e7h  -> TSM mux #
@@ -850,7 +850,7 @@ Subttl		Deactivate thai printer driver
 Page
 ;============================================================================
 ;
-;	P_deactivate_thai_printer_driver 
+;	P_deactivate_thai_printer_driver
 ;
 ;	Purpose: Notify TPM that an active printer driver is about to be deactivated.
 ;		 Change entries in TPM's PCB table to reflect new status.
@@ -1009,7 +1009,7 @@ Page
 ;		    TSM printer driver.
 ;		 2) To set the operational parameters of an active TSM printer driver.
 ;		    Values in source PCB will be copied to driver's PCB.
-;		    Control strings will be sent to printer to set 
+;		    Control strings will be sent to printer to set
 ;		    its operation to match the values in source PCB.
 ;
 ;	Input:	AH = e7h  -> TSM mux #
@@ -1020,7 +1020,7 @@ Page
 ;	case:	BL = 0	  -> Get printer control block
 ;			     To obtain current operational parameters of an active
 ;			     TSM printer driver.
-;			
+;
 ;			     Return: AH = error code
 ;				     ES = segment of driver's PCB.
 ;				     DI = offset of driver's PCB.
@@ -1334,14 +1334,3 @@ P_set_init_string	endp
 
 code	ends
 	end
-
-
-
-
-
-
-
-
-
-
-
