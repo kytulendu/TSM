@@ -52,7 +52,7 @@ _OBJ_EXE	= tlink $(_LNK)
 !ELSE
 _ASM		= /i$(PINC)
 _DEF		= /dPD=$(PRODUCT)
-_LNK		= 
+_LNK		= /exepack
 _ASM_OBJ 	= masm $(_ASM) $(_DEF) $(?R), $@;
 _ASM_OBJd 	= masm $(_ASM) $(_DEF) $(?R), $@;
 _OBJ_EXE	= link $(_LNK)
