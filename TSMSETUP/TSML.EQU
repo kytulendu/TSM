@@ -1,0 +1,47 @@
+; NAME		TSM/l common definitions
+; CREATE	NOV.25/87 -- VI S.prasit
+.XLIST
+; FILE		tsml.equ (asm)
+; PROJECT	Thai System Manager
+; RELATE	tsmlib.h
+; SYSTEM	MS-DOS 3.20
+; REQUIRE	AT8708 char-set
+; USE		masm
+; MAKE		include
+; REMARK
+;	1	depends on TSM (VDO), also defined in tsmlib.h
+;;
+NUL		equ	0
+
+MUX_INT		equ	2fH	; multiplexer interrupt#
+TSML_XLEVEL	equ	-1	; errorlevel on exit when error
+
+VDO_ARG STRUC								;1
+ vdo_handle	db	?	; BYTE
+ vdo_mode	db	?	; BYTE
+ vdo_option	dw	?	; WORD
+VDO_ARG ENDS
+
+; cxlat return-value
+
+ALL	equ 1
+ETC	equ 4
+TX1	equ 3		; Thai exception 1, forbid all
+TX2	equ 2		; Thai exception 2, forbid UV
+FV1	equ 5		; forevowel
+FV2	equ 6		; forevowel, tall
+BV1	equ 7		;/
+BV2	equ 8		; backvowel
+BV3	equ 9		;\
+UV1	equ 10		;/ undervowel
+UV2	equ 11		;\
+OV1	equ 12		;/ overvowel
+OV2	equ 13		;\
+TA1	equ 14		; tonal accent
+TA2	equ 15		; MI_8
+UAC	equ 16		; underaccent, PINTU
+OA1	equ 17		; overaccent, NIKAHIT
+OA2	equ 18		; overaccent, TUNTKHAT
+
+.LIST
+
