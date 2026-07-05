@@ -21,6 +21,8 @@ Required
 
 Put it to root, something like D:\PRJ_TSM
 
+Run `DEVENV.BAT` to setup the environment.
+
 Source code use TIS-620 character encoding, tab size 8.
 
 ## Directory Information
@@ -43,13 +45,17 @@ Compile using MM.BAT
 
 ### NV
 
-Note Viewer.
+Note Viewer v1.0
+
+Compile using M.BAT
 
 ### PRODUCT
 
 Store compiled software.
 
 ### TPM130C
+
+Thai Printer Driver v1.30C
 
 Thai System Manager for DOS printer driver.
 
@@ -61,7 +67,7 @@ Thai System Manager for DOS printer driver.
 
 ### TSM123
 
-Thai System Manager for 1-2-3.
+Thai System Manager for 1-2-3 v1.0
 
 For use with Lotus 1-2-3 Release 2.3 Thai Edition.
 
@@ -69,7 +75,7 @@ Compile using BUILD.BAT
 
 ### TSM130D
 
-Thai System Manager for DOS TSR.
+Thai System Manager for DOS v1.30D1
 
         1.BAT       Link TSMVGA
         L.BAT       Link all TSM
@@ -93,6 +99,12 @@ Compile using M.BAT or MDEBUG.BAT
 Thai System Manager for DOS setup.
 
 Compile using M.BAT
+
+### VBTHAI
+
+Thai Video Bitmap Interface Unit v1.03
+
+Thai graphic library for Turbo C and Turbo Pascal.
 
 ### WSERIAL
 
