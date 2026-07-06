@@ -190,12 +190,10 @@ const CHOICE
     { 0x1501, "TNW1LJ2.com", "LaserJet(Catridge)" },
     { 0x1501, "TSF1PDJ.com", "DeskJet(Soft Font)" },
     /* BAYTSM */
-    { 0x1802, "bp-5780t.com", "Seikosha BP-5780"},
-    { 0x1603, "bp-7800t.com", "Seikosha BP-7800"},
-    { 0x1503, "p-5300t.com" , "NEC P-5300"},
-    { 0x1503, "p-6300t.com" , "NEC P-6300"},
-    { 0x1503, "p-7300t.com" , "NEC P-7300"},
-    { 0x1501, "TSF1IBM.com" , "IBM 4019/4029/4039"}
+    { 0x1802, "bp5780t.com", "Seikosha BP5780"},
+    { 0x1603, "bp7800t.com", "Seikosha BP7800"},
+    { 0x1503, "neclqt.com", "NEC P5300/P6300/P7300"}, /* same driver code as lq1050t */
+    { 0x1501, "TSF1IBM.com", "IBM 4019/4029/4039"}, /* same driver code as TSF1LJ2 */
 
     },
  *prt_drvs[] = {
@@ -209,8 +207,6 @@ const CHOICE
     &prt_drv[20],
     &prt_drv[21],
     &prt_drv[22],
-    &prt_drv[23],
-    &prt_drv[24],
 
     NULL },
 
