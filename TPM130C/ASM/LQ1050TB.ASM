@@ -93,6 +93,10 @@ include	tpm.inc
 ;
 ;****************************************************************************
 
+IFDEF TESTBP
+	extrn head_extend_seq:byte , add_to_xmit_buff:near
+ENDIF
+
 code    segment	para	public	'code'
 	assume  cs:code,ds:code
 	org	100h
@@ -361,15 +365,30 @@ change_pos_table	dw	offset cr_proc,offset lf_proc,offset ff_proc
 ;	ESC '7'				enable upper ctrl codes
 ;	ESC 't' n			select char table
 
+IFDEF   TESTBP
+;       ESC 7CH 60H N M CODE            EXTENDED CODE FOR BP-7800
+;                        11                 BEGIN CODE
+;                        12                  END CODE
+ENDIF
+
 graphic_cmmd_code_tbl	  db	'@*KLYZ?·R&:%67t'
+IFDEF   TESTBP
+			  db    7Ch
+IN_EXTEND		  db	FALSE
+ENDIF
 GRAPHIC_COMMAND_TABLE_SZ  =     offset $ - offset graphic_cmmd_code_tbl
 graphic_command_length	  dw	0,?,?,?,?,?,2,0,1,?,3,1,1,0,1
+IFDEF   TESTBP
+			  dw    ?
+ENDIF
 GRAPHIC_STATE_TABLE_BIAS  =     offset $ - offset graphic_cmmd_code_tbl
 graphic_state_table	  dw	state_ESC_@, state_0, state_1, state_1, state_1
 			  dw	state_1, state_01, state_5,state_ESC_R
 			  dw	state_9, state_01, state_01
 			  dw	state_ESC_6, state_ESC_7,state_ESC_t
-
+IFDEF   TESTBP
+			  dw    state_extend
+ENDIF
 esc_seq_table1		db	'45EFGHMPSTWx-!krgw<\$q'
 ESC_SEQ_TABLE1_COUNT	=	offset $ - offset esc_seq_table1
 esc_seq_length_table	db	2,2,2,2,2,2,2,2,3,2,3,3,3,3,3,3,2,3,2,4,4,3
@@ -3010,7 +3029,13 @@ graphic_mode_detect_process	endp
 ;	RETURN: CY <-- AL should be stored in main buffer instead.
 ;===========================================================================
 graphic_process	proc	near
-	jmp	[graphic_state]
+;IFDEF	 TESTBP
+;	 push  bx
+;	 call	 [graphic_state]
+;	 pop	 bx
+;	 ret
+;ENDIF
+	jmp     [graphic_state]       ;disable for TESTBP
 
 state_0:
 	call	dump_main_buf_and_reinit	;in this state after ESC '*'.
@@ -3060,7 +3085,99 @@ state_ESC_@:
 	mov	[in_graphic_mode], FALSE	;ESC '@'
 	stc
 	ret
+IFDEF	TESTBP
+state_extend:
+	call    dump_main_buf_and_reinit        ;in this state after
+	call	printer
+	mov	[graphic_state],offset state_extend_n
+	clc                     ;have not complete
+	ret
+state_extend_n:
+	xor     ah,ah
+	mov     [graphic_data_count],ax
+	mov     [graphic_state],offset state_extend_256_n
+	clc
+	ret
+state_extend_256_n:
+	mov	ah,al
+	xor	al,ah
+	add	[graphic_data_count],ax
+	cmp	[graphic_data_count],1
+	je	extend_head_tail
 
+	mov     [graphic_state],offset state_extend_command
+	clc
+	ret
+state_extend_command:
+	cmp     al,0fh   ;zoom
+	je	extend_choose_zoom	     ;add other extend command
+	call	bypass_extend		     ;	       h e r e
+	dec	[graphic_data_count]
+	jz	extend_over
+	mov	[graphic_state],offset state_extend_kidnap
+	clc
+	ret
+state_extend_kidnap:
+	dec    [graphic_data_count]
+	jz     extend_over
+	clc
+	ret
+
+extend_choose_zoom:
+	call    extend_send_size
+	call	printer
+	;mov     [graphic_state],offset state_extend_last_ok
+	mov     [graphic_data_count],1
+     extend_over:
+	mov     byte ptr [in_graphic_mode],false
+	clc
+	ret
+
+bypass_extend   proc    near
+	call    extend_send_size
+	mov     al,12h
+	call	printer
+	push    si
+	lea	si,head_extend_seq
+	call	add_to_xmit_buff
+	pop     si
+	ret
+bypass_extend	endp
+
+extend_send_size        proc    near
+	push    ax
+	mov     ax,[graphic_data_count]
+	call	printer
+	mov	al,ah
+	call	printer
+	pop     ax
+	ret
+extend_send_size        endp
+
+extend_head_tail:
+	call	printer
+	mov     word ptr [graphic_state],offset state_head_tail
+	clc
+	ret
+state_head_tail:
+	cmp	al,11h
+	je      state_head
+	cmp	al,12h
+	je      state_tail
+	call	bypass_extend		;if not both is command
+	jmp  short extend_over		;	should get rid of
+
+state_head:
+	mov     [in_extend],true
+	jmp     short   extend_fence_to_print
+state_tail:
+	mov     [in_extend],false
+extend_fence_to_print:
+	call    extend_send_size
+	call	printer
+	jmp	short	 extend_over
+
+ENDIF
 state_1:
 	call	dump_main_buf_and_reinit	;in this state after
 						;ESC 'K' or 'Y'

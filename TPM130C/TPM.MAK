@@ -84,6 +84,7 @@ PLST2 =	$(POBJ)\PRTb.obj \
 #	$(PEXE)\lq800t.com \
 #	$(PEXE)\lq2500t.com \
     $(PEXE)\bp5780t.com \
+    $(PEXE)\bp7800t.com \
 	[EXIT]
 
 [INIT]	:
@@ -353,3 +354,21 @@ $(POBJ)\bp5780tj.obj : $(PASM)\lq1050tj.asm
 #$(POBJ)\bp5780tp.obj : $(PASM)\print17t.asm	; $(_ASM_OBJ:PRT=BP5780T)
 $(POBJ)\bp5780tp.obj : $(PASM)\print17t.asm
     tasm /zi $(_ASM) /dPD=$(PRODUCT) /dTPM=BP5780T $(PASM)\print17t, $(POBJ)\bp5780tp.obj;
+
+# ---- BP7800T --------------------------------------------------------------
+$(PEXE)\bp7800t.com	: $(PLST1:PRT=BP7800T)
+	$(_OBJ_EXE1:PRT=BP7800T)
+	$(_OBJ_EXE2:PRT=BP7800T)
+	$(_OBJ_EXE3:PRT=BP7800T)
+$(POBJ)\bp7800tb.obj : $(PASM)\lq1050tb.asm
+#    masm $(_ASM) /dPD=$(PRODUCT) /dTESTBP=OK /dTPM=BP7800T $(PASM)\lq1050tb.asm, $(POBJ)\bp7800tb.obj;
+    tasm /zi $(_ASM) /dPD=$(PRODUCT) /dTESTBP=OK /dTPM=BP7800T $(PASM)\lq1050tb.asm, $(POBJ)\bp7800tb.obj;
+$(POBJ)\bp7800tc.obj : $(PASM)\lq1050tc.asm
+#    masm $(_ASM) /dPD=$(PRODUCT) /dTESTBP=OK /dTPM=BP7800T $(PASM)\lq1050tc.asm, $(POBJ)\bp7800tc.obj;
+    tasm /zi $(_ASM) /dPD=$(PRODUCT) /dTESTBP=OK /dTPM=BP7800T $(PASM)\lq1050tc.asm, $(POBJ)\bp7800tc.obj;
+#$(POBJ)\bp7800tj.obj : $(PASM)\lq1050tj.asm	; $(_ASM_OBJ:PRT=BP7800T)
+$(POBJ)\bp7800tj.obj : $(PASM)\lq1050tj.asm
+    tasm /zi $(_ASM) /dPD=$(PRODUCT) /dTPM=BP7800T $(PASM)\lq1050tj, $(POBJ)\bp7800tj.obj;
+#$(POBJ)\bp7800tp.obj : $(PASM)\print17t.asm	; $(_ASM_OBJ:PRT=BP7800T)
+$(POBJ)\bp7800tp.obj : $(PASM)\print17t.asm
+    tasm /zi $(_ASM) /dPD=$(PRODUCT) /dTPM=BP7800T $(PASM)\print17t, $(POBJ)\bp7800tp.obj;

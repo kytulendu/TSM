@@ -130,7 +130,10 @@ public	paper_feed_data
 public	set_n_180_line_spacing_seq
 public	turn_off_underline_seq
 public	turn_on_underline_seq
-
+IFDEF	TESTBP
+	public head_extend_seq
+	public add_to_xmit_buff
+ENDIF
 ;---------------------- CONTROL CODE PROCESS VARS -------------------
 
 last_print_char_group	dw	GND
@@ -380,6 +383,107 @@ select_old_chr_style_seq	db	3,_ESC,'q'
 start_chr_style			db	0
 select_new_chr_style_seq	db	3,_ESC,'q'
 effective_chr_style		db	0
+
+IFDEF TESTBP
+head_extend_seq                 db     6,1bh           ;
+				db     7ch,60h
+				db     01h,0
+				db      11h
+
+tail_extend_seq                 db      6,1bh,7ch
+				db      60h,01h
+				db      0,12h
+
+head_ext_command                db      3,_ESC
+				db      7ch,60h
+
+set_zoom_ext_seq                db      4               ;100 %
+				db      02,0h
+				db     0fh,0h
+
+set_emulate_ext_seq             db      4               ;epson
+				db      02h,0,45h
+				db      0
+
+set_zero_ext_seq                db      4               ;no slash
+				db      02h,0,30h,0
+
+set_paper_feed_type_ext_seq     db      4               ;fanfold 0
+				db      02h,0,19,0h
+
+;set_line_space_ext_seq          db     4               ;code
+;                                db      02h,0,33h,0
+
+set_cr_ext_seq                  db      4               ;cr only
+				db      02h,0,35h,0
+
+set_lf_ext_seq                  db      4               ;cr + lf
+				db      02h,0,36h,1
+
+set_p_out_detect_ext_seq        db      4               ;detection disable
+				db      02h,0,38h,0
+
+set_page_length_ext_seq         db      5               ;fanfold & code
+				db      03h,0,43h,0,0
+
+set_multi_part_ext_seq          db      4               ;normal 1
+				db      02h,0,47h,0
+
+set_perforation_ext_seq         db      4               ;no skip
+				db      02h,0,4eh,0
+
+set_override_ext_seq            db      4               ;no
+				db      02h,0,4fh,0
+
+set_char_space_ext_seq          db      4               ;code
+				db      02h,0,50h,0
+
+set_nation_char_ext_seq         db      4               ;usa
+				db      02h,0,52h,0
+
+set_auto_scroll_ext_seq         db      4               ;no scroll
+				db      02h,0,53h,0
+
+set_print_direction_ext_seq     db      4               ;code
+				db      02h,0,55h,0
+
+;set_paper_width_ext_seq         db      4           ;
+;                                db      02h,0,57h,0
+
+set_ibm_agm_ext_seq             db      4           ;no
+				db      02h,0,59h,0
+
+set_label_mode_ext_seq          db      4           ;no
+				db      02h,0,5bh,0
+
+set_code_page_ext_seq           db      4           ;usa
+				db      02h,0,69h,0
+
+set_font_ext_seq                db      4           ;code
+				db      02h,0,6bh,0
+
+set_option_ext_seq              db      5           ;csf installed & disable
+				db      03h,0,6fh,0,0
+
+;set_tof_adjust_ext_seq          db      4           ;
+;                                db      02h,0,70h,?
+
+set_char_table_ext_seq          db      5           ;epson & italic
+				db      03h,0,74h,0,0
+
+;set_tabulation_ext_seq          db      4           ;code
+;                                db      02h,0,77h,?
+
+set_quality_ext_seq             db      4           ;code default lq
+				db      02h,0,78h,0
+
+set_invert_display_ext_seq      db      4           ;no
+				db      02h,0,79h,0
+
+set_display_lang_ext_seq        db      4           ;english
+				db      02h,0,7ah,0
+
+ENDIF
 
 ;******************************** code section *****************************
 ;
@@ -1467,7 +1571,26 @@ abx_ret:
 	pop	di
 	ret
 add_byte_to_xmit_buff	endp
-
+IFDEF   TESTBP
+;===========================================================================
+;        Add_Ext_to_xmit_buff
+;
+;        Purpose:Send extend code for BP-7800 to transmit buffer
+;                by calling add_to_xmit_buff and add extend code (1bh 7ch 60h)
+;                before and send input direct to add_to_xmit_buff
+;        Input:  DS:SI <-- point to source string
+;                                first byte is the length of string
+;        Return: None
+;===========================================================================
+add_ext_to_xmit_buff    proc    near
+	push    si
+	lea     si,head_ext_command
+	call    add_to_xmit_buff
+	pop     si
+	call    add_to_xmit_buff
+	ret
+add_ext_to_xmit_buff    endp
+ENDIF
 ;===========================================================================
 ;
 ;	Dump_xmit_buffer
@@ -1735,6 +1858,86 @@ init_from_PCB	proc	near
 	lea	si, init_str
 	call	add_to_xmit_buff
 
+IFDEF TESTBP
+	lea     si,head_extend_seq
+	call    add_to_xmit_buff
+
+	lea     si,set_zoom_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_emulate_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_zero_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_paper_feed_type_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_cr_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_lf_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_p_out_detect_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_page_length_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_multi_part_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_perforation_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_override_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_char_space_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_nation_char_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_auto_scroll_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_print_direction_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_ibm_agm_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_label_mode_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_code_page_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_font_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_option_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_char_table_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_quality_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_invert_display_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,set_display_lang_ext_seq
+	call    add_ext_to_xmit_buff
+
+	lea     si,tail_extend_seq
+	call    add_to_xmit_buff
+
+ENDIF
 ;;
 ;; if FX100T printer has no cut sheet command
 ;;

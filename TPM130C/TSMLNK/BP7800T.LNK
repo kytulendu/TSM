@@ -1,0 +1,6 @@
+TSMOBJ\bp7800tb.obj+
+TSMOBJ\bp7800tc.obj+
+TSMOBJ\bp7800tj.obj+
+TSMOBJ\bp7800tp.obj
+TSMEXE\bp7800t.exe
+nul;
