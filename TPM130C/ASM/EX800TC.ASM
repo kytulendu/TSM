@@ -388,103 +388,103 @@ select_double_height_seq	db	3,_ESC,'w'
 double_height_data		db	TURN_OFF
 
 IFDEF TESTBP
-HEAD_EXTEND_SEQ                 db     6,1BH           ;
-				db     7CH,60H
-				db     01H,0
-				db      11H
+head_extend_seq                 db     6,1bh           ;
+				db     7ch,60h
+				db     01h,0
+				db      11h
 
-TAIL_EXTEND_SEQ                 db      6,1BH,7CH
-				db      60H,01H
-				db      0,12H
+tail_extend_seq                 db      6,1bh,7ch
+				db      60h,01h
+				db      0,12h
 
-HEAD_EXT_COMMAND                db      3,_ESC
+head_ext_command                db      3,_ESC
 				db      7ch,60h
 
-SET_ZOOM_EXT_SEQ                db      4               ;100 %
+set_zoom_ext_seq                db      4               ;100 %
 				db      02,0h
-				db     0Fh,0h
+				db     0fh,0h
 
-SET_EMULATE_EXT_SEQ             db      4               ;EPSON
-				db      02H,0,45H
+set_emulate_ext_seq             db      4               ;epson
+				db      02h,0,45h
 				db      0
 
-SET_ZERO_EXT_SEQ                db      4               ;NO SLASH
-				db      02H,0,30H,0
+set_zero_ext_seq                db      4               ;no slash
+				db      02h,0,30h,0
 
-SET_PAPER_FEED_TYPE_EXT_SEQ     db      4               ;FANFOLD 0
-				db      02H,0,19,0H
+set_paper_feed_type_ext_seq     db      4               ;fanfold 0
+				db      02h,0,19,0h
 
-;SET_LINE_SPACE_EXT_SEQ          db     4               ;CODE
-;                                db      02H,0,33H,0
+;set_line_space_ext_seq          db     4               ;code
+;                                db      02h,0,33h,0
 
-SET_CR_EXT_SEQ                  db      4               ;CR ONLY
-				db      02H,0,35H,0
+set_cr_ext_seq                  db      4               ;cr only
+				db      02h,0,35h,0
 
-SET_LF_EXT_SEQ                  db      4               ;CR + LF
-				db      02H,0,36H,1
+set_lf_ext_seq                  db      4               ;cr + lf
+				db      02h,0,36h,1
 
-SET_P_OUT_DETECT_EXT_SEQ        db      4               ;DETECTION DISABLE
-				db      02H,0,38H,0
+set_p_out_detect_ext_seq        db      4               ;detection disable
+				db      02h,0,38h,0
 
-SET_PAGE_LENGTH_EXT_SEQ         db      5               ;FANFOLD & CODE
-				db      03H,0,43H,0,0
+set_page_length_ext_seq         db      5               ;fanfold & code
+				db      03h,0,43h,0,0
 
-SET_MULTI_PART_EXT_SEQ          db      4               ;NORMAL 1
-				db      02H,0,47H,0
+set_multi_part_ext_seq          db      4               ;normal 1
+				db      02h,0,47h,0
 
-SET_PERFORATION_EXT_SEQ         db      4               ;NO SKIP
-				db      02H,0,4EH,0
+set_perforation_ext_seq         db      4               ;no skip
+				db      02h,0,4eh,0
 
-SET_OVERRIDE_EXT_SEQ            db      4               ;NO
-				db      02H,0,4FH,0
+set_override_ext_seq            db      4               ;no
+				db      02h,0,4fh,0
 
-SET_CHAR_SPACE_EXT_SEQ          db      4               ;CODE
-				db      02H,0,50H,0
+set_char_space_ext_seq          db      4               ;code
+				db      02h,0,50h,0
 
-SET_NATION_CHAR_EXT_SEQ         db      4               ;USA
-				db      02H,0,52H,0
+set_nation_char_ext_seq         db      4               ;usa
+				db      02h,0,52h,0
 
-SET_AUTO_SCROLL_EXT_SEQ         db      4               ;NO SCROLL
-				db      02H,0,53H,0
+set_auto_scroll_ext_seq         db      4               ;no scroll
+				db      02h,0,53h,0
 
-SET_PRINT_DIRECTION_EXT_SEQ     db      4               ;CODE
-				db      02H,0,55H,0
+set_print_direction_ext_seq     db      4               ;code
+				db      02h,0,55h,0
 
-;SET_PAPER_WIDTH_EXT_SEQ         db      4           ;
-;                                db      02H,0,57H,0
+;set_paper_width_ext_seq         db      4           ;
+;                                db      02h,0,57h,0
 
-SET_IBM_AGM_EXT_SEQ             db      4           ;NO
-				db      02H,0,59H,0
+set_ibm_agm_ext_seq             db      4           ;no
+				db      02h,0,59h,0
 
-SET_LABEL_MODE_EXT_SEQ          db      4           ;NO
-				db      02H,0,5BH,0
+set_label_mode_ext_seq          db      4           ;no
+				db      02h,0,5bh,0
 
-SET_CODE_PAGE_EXT_SEQ           db      4           ;USA
-				db      02H,0,69H,0
+set_code_page_ext_seq           db      4           ;usa
+				db      02h,0,69h,0
 
-SET_FONT_EXT_SEQ                db      4           ;CODE
-				db      02H,0,6BH,0
+set_font_ext_seq                db      4           ;code
+				db      02h,0,6bh,0
 
-SET_OPTION_EXT_SEQ              db      5           ;CSF INSTALLED & DISABLE
-				db      03H,0,6FH,0,0
+set_option_ext_seq              db      5           ;csf installed & disable
+				db      03h,0,6fh,0,0
 
-;SET_TOF_ADJUST_EXT_SEQ          db      4           ;
-;                                db      02H,0,70H,?
+;set_tof_adjust_ext_seq          db      4           ;
+;                                db      02h,0,70h,?
 
-SET_CHAR_TABLE_EXT_SEQ          db      5           ;EPSON & ITALIC
-				db      03H,0,74H,0,0
+set_char_table_ext_seq          db      5           ;epson & italic
+				db      03h,0,74h,0,0
 
-;SET_TABULATION_EXT_SEQ          db      4           ;CODE
-;                                db      02H,0,77H,?
+;set_tabulation_ext_seq          db      4           ;code
+;                                db      02h,0,77h,?
 
-SET_QUALITY_EXT_SEQ             db      4           ;CODE DEFAULT LQ
-				db      02H,0,78H,0
+set_quality_ext_seq             db      4           ;code default lq
+				db      02h,0,78h,0
 
-SET_INVERT_DISPLAY_EXT_SEQ      db      4           ;NO
-				db      02H,0,79H,0
+set_invert_display_ext_seq      db      4           ;no
+				db      02h,0,79h,0
 
-SET_DISPLAY_LANG_EXT_SEQ        db      4           ;ENGLISH
-				db      02H,0,7AH,0
+set_display_lang_ext_seq        db      4           ;english
+				db      02h,0,7ah,0
 
 ENDIF
 
@@ -1559,7 +1559,7 @@ IFDEF   TESTBP
 ;===========================================================================
 add_ext_to_xmit_buff    proc    near
 	push    si
-	lea     si,HEAD_EXT_COMMAND
+	lea     si,head_ext_command
 	call    add_to_xmit_buff
 	pop     si
 	call    add_to_xmit_buff
@@ -1831,80 +1831,80 @@ init_from_PCB	proc	near
 	call	add_to_xmit_buff
 
 IFDEF TESTBP
-	lea     si,HEAD_EXTEND_SEQ
-	call    ADD_TO_XMIT_BUFF
+	lea     si,head_extend_seq
+	call    add_to_xmit_buff
 
-	lea     si,SET_ZOOM_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_zoom_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_EMULATE_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_emulate_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_ZERO_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_zero_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_PAPER_FEED_TYPE_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_paper_feed_type_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_CR_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_cr_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_LF_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_lf_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_P_OUT_DETECT_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_p_out_detect_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_PAGE_LENGTH_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_page_length_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_MULTI_PART_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_multi_part_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_PERFORATION_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_perforation_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_OVERRIDE_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_override_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_CHAR_SPACE_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_char_space_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_NATION_CHAR_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_nation_char_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_AUTO_SCROLL_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_auto_scroll_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_PRINT_DIRECTION_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_print_direction_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_IBM_AGM_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_ibm_agm_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_LABEL_MODE_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_label_mode_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_CODE_PAGE_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_code_page_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_FONT_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_font_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_OPTION_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_option_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_CHAR_TABLE_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_char_table_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_QUALITY_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_quality_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_INVERT_DISPLAY_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_invert_display_ext_seq
+	call    add_ext_to_xmit_buff
 
-	lea     si,SET_DISPLAY_LANG_EXT_SEQ
-	call    ADD_EXT_TO_XMIT_BUFF
+	lea     si,set_display_lang_ext_seq
+	call    add_ext_to_xmit_buff
 
 	lea     si,tail_extend_seq
 	call    add_to_xmit_buff
