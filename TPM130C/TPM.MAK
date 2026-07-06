@@ -85,6 +85,7 @@ PLST2 =	$(POBJ)\PRTb.obj \
 #	$(PEXE)\lq2500t.com \
     $(PEXE)\bp5780t.com \
     $(PEXE)\bp7800t.com \
+    $(PEXE)\neclqt.com \
 	[EXIT]
 
 [INIT]	:
@@ -372,3 +373,13 @@ $(POBJ)\bp7800tj.obj : $(PASM)\lq1050tj.asm
 #$(POBJ)\bp7800tp.obj : $(PASM)\print17t.asm	; $(_ASM_OBJ:PRT=BP7800T)
 $(POBJ)\bp7800tp.obj : $(PASM)\print17t.asm
     tasm /zi $(_ASM) /dPD=$(PRODUCT) /dTPM=BP7800T $(PASM)\print17t, $(POBJ)\bp7800tp.obj;
+
+# ---- NECLQT --------------------------------------------------------------
+$(PEXE)\neclqt.com	: $(PLST1:PRT=NECLQT)
+	$(_OBJ_EXE1:PRT=NECLQT)
+	$(_OBJ_EXE2:PRT=NECLQT)
+	$(_OBJ_EXE3:PRT=NECLQT)
+$(POBJ)\neclqtb.obj	: $(PASM)\lq1050tb.asm	; $(_ASM_OBJ:PRT=NECLQT)
+$(POBJ)\neclqtc.obj	: $(PASM)\lq1050tc.asm	; $(_ASM_OBJ:PRT=NECLQT)
+$(POBJ)\neclqtj.obj	: $(PASM)\lq1050tj.asm	; $(_ASM_OBJ:PRT=NECLQT)
+$(POBJ)\neclqtp.obj	: $(PASM)\print17t.asm	; $(_ASM_OBJ:PRT=NECLQT)
