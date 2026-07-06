@@ -387,6 +387,107 @@ intl_chr_set			db	_DEF_INTL_CHR_SET
 select_double_height_seq	db	3,_ESC,'w'
 double_height_data		db	TURN_OFF
 
+IFDEF TESTBP
+HEAD_EXTEND_SEQ                 db     6,1BH           ;
+				db     7CH,60H
+				db     01H,0
+				db      11H
+
+TAIL_EXTEND_SEQ                 db      6,1BH,7CH
+				db      60H,01H
+				db      0,12H
+
+HEAD_EXT_COMMAND                db      3,_ESC
+				db      7ch,60h
+
+SET_ZOOM_EXT_SEQ                db      4               ;100 %
+				db      02,0h
+				db     0Fh,0h
+
+SET_EMULATE_EXT_SEQ             db      4               ;EPSON
+				db      02H,0,45H
+				db      0
+
+SET_ZERO_EXT_SEQ                db      4               ;NO SLASH
+				db      02H,0,30H,0
+
+SET_PAPER_FEED_TYPE_EXT_SEQ     db      4               ;FANFOLD 0
+				db      02H,0,19,0H
+
+;SET_LINE_SPACE_EXT_SEQ          db     4               ;CODE
+;                                db      02H,0,33H,0
+
+SET_CR_EXT_SEQ                  db      4               ;CR ONLY
+				db      02H,0,35H,0
+
+SET_LF_EXT_SEQ                  db      4               ;CR + LF
+				db      02H,0,36H,1
+
+SET_P_OUT_DETECT_EXT_SEQ        db      4               ;DETECTION DISABLE
+				db      02H,0,38H,0
+
+SET_PAGE_LENGTH_EXT_SEQ         db      5               ;FANFOLD & CODE
+				db      03H,0,43H,0,0
+
+SET_MULTI_PART_EXT_SEQ          db      4               ;NORMAL 1
+				db      02H,0,47H,0
+
+SET_PERFORATION_EXT_SEQ         db      4               ;NO SKIP
+				db      02H,0,4EH,0
+
+SET_OVERRIDE_EXT_SEQ            db      4               ;NO
+				db      02H,0,4FH,0
+
+SET_CHAR_SPACE_EXT_SEQ          db      4               ;CODE
+				db      02H,0,50H,0
+
+SET_NATION_CHAR_EXT_SEQ         db      4               ;USA
+				db      02H,0,52H,0
+
+SET_AUTO_SCROLL_EXT_SEQ         db      4               ;NO SCROLL
+				db      02H,0,53H,0
+
+SET_PRINT_DIRECTION_EXT_SEQ     db      4               ;CODE
+				db      02H,0,55H,0
+
+;SET_PAPER_WIDTH_EXT_SEQ         db      4           ;
+;                                db      02H,0,57H,0
+
+SET_IBM_AGM_EXT_SEQ             db      4           ;NO
+				db      02H,0,59H,0
+
+SET_LABEL_MODE_EXT_SEQ          db      4           ;NO
+				db      02H,0,5BH,0
+
+SET_CODE_PAGE_EXT_SEQ           db      4           ;USA
+				db      02H,0,69H,0
+
+SET_FONT_EXT_SEQ                db      4           ;CODE
+				db      02H,0,6BH,0
+
+SET_OPTION_EXT_SEQ              db      5           ;CSF INSTALLED & DISABLE
+				db      03H,0,6FH,0,0
+
+;SET_TOF_ADJUST_EXT_SEQ          db      4           ;
+;                                db      02H,0,70H,?
+
+SET_CHAR_TABLE_EXT_SEQ          db      5           ;EPSON & ITALIC
+				db      03H,0,74H,0,0
+
+;SET_TABULATION_EXT_SEQ          db      4           ;CODE
+;                                db      02H,0,77H,?
+
+SET_QUALITY_EXT_SEQ             db      4           ;CODE DEFAULT LQ
+				db      02H,0,78H,0
+
+SET_INVERT_DISPLAY_EXT_SEQ      db      4           ;NO
+				db      02H,0,79H,0
+
+SET_DISPLAY_LANG_EXT_SEQ        db      4           ;ENGLISH
+				db      02H,0,7AH,0
+
+ENDIF
+
 ;******************************** code section *****************************
 ;
 ;***************************************************************************
@@ -1445,6 +1546,27 @@ abx_ret:
 	ret
 add_byte_to_xmit_buff	endp
 
+IFDEF   TESTBP
+;===========================================================================
+;        Add_Ext_to_xmit_buff
+;
+;        Purpose:Send extend code for BP-7800 to transmit buffer
+;                by calling add_to_xmit_buff and add extend code (1bh 7ch 60h)
+;                before and send input direct to add_to_xmit_buff
+;        Input:  DS:SI <-- point to source string
+;                                first byte is the length of string
+;        Return: None
+;===========================================================================
+add_ext_to_xmit_buff    proc    near
+	push    si
+	lea     si,HEAD_EXT_COMMAND
+	call    add_to_xmit_buff
+	pop     si
+	call    add_to_xmit_buff
+	ret
+add_ext_to_xmit_buff    endp
+ENDIF
+
 ;===========================================================================
 ;
 ;	Dump_xmit_buffer
@@ -1707,6 +1829,87 @@ init_from_PCB	proc	near
 	call	add_to_xmit_buff
 	lea	si, init_str
 	call	add_to_xmit_buff
+
+IFDEF TESTBP
+	lea     si,HEAD_EXTEND_SEQ
+	call    ADD_TO_XMIT_BUFF
+
+	lea     si,SET_ZOOM_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_EMULATE_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_ZERO_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_PAPER_FEED_TYPE_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_CR_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_LF_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_P_OUT_DETECT_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_PAGE_LENGTH_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_MULTI_PART_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_PERFORATION_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_OVERRIDE_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_CHAR_SPACE_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_NATION_CHAR_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_AUTO_SCROLL_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_PRINT_DIRECTION_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_IBM_AGM_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_LABEL_MODE_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_CODE_PAGE_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_FONT_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_OPTION_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_CHAR_TABLE_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_QUALITY_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_INVERT_DISPLAY_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,SET_DISPLAY_LANG_EXT_SEQ
+	call    ADD_EXT_TO_XMIT_BUFF
+
+	lea     si,tail_extend_seq
+	call    add_to_xmit_buff
+
+ENDIF
 
 ;;
 ;; if FX100T printer has no cut sheet command

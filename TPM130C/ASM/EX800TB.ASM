@@ -361,6 +361,12 @@ change_pos_table	dw	offset cr_proc,offset lf_proc,offset ff_proc
 ;	ESC '^' m n1 n2 d1 ...		select 9-pin graphics mode
 ;	ESC 'I' n			Printable code area expansion.
 
+IFDEF	TESTBP
+;       ESC 7CH 60H N M CODE            EXTENDED CODE FOR BP-7800
+;                        11                 BEGIN CODE
+;                        12                  END CODE
+ENDIF
+
 graphic_cmmd_code_tbl	  db	'@*KLYZ?·R&:%67t^I'
 GRAPHIC_COMMAND_TABLE_SZ  =     offset $ - offset graphic_cmmd_code_tbl
 graphic_command_length	  dw	0,?,?,?,?,?,2,0,1,15,3,1,0,0,1,?,1
