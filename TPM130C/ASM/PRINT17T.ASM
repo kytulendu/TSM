@@ -928,7 +928,8 @@ check_printer_status	endp
 ;
 ; Case:	(AH)=0  PRINT THE CHARACTER IN (AL)
 ;		Entry:	AH = 0
-;			AL = character to be printed	;			DX = Printer number (0, 1, 2)
+;			AL = character to be printed
+;			DX = Printer number (0, 1, 2)
 ;		Return:	AH = printer status
 ;
 ;       (AH)=1  INITIALIZE THE PRINTER PORT
