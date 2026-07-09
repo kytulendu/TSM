@@ -19,11 +19,11 @@ Required
 * Microsoft C 6.0
 * Microsoft Macro Assembler 5.1
 
-Put it to root, something like D:\PRJ_TSM
+Put it to root, something like `D:\TSM`
 
 Run `DEVENV.BAT` to setup the environment.
 
-Source code use TIS-620 character encoding, tab size 8.
+Source code use TIS-620 character encoding, tab size 8 for assembly, tab size 2 for C.
 
 ## Directory Information
 
@@ -109,3 +109,15 @@ Thai graphic library for Turbo C and Turbo Pascal.
 ### WSERIAL
 
 Executable personalizer/serializer and encryptor.
+
+## Developers
+
+List of developer names from source code.
+
+* Chantana Jintharathorn
+* Chuchart Chaiboonruang
+* Sak Wongthanakarn
+* Supoat Satirapiputkun
+* Suwit
+* Taweesak Kijkanjanarat
+* VI S.prasit (Vipas S.ps or Vipas VI)
