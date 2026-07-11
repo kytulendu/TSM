@@ -182,7 +182,7 @@ void read_file(void)
 
 }
 
-save_file()
+void save_file()
 {
 	if ( fwrite(buf_ptr, 1, buf_size , output_stream) != buf_size)
 	{
@@ -202,7 +202,7 @@ save_file()
 	}
 }
 
-main(int argc, char *argv[])
+void main(int argc, char *argv[])
 {
 	if (argc < 3)	/* reguired 2 file name */
 	{
