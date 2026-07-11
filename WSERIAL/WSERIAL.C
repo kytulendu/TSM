@@ -253,16 +253,19 @@ void check_cmd(int argc, char *argv[])
 		strcpy(target_disk, "B:\\");
 	else
 	if ( stricmp(argv[1],"C:")==0 )
-		strcpy(target_disk, "C:");
+		strcpy(target_disk, "C:\\");
 	else
 	if ( stricmp(argv[1],"D:")==0 )
-		strcpy(target_disk, "D:");
+		strcpy(target_disk, "D:\\");
+	else
+	if ( stricmp(argv[1],"E:")==0 )
+		strcpy(target_disk, "E:\\");
 	else
 	if ( stricmp(argv[1],"F:")==0 )
-		strcpy(target_disk, "F:");
+		strcpy(target_disk, "F:\\");
 	else
 	if ( stricmp(argv[1],"G:")==0 )
-		strcpy(target_disk, "G:");
+		strcpy(target_disk, "G:\\");
 	else
 	{
 		printf("\n! Invalid drive in command line\n");
