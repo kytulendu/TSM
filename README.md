@@ -41,13 +41,13 @@ Supported character encoding:
 * Datamate (DTM)
 * Loxley (LY)
 
-Compile using MM.BAT
+Compile using `MM.BAT`.
 
 ### NV
 
 Note Viewer v1.0
 
-Compile using M.BAT
+Compile using `M.BAT`.
 
 ### PRODUCT
 
@@ -71,7 +71,7 @@ Thai System Manager for 1-2-3 v1.0
 
 For use with Lotus 1-2-3 Release 2.3 Thai Edition.
 
-Compile using BUILD.BAT
+Compile using `BUILD.BAT`.
 
 ### TSM130D
 
@@ -86,19 +86,19 @@ Thai System Manager for DOS v1.30D1
         MTSM.BAT    Make ThaiSoft TSM
         V.BAT       Link TSMLCD and TSMVGA
 
-The linking process use Microsoft's exepack, if you want to use other executable packer like [UPX](https://github.com/upx/upx), simply remove `/exepack` link option from `TSM.MAK`.
+The linking process use Microsoft EXEPACK, if you want to use other executable packer like [UPX](https://github.com/upx/upx), simply remove `/exepack` link option from `TSM.MAK`.
 
 ### TSMINST
 
 Thai System Manager for DOS installer.
 
-Compile using M.BAT or MDEBUG.BAT
+Compile using `M.BAT` or `MDEBUG.BAT`.
 
 ### TSMSETUP
 
 Thai System Manager for DOS setup.
 
-Compile using M.BAT
+Compile using `M.BAT`.
 
 ### VBTHAI
 
@@ -108,7 +108,18 @@ Thai graphic library for Turbo C and Turbo Pascal.
 
 ### WSERIAL
 
-Executable personalizer/serializer and encryptor.
+Executable serializer and encryptor.
+
+Compile using M.BAT
+
+Serial begin with 110013 is for 5.25" floppy and 110014 is for 3.5" floppy.
+
+To finalize the program for distribution, first make master executables for serialize by run `MBUILD.BAT`. The master executables will be injected with `LOADER.COM`, `SHIELD1.COM`, `SHIELD2.COM`, `SHIELD3.COM` and `SHIELD4.COM`. Result executables files will be in `PRODUCT\MASTER\`.
+
+Then copy master executables to a floppy disk or hard drive in root directory (`A:\` or `C:\`), the program currently support drive A to G. After that, change directory to `WSERIAL/LICENSE/` and run `wserial a: 130D_35` to serialize and encrypt the executables.
+Where the `.LST` contain list of executables to serialize and encrypt, `.MSG` contain message to display and `.SER` contain serial number that will increase each time it successfully serialize and encrypt the executables.
+
+Note: The current wserial program is to be use with executable packed with Microsoft EXEPACK only.
 
 ## Developers
 
