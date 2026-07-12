@@ -110,13 +110,13 @@ Thai graphic library for Turbo C and Turbo Pascal.
 
 Executable serializer and encryptor.
 
-Compile using M.BAT
+Compile using `M.BAT`
 
 Serial begin with 110013 is for 5.25" floppy and 110014 is for 3.5" floppy.
 
 To finalize the program for distribution, first make master executables for serialize by run `MBUILD.BAT`. The master executables will be injected with `LOADER.COM`, `SHIELD1.COM`, `SHIELD2.COM`, `SHIELD3.COM` and `SHIELD4.COM`. Result executables files will be in `PRODUCT\MASTER\`.
 
-Then copy master executables to a floppy disk or hard drive in root directory (`A:\` or `C:\`), the program currently support drive A to G. After that, change directory to `WSERIAL/LICENSE/` and run `wserial a: 130D_35` to serialize and encrypt the executables.
+Then copy master executables to a floppy disk or hard drive in root directory (`A:\` or `C:\`), the program currently support drive A to G. After that, change directory to `WSERIAL\LICENSE\` and run `wserial a: 130D_35` to serialize and encrypt the executables.
 Where the `.LST` contain list of executables to serialize and encrypt, `.MSG` contain message to display and `.SER` contain serial number that will increase each time it successfully serialize and encrypt the executables.
 
 Note: The current wserial program is to be use with executable packed with Microsoft EXEPACK only.
