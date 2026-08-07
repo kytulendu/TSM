@@ -18,6 +18,7 @@ Required
 * Borland C++ 3.0
 * Microsoft C 6.0
 * Microsoft Macro Assembler 5.1
+* EXE2BIN
 
 Put it to root, something like `D:\TSM`
 
@@ -42,6 +43,8 @@ Supported character encoding:
 * Loxley (LY)
 
 Compile using `MM.BAT`.
+
+Note: Borland C++ .PRJ project file can be convert to makefile using PRJ2MAK utility.
 
 ### NV
 
